@@ -721,6 +721,12 @@ def _from_archive(arch: backup.Archive, path: Path | None) -> Report:
     if not arch.known:
         rep.warnings.append(_("Inventory with {n} objects: unknown to the web editor (different firmware) – "
                               "the app shows it in a general way.").format(n=n))
+    from . import melodee2
+    if melodee2.is_archive_2(arch):                # (Melodee 2, beta: its recorded kits, and the label everywhere)
+        for v in rep.objects:
+            if v.id in melodee2.KITS:
+                v.title, v.group = _("SAMPLER kit {n}").format(n=v.id - 91), G_OTHER
+        rep.warnings.insert(0, melodee2.BACKUP_LABEL + " – " + melodee2.BETA_NOTE)
     return rep
 
 
@@ -981,6 +987,12 @@ def plan_restore(rep: Report, ids: Iterable[int], device_manifest: list | None,
         return _plan_sloop(rep, want, device_manifest, current)
     man = {o.id: o for o in (device_manifest or [])}
     n_dev = device_inventory_len if device_inventory_len is not None else len(man)
+    from . import melodee2
+    dev_version = current.firmware if current is not None else ""
+    r2 = melodee2.restore_reason(rep.archive, dev_version) or (
+        melodee2.restore_reason(rep.archive, "Melodee 2.0") if man and sorted(man) == melodee2.IDS else "")
+    if r2:                                          # (Melodee 2, beta: nothing restored onto it, none of its backups)
+        return Plan([], [], [r2], [])
     r16 = refuse_16(rep, current.firmware if current is not None else "", n_dev if man else None)
     if r16:
         return Plan([], [], [r16], [])

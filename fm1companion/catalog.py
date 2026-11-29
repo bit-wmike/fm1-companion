@@ -815,6 +815,65 @@ def merge(readme_text: str | None, mooring: dict | None, builtin_keys: dict | No
 # the line each built-in firmware descends from, for an entry the catalog does not have (yet)
 BUILTIN_LINEAGE = {"karma": (["SLOOP"], "SLOOP; Felucca")}
 
+# Firmwares the awesome-fm-1 list (and its Mooring catalog) does not carry, written by hand – each from documented
+# facts only, with its source. Added by with_builtins() to the snapshot (tools/build_catalog_snapshot.py), to a live
+# catalog and to the cache; an entry the list itself has (the same key, repository or name) wins and the extra one is
+# left out. ``author-installer`` in ``flags``: the app never installs it – Firmware+ explains the author's own way.
+AUTHOR_INSTALLER = "author-installer"
+EXTRA_ENTRIES: list[dict] = [
+    # SHRUB (Xfer Inc., Steve Duda): closed-source freeware, beta. Sources: aroum/fm1-custom-fw (row 123: site, editor
+    # and installer, "Freeware"), ekim-pl/awesome-fm1 (catalogs/shrub.json: 1.07, "beta": true; docs/verification.md),
+    # Pacificp1r4te/SIR-BROCCOLI ("SHRUB is closed-source software"). Its USB product name and INFO answer are not
+    # documented: devices.USB_PRODUCT_NAMES has a hook for the name. No package here on purpose: the app does not
+    # install it, and its identity FM-1_901 is shared with Felucca forks (DUELL, Selva1, Quod).
+    {"key": "shrub", "name": "SHRUB", "author": "Xfer Inc. (Steve Duda)",
+     "description": "Wavetable synthesizer by Xfer (Steve Duda) with a browser editor. Closed-source freeware, beta. "
+                    "Web installer in Chrome or Edge.",
+     "section": "closed", "categories": ["Synth"], "license": "Freeware (closed source)", "repo": "",
+     "links": {"site": "https://shrub.audio/", "editor": "https://shrub.audio/editor/",
+               "installer": "https://shrub.audio/editor/"},
+     "flags": ["beta", AUTHOR_INSTALLER], "family": "shrub", "protocol": "none",
+     "protocol_evidence": "closed source: no editor or backup protocol documented"},
+    # h1 / handy-1 (Jake Handy, MIT), v0.4.0 (2026-11-26). Sources: jakehandy/h1 README.md, firmware.json ("tags":
+    # experimental), fmhub.json, app/fm1.toml (usb_product "h1 FM-1", id_prefix FM-1_481, ble false), CHANGELOG.md
+    # (FM-1_481000400). Built on fm1-base: no Felucca editor protocol, no backup over USB. The package below carries
+    # only its identity (no download): the app recognises it, and installs nothing.
+    {"key": "h1", "name": "h1 (handy-1)", "author": "Jake Handy",
+     "description": "Sixteen instruments, each a full-screen animated picture you play; loop recorder, step "
+                    "sequencer, arpeggiator and metronome. USB audio and USB MIDI (MIDI out on USB only), no "
+                    "Bluetooth. Built on fm1-base. Experimental. The Firmware Hub.",
+     "section": "open", "categories": ["Synth"], "lineage": ["Felucca"], "lineage_text": "fm1-base; Felucca",
+     "license": "MIT", "repo": "jakehandy/h1",
+     "links": {"site": "https://jakehandy.com/h1", "installer": "https://thefirmwarehub.com/firmware/h1/",
+               "emulator": "https://jakehandy.github.io/fm1-browser-simulator/?fw=h1",
+               "manual": "https://jakehandy.com/h1"},
+     "flags": ["experimentell", AUTHOR_INSTALLER], "family": "h1", "protocol": "none",
+     "protocol_evidence": "fm1-base firmware: no Felucca editor protocol (its own 7D 4C requests are for development)",
+     "packages": [{"label": "h1 0.4.0", "version": "v0.4.0", "product": "FM-1_481000400", "license": "MIT",
+                   "source_repo": "https://github.com/jakehandy/h1"}]},
+]
+
+
+def author_installer(key_or_entry) -> bool:
+    """is this a firmware the app never installs itself (its author's installer page or The Firmware Hub)?"""
+    if isinstance(key_or_entry, str):
+        e = next((x for x in EXTRA_ENTRIES if x["key"] == key_or_entry), None)
+        return bool(e and AUTHOR_INSTALLER in e.get("flags", []))
+    return AUTHOR_INSTALLER in (getattr(key_or_entry, "flags", None) or [])
+
+
+def with_extras(cat: Catalog) -> Catalog:
+    """EXTRA_ENTRIES the catalog does not have (by key, repository or name) appended as entries of their own"""
+    have_keys = {e.key for e in cat.entries}
+    have_repos = {e.repo.lower() for e in cat.entries if e.repo}
+    have_names = {norm(e.name) for e in cat.entries} | {norm(e.name.split("(")[0]) for e in cat.entries}
+    for x in EXTRA_ENTRIES:
+        if x["key"] in have_keys or (x.get("repo") or "").lower() in have_repos or norm(x["name"]) in have_names \
+                or norm(x["name"].split("(")[0]) in have_names:
+            continue
+        cat.entries.append(Entry.from_dict(x))
+    return cat
+
 
 def with_builtins(cat: Catalog) -> Catalog:
     """the app's built-in firmwares the catalog does not list (KARMA: on no awesome-fm-1 list yet) as entries of their
@@ -838,7 +897,7 @@ def with_builtins(cat: Catalog) -> Catalog:
                                  lineage_text=text, license=sp.license, repo=sp.repo, links=links, packages=pkgs,
                                  family=sp.family, protocol="felucca",
                                  protocol_evidence=f"built-in firmware of the app ({sp.key})", builtin=True))
-    return cat
+    return with_extras(cat)
 
 
 def _resolve_lineage(entries: list[Entry]):

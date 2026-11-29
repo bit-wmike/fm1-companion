@@ -89,7 +89,9 @@ BUILTIN = [
                  manual_online="https://keremimo.github.io/melodee/webapp/manual/",
                  resources="melodee-{ver}-res.bin", resource_tool="tools/fm1_resources.py",
                  description=_("Multi-engine synth and sequencer: 4 synth tracks + 4 MIDI tracks, 32 projects, "
-                               "song mode with 64 sections."),
+                               "song mode with 64 sections. Melodee 2.0 is a beta with a new storage format: only "
+                               "Melodee's web installer (Pre-release) installs it, converting your data; the app "
+                               "reads it but does not install it or write to it."),
                  samples=_("no own samples (removed since 1.5)"),
                  family="melodee", author="Kerem Kiliç (Ellic Studio)", license="GPL-3.0", category="Synth",
                  installer_url="https://keremimo.github.io/melodee/"),
@@ -795,8 +797,8 @@ def guess_firmware(identity: str, version_string: str = "", family: str = "") ->
     v1.8.1", family "felucca") on an identity this machine remembers for a firmware that names itself in its INFO
     (FM-1_900: SLOOP's and Felucca's own builds share it) is Felucca, not the remembered one."""
     v = version_string.lower()
-    m = re.search(r"(\d+\.\d+(?:\.\d+)?(?:-rc\.?\d+)?)", version_string)
-    tag = ("v" + m.group(1)) if m else ""
+    m = re.search(r"(\d+\.\d+(?:\.\d+)?(?:-(?:rc|beta|alpha)\.?\d+)?)", version_string)
+    tag = ("v" + m.group(1)) if m else ""       # (Melodee 2.0.0-beta.1: the release tag v2.0.0-beta.1, not v2.0.0)
     if family == "sloop3" or re.match(r"sloop 3(\s|$)", v):    # SLOOP 3 ("SLOOP 3 3.3.7", from its own INFO): never
         return "sloop3", tag                                  # SLOOP 2.x, whatever identity the device once had
     named = fwfamily.by_info(version_string)           # a firmware that names itself (the catalog audit's table)
@@ -861,7 +863,16 @@ def guess_firmware(identity: str, version_string: str = "", family: str = "") ->
             return "karma", ""
         if n in (15, 16):
             return f"stock-v{n}", f"V{n}"
+    h1 = H1_IDENTITY.fullmatch(identity or "")
+    if h1:                                              # h1 (handy-1): its own identity, FM-1_481XXYYZZ (app/fm1.toml
+        x, y, z = h1.group(1), h1.group(2), h1.group(3)  # id_prefix; B1 Drawbar Organ's FM-1_481026 is another one)
+        return "h1", f"v{int(x)}.{int(y)}.{int(z)}"
     return "", ""
+
+
+# h1 (jakehandy/h1, app/fm1.toml: id_prefix "FM-1_481", releases FM-1_481XXYYZZ – v0.4.0 is FM-1_481000400, CHANGELOG.md).
+# Only the nine-digit form: FM-1_481026 is SikkenWorks' B1 Drawbar Organ (catalog), h1's own dev builds FM-1_48100.
+H1_IDENTITY = re.compile(r"FM-1_481(\d{2})(\d{2})(\d{2})")
 
 
 # firmwares every build of which names itself in the INFO answer: a plain "FELUCCA …" on their identity is another

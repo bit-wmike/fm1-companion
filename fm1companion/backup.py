@@ -33,6 +33,7 @@ from pathlib import Path
 from typing import Callable
 
 from . import fwfamily
+from . import melodee2 as _m2
 from .i18n import N_, _
 from .protocol import Cmd, u32, r32, pack7, unpack7, crc32, ProtocolError
 
@@ -143,6 +144,11 @@ def is_jiant(ids) -> bool:
         return False
 
 
+# Melodee 2 (beta; melodee2.py, its web/fm1backup.js BACKUP_IDS_KITS): 0..28, the projects 64..91 and the recorded
+# SAMPLER kits 92..99 – the same protocol and file, read only in this app (melodee2.restore_reason refuses every restore)
+KNOWN_ID_SETS[65] = list(_m2.IDS)
+
+
 def known_ids(ids: list[int]) -> list[int] | None:
     """the known inventory these IDs (in this order) are, or None (an unknown one: backed up generically); an
     inventory of a known length with other IDs -> []"""
@@ -188,7 +194,10 @@ def is_sample(oid: int, jiant: bool = False, coral: bool = False, choral: bool =
     return not jiant and not coral and not choral and 32 <= oid < 64
 
 
-def max_size(oid: int) -> int:
+def max_size(oid: int, ids=None) -> int:
+    """the largest object a known inventory may hold (ids: that inventory; Melodee 2's kits are larger)"""
+    if ids is not None and list(ids) == _m2.IDS:
+        return _m2.max_size(oid)
     return 27936 if is_project(oid) else 81920 if oid >= 32 else 3840
 
 
@@ -419,7 +428,7 @@ def parse_manifest(a) -> list[ObjInfo]:
     for i in range(n):
         p = 3 + i * 11
         oid, size, crc = a[p], r32(a, p + 1), r32(a, p + 6)
-        if size > (max_size(oid) if known else MAX_OBJECT) or (not size and crc):
+        if size > (max_size(oid, ids) if known else MAX_OBJECT) or (not size and crc):
             raise BackupError(_("object too large"))
         out.append(ObjInfo(oid, size, crc))
     # (an inventory the app does not know – a fork's, even one as long as a known one – is backed up generically:
@@ -642,7 +651,7 @@ def read(file) -> Archive:
         except (KeyError, TypeError):
             raise BackupError(_("invalid object in the backup"))
         if not isinstance(oid, int) or not isinstance(size, int) or \
-                not 0 <= size <= (max_size(oid) if known else MAX_OBJECT) or not isinstance(crc, int) \
+                not 0 <= size <= (max_size(oid, ids) if known else MAX_OBJECT) or not isinstance(crc, int) \
                 or not 0 <= crc <= 0xFFFFFFFF or not isinstance(data, str) or len(data) != 4 * ((size + 2) // 3):
             raise BackupError(_("invalid object in the backup"))
         try:
@@ -970,6 +979,9 @@ def match_reason(archive: Archive, proto: str, version: str = "", name: str = ""
     if not archive.sloop and proto == SLOOP:
         return _("This is a Melodee/Felucca backup, but the FM-1 runs SLOOP – the formats "
                  "do not match. Nothing was written.")
+    why = _m2.restore_reason(archive, version)      # (Melodee 2, a beta with a new storage format: no restore onto it,
+    if why:                                         # none of its backups onto anything – also with no INFO known)
+        return why
     if not version:
         return ""
     if archive.sloop and (name == "orbit") != is_orbit_backup(archive.file):
