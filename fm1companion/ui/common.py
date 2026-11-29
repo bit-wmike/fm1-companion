@@ -1116,6 +1116,12 @@ def fw_label(version: str, key: str = "") -> str:
     itself, the text stays as reported."""
     import re as _re
     v = (version or "").strip()
+    try:
+        from .. import melodee2
+        if melodee2.is_2(v):                     # (Melodee 2: always said to be a beta, read only in this app)
+            return melodee2.label(v)
+    except Exception:  # noqa: BLE001 – a label must never fail
+        pass
     m = _re.fullmatch(r"FELUCCA\s+[vV]?(\d\S*)", v) if key and key != "felucca" else None
     if m:
         try:

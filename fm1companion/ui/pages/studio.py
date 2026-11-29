@@ -630,6 +630,9 @@ class StudioPage(QWidget):
                 return False, _("This firmware has no editor protocol – the studio needs {firmwares}.").format(
                     firmwares=S.firmware_names("or"))
             return False, _("No FM-1 connected.")
+        from ... import melodee2
+        if c.info is not None and melodee2.is_2(c.info.version):     # (Melodee 2, beta: the 1.6 twin cannot read it)
+            return False, melodee2.STUDIO_REFUSED
         if not self.svc.firmware_for(c.firmware_key):
             return False, _("The FM-1 runs {firmware} – so far there is a studio twin only for {firmwares}.").format(
                 firmware=html.escape(fw_label(c.info.version) if c.info else _('another firmware')),
@@ -1079,6 +1082,10 @@ class StudioPage(QWidget):
             show_error(self, _("Open backup"), _("The backup cannot be read: {error}").format(error=e))
             return None
         fw = S.backup_firmware(arch)                    # (SLOOP's file format: the SLOOP or the KARMA twin loads it)
+        if fw == "melodee2":                            # (Melodee 2, beta: a new storage format, no twin reads it)
+            from ... import melodee2
+            show_error(self, _("Open backup"), melodee2.STUDIO_REFUSED)
+            return None
         if fw and fw not in S.FIRMWARES and fw != "felucca":   # (ORBIT: SLOOP's format, but no twin reads it)
             show_error(self, _("Open backup"), _("This backup comes from {firmware} – so far there is a studio twin only "
                                                  "for {firmwares}.").format(firmware=arch.firmware or fw,

@@ -70,10 +70,14 @@ def capture_to_file(link, folder: Path, profile, fw_key: str, version: str, note
             raise err
         if progress:
             progress(a, b)
-    f = backup.capture(link, version, progress=prog,
-                       companion=companion_block(profile, fw_key, version, note, kind))
+    comp = companion_block(profile, fw_key, version, note, kind)
+    from . import melodee2
+    m2 = melodee2.is_2(version)
+    if m2:                                  # (Melodee 2, beta: the file says so – melodee2.archive_is_2 reads it too)
+        comp["generation"] = melodee2.GATE
+    f = backup.capture(link, version, progress=prog, companion=comp)
     suffix = {"sicherheit": "auto"}.get(kind, kind if kind != "manuell" else "")
-    path = Path(folder) / backup_filename(profile.name if profile else "FM-1", fw_key, suffix)
+    path = Path(folder) / backup_filename(profile.name if profile else "FM-1", melodee2.GATE if m2 else fw_key, suffix)
     backup.write_file(path, f)
     # every backup that is made leaves a line in the app's log, whichever page asked for it (the one from Studio ›
     # "Fetch from FM-1" did not: only "Back up now" was logged, through its notice)
