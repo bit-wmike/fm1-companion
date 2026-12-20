@@ -70,6 +70,7 @@ FEATURE_FIRMWARES = {"pattern_write": STEP12_FIRMWARES, "pattern_banks": MELODEE
                      "song_chain": MELODEE_FIRMWARES}
 NEEDS_TAG = frozenset({"felucca", "skiff", "jiant"})
 UNPROVEN = "unproven-felucca"     # a gate name: answers as Felucca, but without Felucca's INFO tags
+MELODEE2 = "melodee2"             # a gate name: Melodee 2 (beta), read only (melodee2.read_only)
 
 
 def has_chance_tag(info) -> bool:
@@ -93,6 +94,10 @@ def gate_name(info) -> str:
     name = info.firmware_name
     if name in NEEDS_TAG and not has_chance_tag(info):
         return UNPROVEN
+    if name == "melodee":
+        from . import melodee2                         # (Melodee 2, a beta with a new storage format: read only –
+        if melodee2.is_2(info.version):                # melodee2.read_only; none of Melodee 1.x's features)
+            return melodee2.GATE
     return name
 
 
@@ -104,6 +109,10 @@ def supports(firmware: str | None, feature: str) -> bool:
 
 def command_refusal(firmware: str | None, cmd: int, args=()) -> str:
     """"" if the app may send this request to this firmware, else the feature it would need (see supports)"""
+    if (firmware or "").lower() == MELODEE2:
+        from . import melodee2
+        if not melodee2.read_only(cmd, args):
+            return MELODEE2
     if cmd == Cmd.PATTERN and not supports(firmware, "pattern_banks"):
         return "pattern_banks"
     if cmd == Cmd.BANK_SONG and not supports(firmware, "song_chain"):
@@ -115,6 +124,9 @@ def command_refusal(firmware: str | None, cmd: int, args=()) -> str:
 
 def unsupported_text(feature: str) -> str:
     """the tooltip / message for a button whose command this firmware does not have"""
+    if feature == MELODEE2:
+        from . import melodee2
+        return melodee2.WRITE_REFUSED
     if feature == "pattern_write":
         return _("This firmware does not support writing patterns from the app (Melodee, Felucca, Skiff and JIANT "
                  "do).")

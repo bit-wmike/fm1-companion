@@ -419,6 +419,14 @@ def device_version(link) -> str:
     return norm_version(parse_info(link.request(Cmd.INFO, [], timeout=1.5, retries=1)).version)
 
 
+def _info_text(link) -> str:
+    """the device's INFO string as it answers it ("MELODEE v2.0.0-beta.1"), "" without an answer"""
+    try:
+        return parse_info(link.request(Cmd.INFO, [], timeout=1.5, retries=1)).version
+    except Exception:  # noqa: BLE001 – the backup layer asks once more before any write
+        return ""
+
+
 def backup_version(archive) -> str:
     """Firmware version a backup was made with (the app's companion block, otherwise the 'firmware' field)."""
     c = archive.companion or {}
@@ -451,6 +459,9 @@ def backup_firmware(archive) -> str:
         if fam is not None and fam.layout and fam.layout not in ("sloop", "karma"):
             return fam.key                          # (sloopDX, Clipper …: objects of their own – no twin reads them)
         return "karma" if "karma" in text.lower() else "sloop"
+    from . import melodee2
+    if melodee2.is_archive_2(archive):              # (Melodee 2, beta: a new storage format – the 1.6 twin cannot read it)
+        return "melodee2"
     c = archive.companion or {}
     key = (c.get("firmware") or "").lower()
     text = " ".join(str(x) for x in (key, c.get("version_string", ""), archive.firmware or "")).lower()
@@ -805,6 +816,9 @@ class Studio:
         """Twin of the backup's firmware in the version it was made with (otherwise the nearest, with a warning)."""
         archive = _archive(archive)
         fw = backup_firmware(archive)
+        if fw == "melodee2":                            # (Melodee 2's storage format: no twin reads it)
+            from . import melodee2
+            raise StudioError(melodee2.STUDIO_REFUSED)
         st = cls.create(firmware=fw if fw in FIRMWARES else "melodee", version=backup_version(archive), **kw)
         st.open_from_backup(archive)
         return st
@@ -881,7 +895,12 @@ class Studio:
         if no_backup(self.build.firmware):
             raise _no_backup_error(self.build.firmware)
         self.last_write = {"written": [], "unchanged": []}
-        vc = self.check_versions(device=self.device_version(link))
+        from . import melodee2
+        dev = self.device_version(link)
+        if self.build.firmware == "melodee" and melodee2.tag_is_2(dev) and melodee2.is_2(_info_text(link)):
+            # (Melodee 2, a beta with a new storage format: the 1.6 twin never writes to it – not with force either)
+            raise StudioError(melodee2.STUDIO_REFUSED + " " + _("Nothing written."))
+        vc = self.check_versions(device=dev)
         if not vc.ok and not force:
             raise StudioError(_("{message} Nothing written.").format(message=vc.message))
         if self.build.firmware == "jiant" and _jiant_songs(link) != _jiant_songs(self.link):

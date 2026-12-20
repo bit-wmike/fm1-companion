@@ -24,8 +24,8 @@ from PyQt6.QtWidgets import (QAbstractItemView, QCheckBox, QComboBox, QDoubleSpi
 from ... import alsaseq, config, miditools as M
 from ...clock import ClockMaster, TapTempo
 from ...protocol import Cmd, ProtocolError, parse_desc, r14
-from ..common import (Card, button, empty_state, fs_error_text, heading, icon, label, notify, run_job, show_error,
-                      start_dir)
+from ..common import (Card, button, confirm, empty_state, fs_error_text, heading, icon, label, notify, run_job,
+                      show_error, start_dir)
 from ..responsive import reflow
 from . import PageSpec
 from ...i18n import _, decimal, ngettext, pgettext
@@ -1099,6 +1099,22 @@ def _parse_desc(a, dec):
 
 
 # ========================================================= Connections ===
+def html_esc(text: str) -> str:
+    import html
+    return html.escape(text or "")
+
+
+# what the receivers must be set to when Melodee plays them (docs: help page “Playing several FM-1 together”)
+FANOUT_HINT = _("<p>Melodee sends every MIDI track's notes on that track's channel, plus its clock when CLK is INT. "
+                "Give each receiver <b>its own channel</b> and keep Melodee's own synth tracks off it: on SHRUB, MIDI "
+                "CH (not OMNI); on h1, the MIDI page's CHAN. Sequence each receiver from one of Melodee's MIDI tracks "
+                "(tracks 5–8) set to that channel.</p><p><b>Clock:</b> SHRUB follows Melodee's clock; "
+                "<b>h1 ignores MIDI clock</b> – its own loop and arpeggiator run at its own tempo, but notes "
+                "Melodee sends arrive in time. If the computer should lead instead, set Melodee to CLK USB and start "
+                "the clock on the tab “Clock” (it sends to one port).</p><p>Nothing of this has been tried on real "
+                "FM-1s yet.</p>")
+
+
 class RoutingTab(QWidget):
     ports_ready = pyqtSignal(object)
 
@@ -1122,6 +1138,8 @@ class RoutingTab(QWidget):
                              tooltip=_("connect the first MIDI controller found (e.g. MiniLab) to the FM-1")))
         row.addWidget(button(_("FM-1 → sound generator"), "cable", slot=self.quick_fluid,
                              tooltip=_("MIDI output of the FM-1 to FluidSynth (page Sound Module)")))
+        row.addWidget(button(_("Melodee plays the other FM-1s"), "cable", slot=self.quick_melodee_fanout,
+                             tooltip=_("Melodee's MIDI out to every other FM-1 on this computer (asks first)")))
         lay.addLayout(row)
         reflow(row)
         self.table = QTableWidget()
@@ -1228,6 +1246,29 @@ class RoutingTab(QWidget):
                              else _("No FM-1 found in the sequencer."))
             return
         self._do([(fm.addr, fl.addr)])
+
+    def quick_melodee_fanout(self):
+        """“Melodee plays the other FM-1s”: Melodee's MIDI out to each other FM-1 the sequencer has – after a
+        confirmation that names them and says what each receiver must be set to"""
+        src, dsts = alsaseq.fanout(self.ports)
+        if src is None:
+            self.msg.setText(_("No Melodee found in the sequencer. Connect the FM-1 that runs Melodee and press "
+                               "“Refresh”."))
+            return
+        if not dsts:
+            self.msg.setText(_("Only Melodee was found – connect the other FM-1s (a powered USB hub helps) and press "
+                               "“Refresh”."))
+            return
+        pairs = alsaseq.fanout_pairs(self.ports)
+        names = "".join(f"<li>{html_esc(d.label)} ({d.addr})</li>" for d in dsts)
+        text = (_("Connect Melodee's MIDI out ({source}) to:").format(source=html_esc(src.label))
+                + f"<ul>{names}</ul>" + FANOUT_HINT)
+        if not confirm(self, _("Melodee plays the other FM-1s"), text, ok=_("Connect")):
+            return
+        if not pairs:
+            self.msg.setText(_("Already connected."))
+            return
+        self._do(pairs)
 
     # ---- Templates
     def _fill_presets(self):

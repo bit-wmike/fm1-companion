@@ -199,6 +199,15 @@ class EditorPage(QWidget):
                                                   "version is unknown: install it once via the app or "
                                                   "enter the version in Settings › Devices.")))
             return
+        from .. import melodee2
+        info = getattr(self.ctx, "info", None) if getattr(self.ctx, "connected", False) else None
+        dev_version = info.version if info is not None else ""
+        dev2 = key == "melodee" and melodee2.is_2(dev_version)
+        dev1 = key == "melodee" and melodee2.is_1(dev_version)
+        if dev2 and not melodee2.tag_is_2(tag):
+            # (Melodee 2, beta: the editor of the device's own tag – a profile that still names a 1.x version is not it)
+            from ..studio import norm_version
+            tag = norm_version(dev_version)
         want_tag = tag
         self.state.setText(_("Preparing the editor of {name} {version} …").format(
             name=spec.name, version=tag or _("(determining the version)")))
@@ -216,6 +225,9 @@ class EditorPage(QWidget):
                     t = rels[0].tag if rels else ""
             if not t:
                 raise RuntimeError(_("no version found (offline?)"))
+            if key == "melodee" and ((dev2 and not melodee2.tag_is_2(t)) or (dev1 and melodee2.tag_is_2(t))):
+                # (Melodee 1.x and 2 store their data differently: an editor of the other generation is never opened)
+                raise RuntimeError(melodee2.EDITOR_WRONG_GENERATION.format(editor=t, device=dev_version))
             editor_host.prepare(spec, t, log=w.log.emit)
             return t
 
@@ -232,10 +244,11 @@ class EditorPage(QWidget):
                 self.state.setText(_("Editor: {name} {version} · demo – simulation of the editor (own "
                                      "memory)").format(name=spec.name, version=t))
                 return
-            self.state.setText(_("Editor: {name} {version} · MIDI via the app").format(name=spec.name, version=t)
-                               if want_tag else
-                               _("Editor: {name} {version} · MIDI via the app (device version unknown – set it in "
-                                 "Settings › Devices)").format(name=spec.name, version=t))
+            self.state.setText((_("Editor: {name} {version} · MIDI via the app").format(name=spec.name, version=t)
+                                if want_tag else
+                                _("Editor: {name} {version} · MIDI via the app (device version unknown – set it in "
+                                  "Settings › Devices)").format(name=spec.name, version=t))
+                               + (" · " + melodee2.EDITOR_BETA if key == "melodee" and melodee2.tag_is_2(t) else ""))
 
         def fail(msg, tb):
             if not self.view:

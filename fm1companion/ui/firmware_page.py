@@ -627,6 +627,12 @@ def install_flow(parent, ctx, spec: firmware.FirmwareSpec, rel: firmware.Release
         from . import sloop3_ui
         sloop3_ui.open_dialog(parent, ctx)
         return False
+    from .. import catalog as _cat
+    if _cat.author_installer(spec.key) or _cat.author_installer(spec.catalog_id or ""):
+        # (SHRUB, h1: their author's installer only – the plan refuses them too, planner.author_only)
+        from ..flash import planner as _pl
+        show_error(parent, _("Install"), _pl.AUTHOR_ONLY.format(name=spec.name))
+        return False
     from . import sloop3_ui as _s3ui
     # (a running SLOOP 3 has no update mode a host can ask for: the plan offers the way through USB download mode –
     # planner.download_route – or says why there is none for this target)
@@ -1283,6 +1289,7 @@ class FirmwarePage(QWidget):
         installed = self.ctx.firmware_tag if self.ctx.firmware_key == s.key else ""
         local = {p.parent.name for p in firmware.local_packages() if p.parent.parent.name == s.key}
         s3 = s.key == "sloop3"                      # (SLOOP 3: a public beta the app does not install, ui/sloop3_ui.py)
+        from .. import melodee2
         for r in rels:
             if r.prerelease and not show_rc and r.tag != installed and not s3:
                 continue
@@ -1291,7 +1298,9 @@ class FirmwarePage(QWidget):
                 state.append(_("● installed"))
             if r.tag in local:
                 state.append(pgettext("release list", "downloaded"))
+            m2 = s.key == "melodee" and melodee2.tag_is_2(r.tag)     # (Melodee 2: its web installer only)
             it = QTreeWidgetItem([r.tag, _date_text(r.date), _("public beta") if s3 else
+                                  _("Melodee 2 beta – web installer only") if m2 else
                                   _("Release candidate") if r.prerelease else _("stable"), ", ".join(state)])
             it.setData(0, Qt.ItemDataRole.UserRole, r.tag)
             if r.tag == installed:
@@ -1338,6 +1347,15 @@ class FirmwarePage(QWidget):
             self.b_dl.setToolTip(_("SLOOP 3 has no package to download: its installer page carries the firmware."))
             return
         self.b_install.setText(_("Install on active FM-1"))
+        from .. import melodee2
+        if s is not None and r is not None and s.key == "melodee" and melodee2.tag_is_2(r.tag):
+            # (Melodee 2, beta: only its web installer converts the data – the plan refuses it too, planner._melodee2)
+            self.notes.setMarkdown("**" + melodee2.INSTALL_REFUSED + "**\n\n" + (s.installer_url or "") + "\n\n"
+                                   + (r.notes or ""))
+            self.b_install.setEnabled(False)
+            self.b_install.setToolTip(melodee2.INSTALL_REFUSED)
+            self.b_dl.setEnabled(True)
+            return
         from . import sloop3_ui
         blocked = sloop3_ui.install_blocker(self.ctx)   # (SLOOP 3 running, MIDI MODE: install_flow refuses them too)
         self.b_install.setEnabled(has and self.ctx.port is not None and not getattr(self.ctx, "is_virtual", False)

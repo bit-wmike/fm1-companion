@@ -2477,8 +2477,6 @@ msgid "Another program window is installing a firmware right now."
 msgstr "Ein anderes Programmfenster installiert gerade eine Firmware."
 
 #: fm1companion/firmware.py:80
-msgid "Multi-engine synth and sequencer: 4 synth tracks + 4 MIDI tracks, 32 projects, song mode with 64 sections."
-msgstr "Multi-Engine-Synth und Sequencer: 4 Synth-Spuren + 4 MIDI-Spuren, 32 Projekte, Song-Modus mit 64 Sections."
 
 #: fm1companion/firmware.py:82
 msgid "no own samples (removed since 1.5)"
@@ -3396,3 +3394,114 @@ msgstr "alles andere auf einem neueren FM-1 (Logo auf der Vorderseite, Flash UC2
 
 msgid "This app has not installed this firmware on a newer FM-1 yet."
 msgstr "Diese App hat diese Firmware noch nicht auf einem neueren FM-1 installiert."
+
+msgid "SAMPLER kit {n}"
+msgstr "SAMPLER-Kit {n}"
+
+msgid "Multi-engine synth and sequencer: 4 synth tracks + 4 MIDI tracks, 32 projects, song mode with 64 sections. Melodee 2.0 is a beta with a new storage format: only Melodee's web installer (Pre-release) installs it, converting your data; the app reads it but does not install it or write to it."
+msgstr "Multi-Engine-Synth und Sequencer: 4 Synth-Spuren + 4 MIDI-Spuren, 32 Projekte, Song-Modus mit 64 Abschnitten. Melodee 2.0 ist eine Beta mit neuem Speicherformat: Nur Melodees Web-Installer (Pre-release) installiert es und wandelt dabei deine Daten um; die App liest es, installiert es aber nicht und schreibt nicht darauf."
+
+msgid "The app does not install {name}: it goes onto the FM-1 only with its author's own installer (its installer page or The Firmware Hub, in Chrome or Edge). The catalog (Firmware+ › Catalog) has the link. Nothing was written."
+msgstr "Die App installiert {name} nicht: Es kommt nur mit dem eigenen Installer seines Autors auf das FM-1 (seine Installer-Seite oder The Firmware Hub, in Chrome oder Edge). Der Katalog (Firmware+ › Katalog) hat den Link. Es wurde nichts geschrieben."
+
+msgid "Melodee 2 backup (beta, read only in this app)"
+msgstr "Melodee-2-Backup (Beta, in dieser App nur lesend)"
+
+msgid "This is a Melodee 2 backup (beta). Melodee 2 stores projects, sounds and kits in a new format that Melodee 1.x and the other firmwares cannot read, so the app does not write it to {device}. Nothing was written. The backup stays safe in the list; it goes back onto a Melodee 2 FM-1 with Melodee 2's own editor."
+msgstr "Das ist ein Melodee-2-Backup (Beta). Melodee 2 speichert Projekte, Klänge und Kits in einem neuen Format, das Melodee 1.x und die anderen Firmwares nicht lesen können – deshalb schreibt die App es nicht auf {device}. Es wurde nichts geschrieben. Das Backup bleibt sicher in der Liste; auf ein FM-1 mit Melodee 2 kommt es mit Melodee 2s eigenem Editor zurück."
+
+msgid "The FM-1 runs {device}, a beta with a new storage format: it does not read the projects and sounds of Melodee 1.x or of other firmwares, so the app does not write this backup to it. Nothing was written. Only Melodee's web installer (Pre-release channel) converts 1.x data, during the update itself."
+msgstr "Auf dem FM-1 läuft {device}, eine Beta mit neuem Speicherformat: Es liest die Projekte und Klänge von Melodee 1.x und anderer Firmwares nicht, deshalb schreibt die App dieses Backup nicht darauf. Es wurde nichts geschrieben. Nur Melodees Web-Installer (Kanal Pre-release) wandelt 1.x-Daten um, während des Updates selbst."
+
+msgid "The FM-1 runs {device}, a beta. Writing a backup back onto Melodee 2 has not been tried with this app on any FM-1, so the app does not do it yet. Nothing was written. Melodee 2's own editor (in the firmware's repository, folder web/) can restore this file."
+msgstr "Auf dem FM-1 läuft {device}, eine Beta. Ein Backup auf Melodee 2 zurückzuspielen wurde mit dieser App noch an keinem FM-1 ausprobiert, deshalb tut die App es noch nicht. Es wurde nichts geschrieben. Melodee 2s eigener Editor (im Repository der Firmware, Ordner web/) kann diese Datei zurückspielen."
+
+msgid "Melodee 2 is a beta with a new storage format. The app reads it (backups) but writes nothing to it."
+msgstr "Melodee 2 ist eine Beta mit neuem Speicherformat. Die App liest es (Backups), schreibt aber nichts darauf."
+
+msgid "Melodee {version} (Melodee 2 beta, read only)"
+msgstr "Melodee {version} (Melodee 2 Beta, nur lesen)"
+
+msgid "FM-1 connected – {firmware}. Melodee 2 is a beta with a new storage format. The app makes read-only backups of it (labelled “Melodee 2”), but its own pages write nothing to it: no restore, no Studio write-back, no pattern or sound changes. The page “Editor” opens Melodee 2's own editor (the author's). MIDI works as usual."
+msgstr "FM-1 verbunden – {firmware}. Melodee 2 ist eine Beta mit neuem Speicherformat. Die App macht nur lesende Backups davon (gekennzeichnet mit „Melodee 2“), ihre eigenen Seiten schreiben aber nichts darauf: keine Wiederherstellung, kein Zurückschreiben aus dem Studio, keine Änderungen an Patterns oder Klängen. Die Seite „Editor“ öffnet Melodee 2s eigenen Editor (den des Autors). MIDI funktioniert wie gewohnt."
+
+msgid "Melodee 2 (beta) is read only in this app: nothing is written to it until the app has been tried with it on a real FM-1."
+msgstr "Melodee 2 (Beta) ist in dieser App nur lesbar: Es wird nichts darauf geschrieben, bis die App damit an einem echten FM-1 ausprobiert wurde."
+
+msgid "The Studio's Melodee twin is Melodee 1.6. Melodee 2 (beta) stores its projects in a new format the twin cannot read, so the Studio does not fetch from a Melodee 2 FM-1, does not open its backups and does not write back to it."
+msgstr "Der Melodee-Zwilling im Studio ist Melodee 1.6. Melodee 2 (Beta) speichert seine Projekte in einem neuen Format, das der Zwilling nicht lesen kann – deshalb holt das Studio nichts von einem FM-1 mit Melodee 2, öffnet dessen Backups nicht und schreibt nicht darauf zurück."
+
+msgid "The editor of Melodee {editor} does not fit this FM-1, which runs {device}: Melodee 1.x and Melodee 2 store their data differently, and the 1.6 editor does not know 2.0's synth IDs. The app does not open it."
+msgstr "Der Editor von Melodee {editor} passt nicht zu diesem FM-1, auf dem {device} läuft: Melodee 1.x und Melodee 2 speichern ihre Daten unterschiedlich, und der 1.6-Editor kennt die Synth-IDs von 2.0 nicht. Die App öffnet ihn nicht."
+
+msgid "Melodee 2 (beta): this is the editor from Melodee's repository at the device's own version – the author's editor for 2.0, not yet on Melodee's web site."
+msgstr "Melodee 2 (Beta): Das ist der Editor aus Melodees Repository in der Version des Geräts – der Editor des Autors für 2.0, noch nicht auf Melodees Website."
+
+msgid "The app does not install Melodee 2 (beta). It changes how data is stored, and only Melodee's own web installer (Advanced installs › Pre-release, in Chrome or Edge) converts your projects and sounds during the update – the app's installer would leave them unread. Use the web installer and keep the backup it saves."
+msgstr "Die App installiert Melodee 2 (Beta) nicht. Es ändert die Speicherung der Daten, und nur Melodees eigener Web-Installer (Advanced installs › Pre-release, in Chrome oder Edge) wandelt deine Projekte und Klänge beim Update um – der Installer der App würde sie ungelesen lassen. Nimm den Web-Installer und bewahre das Backup auf, das er speichert."
+
+msgid "<b>Leaving Melodee 2 (beta):</b> going back from 2.0 has not been tried by Melodee's author. Melodee 1.x cannot read what 2.0 saved and may write over it. The app's backups of Melodee 2 cannot be restored onto 1.x – for the way back, use the 1.x backup that Melodee's web installer saved before the update, with 1.6.1's editor."
+msgstr "<b>Melodee 2 (Beta) verlassen:</b> Den Weg zurück von 2.0 hat Melodees Autor nicht ausprobiert. Melodee 1.x kann nicht lesen, was 2.0 gespeichert hat, und überschreibt es womöglich. Die Backups der App von Melodee 2 lassen sich nicht auf 1.x zurückspielen – für den Weg zurück nimm das 1.x-Backup, das Melodees Web-Installer vor dem Update gespeichert hat, mit dem Editor von 1.6.1."
+
+msgid "Projects, sounds and kits saved by Melodee 2 cannot be used by the older firmware."
+msgstr "Projekte, Klänge und Kits, die Melodee 2 gespeichert hat, kann die ältere Firmware nicht verwenden."
+
+msgid "I understand: the way back from Melodee 2 is untried, and its data cannot be used by the other firmware"
+msgstr "Ich verstehe: Der Weg zurück von Melodee 2 ist unerprobt, und seine Daten kann die andere Firmware nicht verwenden"
+
+msgid "FM-1 connected ({id}) – h1 (handy-1), experimental. The app recognises it but has no backups, projects or Studio for it: MIDI in and out over USB work (its MIDI out is on channel 1, and it ignores MIDI clock)."
+msgstr "FM-1 verbunden ({id}) – h1 (handy-1), experimentell. Die App erkennt es, hat dafür aber keine Backups, Projekte oder Studio: MIDI rein und raus über USB funktioniert (sein MIDI-Ausgang sendet auf Kanal 1, und es ignoriert den MIDI-Takt)."
+
+msgid "FM-1 connected ({id}) – SHRUB (beta, closed source). The app recognises it by its USB name only and has no backups, projects or Studio for it; MIDI works. Use SHRUB's own editor."
+msgstr "FM-1 verbunden ({id}) – SHRUB (Beta, Closed Source). Die App erkennt es nur an seinem USB-Namen und hat dafür keine Backups, Projekte oder Studio; MIDI funktioniert. Nimm SHRUBs eigenen Editor."
+
+msgid "Melodee 2 beta – web installer only"
+msgstr "Melodee 2 Beta – nur Web-Installer"
+
+msgid "<b>{name}</b> is not installed by this app. Its author's own way is the official one:"
+msgstr "<b>{name}</b> wird nicht von dieser App installiert. Der offizielle Weg ist der seines Autors:"
+
+msgid "open <a href='{url}'>The Firmware Hub's page</a> in Chrome or Edge, connect the FM-1 over USB and press “Install”."
+msgstr "Öffne <a href='{url}'>die Seite bei The Firmware Hub</a> in Chrome oder Edge, verbinde das FM-1 über USB und drücke „Install“."
+
+msgid "open <a href='{url}'>the author's installer page</a> in Chrome or Edge, connect the FM-1 over USB and follow it."
+msgstr "Öffne <a href='{url}'>die Installer-Seite des Autors</a> in Chrome oder Edge, verbinde das FM-1 über USB und folge ihr."
+
+msgid "Before that: make a backup of your current firmware here (page “Backups”) – the new firmware may not read the old one's data. The app recognises the FM-1 afterwards; it has no backups or Studio for this firmware."
+msgstr "Vorher: Mach hier ein Backup deiner jetzigen Firmware (Seite „Backups“) – die neue Firmware liest die Daten der alten womöglich nicht. Die App erkennt das FM-1 danach; für diese Firmware hat sie keine Backups und kein Studio."
+
+msgid "The app does not install {name}: this shows the author's own way (installer page or The Firmware Hub)"
+msgstr "Die App installiert {name} nicht: Das zeigt den eigenen Weg des Autors (Installer-Seite oder The Firmware Hub)"
+
+msgid "Installed with the author's own installer (its installer page or The Firmware Hub) – not by this app"
+msgstr "Wird mit dem eigenen Installer des Autors installiert (seine Installer-Seite oder The Firmware Hub) – nicht von dieser App"
+
+msgid "Open the installer page"
+msgstr "Installer-Seite öffnen"
+
+msgid "{name} is installed with its author's own installer, not by this app."
+msgstr "{name} wird mit dem eigenen Installer seines Autors installiert, nicht von dieser App."
+
+msgid "<p>Melodee sends every MIDI track's notes on that track's channel, plus its clock when CLK is INT. Give each receiver <b>its own channel</b> and keep Melodee's own synth tracks off it: on SHRUB, MIDI CH (not OMNI); on h1, the MIDI page's CHAN. Sequence each receiver from one of Melodee's MIDI tracks (tracks 5–8) set to that channel.</p><p><b>Clock:</b> SHRUB follows Melodee's clock; <b>h1 ignores MIDI clock</b> – its own loop and arpeggiator run at its own tempo, but notes Melodee sends arrive in time. If the computer should lead instead, set Melodee to CLK USB and start the clock on the tab “Clock” (it sends to one port).</p><p>Nothing of this has been tried on real FM-1s yet.</p>"
+msgstr "<p>Melodee sendet die Noten jeder MIDI-Spur auf dem Kanal dieser Spur, dazu seinen Takt, wenn CLK auf INT steht. Gib jedem Empfänger <b>einen eigenen Kanal</b> und halte Melodees eigene Synth-Spuren davon fern: bei SHRUB MIDI CH (nicht OMNI), bei h1 CHAN auf seiner MIDI-Seite. Spiele jeden Empfänger von einer MIDI-Spur von Melodee aus (Spuren 5–8), die auf diesen Kanal gestellt ist.</p><p><b>Takt:</b> SHRUB folgt Melodees Takt; <b>h1 ignoriert den MIDI-Takt</b> – sein Looper und Arpeggiator laufen in seinem eigenen Tempo, aber die Noten, die Melodee sendet, kommen im Takt an. Soll stattdessen der Computer führen, stelle Melodee auf CLK USB und starte den Takt im Reiter „Takt“ (er sendet an einen Anschluss).</p><p>Nichts davon wurde bisher an echten FM-1 ausprobiert.</p>"
+
+msgid "Melodee plays the other FM-1s"
+msgstr "Melodee spielt die anderen FM-1"
+
+msgid "Melodee's MIDI out to every other FM-1 on this computer (asks first)"
+msgstr "Melodees MIDI-Ausgang an jedes andere FM-1 an diesem Computer (fragt vorher)"
+
+msgid "No Melodee found in the sequencer. Connect the FM-1 that runs Melodee and press “Refresh”."
+msgstr "Kein Melodee im Sequencer gefunden. Schließe das FM-1 mit Melodee an und drücke „Aktualisieren“."
+
+msgid "Only Melodee was found – connect the other FM-1s (a powered USB hub helps) and press “Refresh”."
+msgstr "Nur Melodee wurde gefunden – schließe die anderen FM-1 an (ein USB-Hub mit eigenem Netzteil hilft) und drücke „Aktualisieren“."
+
+msgid "Connect Melodee's MIDI out ({source}) to:"
+msgstr "Melodees MIDI-Ausgang ({source}) verbinden mit:"
+
+msgid "Connect"
+msgstr "Verbinden"
+
+msgid "Already connected."
+msgstr "Schon verbunden."

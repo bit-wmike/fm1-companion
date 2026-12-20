@@ -324,6 +324,23 @@ real USB (the fake answers at once), and how M-Flasher behaves when stdin is clo
 - FM1 Open sample protocol: reconstructed from the source code; on a real FM-1 only from a script with the app's own
   code (see “FM1 Open” above), not yet through the page “Samples & Kits”.
 
+### Melodee 2 beta, SHRUB, h1 (added 2026-11-29)
+
+Nothing in this section has run on a real FM-1 through the app. Written from Melodee 2.0.0-beta.1's source (tag commit
+089fa15), h1 v0.4.0's source (commit d239dbf, fm1-base 548a2b0) and, for SHRUB (closed source), only from third-party
+notes. The tests use synthetic devices and files.
+
+| Function | Status |
+|---|---|
+| Recognising Melodee 2 by its INFO ("MELODEE v2…"), the label "Melodee 2 beta, read only" | not run on hardware |
+| Read-only backup of Melodee 2 (65 objects, kits 92–99 up to 438 KB each) | not run on hardware |
+| Refusing every restore onto Melodee 2 and of a Melodee 2 backup; the transport's read-only gate (`melodee2.read_only`) | checked against a fake device only |
+| Studio: no fetch from, no opening of, no write-back to Melodee 2 | checked in tests only |
+| Editor page: Melodee 2's own editor from the repository at the device's tag | not run (that editor is not on Melodee's site yet) |
+| Recognising h1 by its update ID `FM-1_481XXYYZZ` and its USB name "h1 FM-1" | not run on hardware |
+| Recognising SHRUB | not possible yet: its USB name is not documented (`devices.USB_PRODUCT_NAMES` has an empty row for it) |
+| MIDI › Connections › “Melodee plays the other FM-1s” (Melodee's MIDI out to the other FM-1s) | checked against parsed `aconnect` output only |
+
 ### Audio, desktop, installation
 - Recording via PipeWire/ALSA from the FM-1, clock-accurate recording with a real MIDI clock.
 - FluidSynth sound module: command line and router rules only tested against a dummy.

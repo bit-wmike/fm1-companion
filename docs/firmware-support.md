@@ -375,6 +375,26 @@ rewrite and answers none of it, so it has no row there. What the app does with i
 | Studio | no twin. It would take: `host/twin.c` + `host/hal.c` (SLOOP 3's own PC twin: screen, panel, both cores, flash, USB MIDI) compiled to WASM with the twin ABI of `fm1companion/sims/_studio/twin-core.js` (`st_*`), audio out of its block renderer, its flash as the state, and backups through `sloop3bk` |
 
 
+## Melodee 2, SHRUB and h1 (2026-11-29; not in the table above)
+
+| | Melodee 2.0.0-beta.1 | SHRUB | h1 (handy-1) v0.4.0 |
+|---|---|---|---|
+| Source looked at | keremimo/melodee tag `v2.0.0-beta.1` (089fa15) | none (closed source) | jakehandy/h1 tag `v0.4.0` (d239dbf), fm1-base 548a2b0 |
+| INFO | "MELODEE v2.0.0-beta.1" (`firmware/src/editor.c`) | not documented | none: fm1-base answers no Felucca INFO (its own `7D 4C …` requests are for development) |
+| Update ID | Melodee's | `FM-1_901` per ekim-pl/awesome-fm1 – shared with DUELL, Selva1, Quod, so it names nothing | `FM-1_481XXYYZZ` (`app/fm1.toml` id_prefix, CHANGELOG: v0.4.0 = `FM-1_481000400`); `FM-1_481026` is B1 Drawbar Organ |
+| USB product name | "Melodee FM-1" (`usb.c`) | **not documented** | "h1 FM-1" (`app/fm1.toml` usb_product) |
+| Backups | Felucca protocol, 65 objects; **read only** in the app (`melodee2.py`) | none | none |
+| Studio twin | none (the Melodee twin is 1.6) | none | none |
+| Installed by the app | no – only its web installer converts 1.x data | no – its author's installer page | no – The Firmware Hub |
+
+### Telling the app a USB name
+
+A firmware the app knows only by its USB product name is a row of `devices.USB_PRODUCT_NAMES`: a regular expression,
+the firmware key and the source. Only firmwares with **no write path** in the app (`devices.NAME_ONLY_FIRMWARES`: no
+editor protocol, no backup, no Studio) may be named this way, so a wrong name can never start a firmware-specific write.
+SHRUB's row has an empty pattern until a real unit shows its name: on the Pi, `lsusb -v -d 1209: | grep -i iProduct`
+(or `cat /sys/bus/usb/devices/*/product`) and the client name in `aconnect -l`.
+
 ## The newer FM-1's flash chip (2026-11-17)
 
 FM-1s sold from late 2026 (the M-VAVE logo on the front) carry a UCUN UC25HQ80 flash (JEDEC ID 0xB36014) instead of
