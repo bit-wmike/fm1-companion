@@ -177,7 +177,7 @@ msgstr ""
 msgid "no write permission"
 msgstr ""
 
-#: fm1companion/autobackup.py:431 fm1companion/config.py:223
+#: fm1companion/autobackup.py:431 fm1companion/config.py:222
 #: fm1companion/ui/device.py:33
 msgid "the drive is full"
 msgstr ""
@@ -558,7 +558,7 @@ msgstr ""
 
 #: fm1companion/backup_inspect.py:40
 #: fm1companion/ui/pages/backup_browser.py:225
-#: fm1companion/ui/pages/presets.py:48 fm1companion/ui/pages/presets.py:943
+#: fm1companion/ui/pages/presets.py:48 fm1companion/ui/pages/presets.py:930
 #: fm1companion/ui/wizard.py:362
 msgid "Presets"
 msgstr ""
@@ -1277,11 +1277,11 @@ msgstr ""
 #: fm1companion/backup_inspect.py:1287 fm1companion/ui/backups_page.py:526
 #: fm1companion/ui/linkimport_dialog.py:321
 #: fm1companion/ui/pages/discover.py:756
-#: fm1companion/ui/settings_dialog.py:413
+#: fm1companion/ui/settings_dialog.py:409
 msgid "Firmware"
 msgstr ""
 
-#: fm1companion/backup_inspect.py:1288 fm1companion/ui/pages/devices.py:412
+#: fm1companion/backup_inspect.py:1288 fm1companion/ui/pages/devices.py:417
 msgid "State of"
 msgstr ""
 
@@ -1480,103 +1480,103 @@ msgstr ""
 msgid "Image too large"
 msgstr ""
 
-#: fm1companion/config.py:152 fm1companion/config.py:205
+#: fm1companion/config.py:151 fm1companion/config.py:204
 #, python-brace-format
 msgid "{name}: not a yes/no value"
 msgstr ""
 
-#: fm1companion/config.py:155 fm1companion/config.py:158
-#: fm1companion/config.py:204
+#: fm1companion/config.py:154 fm1companion/config.py:157
+#: fm1companion/config.py:203
 #, python-brace-format
 msgid "{name}: not a number"
 msgstr ""
 
-#: fm1companion/config.py:160 fm1companion/config.py:206
+#: fm1companion/config.py:159 fm1companion/config.py:205
 #, python-brace-format
 msgid "{name}: not a text"
 msgstr ""
 
-#: fm1companion/config.py:163
+#: fm1companion/config.py:162
 #, python-brace-format
 msgid "{name}: not a list"
 msgstr ""
 
-#: fm1companion/config.py:170
+#: fm1companion/config.py:169
 #, python-brace-format
 msgid "{name}: {n} invalid entries removed"
 msgstr ""
 
-#: fm1companion/config.py:172 fm1companion/config.py:194
+#: fm1companion/config.py:171 fm1companion/config.py:193
 #, python-brace-format
 msgid "{name}: not a dictionary"
 msgstr ""
 
-#: fm1companion/config.py:181
+#: fm1companion/config.py:180
 msgid "the file contains no JSON object"
 msgstr ""
 
-#: fm1companion/config.py:209
+#: fm1companion/config.py:208
 #, python-brace-format
 msgid "{name}: empty"
 msgstr ""
 
-#: fm1companion/config.py:222 fm1companion/config.py:222
+#: fm1companion/config.py:221 fm1companion/config.py:221
 msgid "no permission"
 msgstr ""
 
-#: fm1companion/config.py:223 fm1companion/ui/device.py:33
+#: fm1companion/config.py:222 fm1companion/ui/device.py:33
 msgid "the drive is write-protected"
 msgstr ""
 
-#: fm1companion/config.py:224
+#: fm1companion/config.py:223
 msgid "part of the path is a file instead of a folder"
 msgstr ""
 
-#: fm1companion/config.py:225
+#: fm1companion/config.py:224
 msgid "there is a folder instead of the file"
 msgstr ""
 
-#: fm1companion/config.py:225
+#: fm1companion/config.py:224
 msgid "your storage quota is full"
 msgstr ""
 
-#: fm1companion/config.py:226
+#: fm1companion/config.py:225
 msgid "read/write error of the drive"
 msgstr ""
 
-#: fm1companion/config.py:257
+#: fm1companion/config.py:256
 #, python-brace-format
 msgid "The settings file was damaged ({error})."
 msgstr ""
 
-#: fm1companion/config.py:263 fm1companion/config.py:359
+#: fm1companion/config.py:262 fm1companion/config.py:358
 msgid "The last backup (config.json.bak) was loaded."
 msgstr ""
 
-#: fm1companion/config.py:331
+#: fm1companion/config.py:330
 #, python-brace-format
 msgid "The settings could not be saved ({folder}: {reason}). They apply until you quit the app."
 msgstr ""
 
-#: fm1companion/config.py:355
+#: fm1companion/config.py:354
 #, python-brace-format
 msgid "The settings file is not readable ({error}). The default settings apply; check the permissions of your folder ~/.config."
 msgstr ""
 
-#: fm1companion/config.py:358
+#: fm1companion/config.py:357
 #, python-brace-format
 msgid "The settings file was damaged and was put aside as “{name}”."
 msgstr ""
 
-#: fm1companion/config.py:361
+#: fm1companion/config.py:360
 msgid "The default settings apply again."
 msgstr ""
 
-#: fm1companion/config.py:363
+#: fm1companion/config.py:362
 msgid "The settings contained invalid values; they were replaced by default values."
 msgstr ""
 
-#: fm1companion/config.py:364
+#: fm1companion/config.py:363
 #, python-brace-format
 msgid "Affected: {fields}."
 msgstr ""
@@ -3390,7 +3390,7 @@ msgstr ""
 msgid "<b>Only for an FM-1 without the logo on the front.</b> The newer FM-1s (M-VAVE logo on the front, sold from late 2026) have another flash chip (UC25HQ80). {why} {strands} The app does not know which unit this is – please confirm below, or say it on the page “Devices”."
 msgstr ""
 
-#: fm1companion/flash/planner.py:941 fm1companion/ui/firmware_page.py:1733
+#: fm1companion/flash/planner.py:941 fm1companion/ui/firmware_page.py:1705
 msgid "Write resources"
 msgstr ""
 
@@ -3734,10 +3734,10 @@ msgstr ""
 msgid "factory (V13–V15)"
 msgstr ""
 
-#: fm1companion/flash/texts.py:76 fm1companion/ui/firmware_page.py:901
-#: fm1companion/ui/firmware_page.py:1208 fm1companion/ui/firmware_page.py:1433
-#: fm1companion/ui/fm1_page.py:234 fm1companion/ui/main_window.py:1074
-#: fm1companion/ui/overview.py:236 fm1companion/ui/pages/devices.py:30
+#: fm1companion/flash/texts.py:76 fm1companion/ui/firmware_page.py:893
+#: fm1companion/ui/firmware_page.py:1202 fm1companion/ui/firmware_page.py:1427
+#: fm1companion/ui/fm1_page.py:234 fm1companion/ui/main_window.py:1079
+#: fm1companion/ui/overview.py:180 fm1companion/ui/pages/devices.py:30
 #: fm1companion/ui/pages/recovery.py:512 fm1companion/ui/statusbar.py:24
 msgid "unknown"
 msgstr ""
@@ -4473,7 +4473,7 @@ msgstr ""
 msgid "REFUSED: {reason} Nothing was erased."
 msgstr ""
 
-#: fm1companion/flash/texts.py:481 fm1companion/ui/common.py:536
+#: fm1companion/flash/texts.py:481 fm1companion/ui/common.py:557
 #, python-brace-format
 msgid "ERROR: {error}"
 msgstr ""
@@ -5429,7 +5429,7 @@ msgstr ""
 #: fm1companion/linkimport.py:614 fm1companion/ui/fm1_page.py:180
 #: fm1companion/ui/pages/backup_browser.py:218
 #: fm1companion/ui/pages/discover.py:777 fm1companion/ui/pages/presets.py:97
-#: fm1companion/ui/pages/presets.py:149 fm1companion/ui/projects_page.py:86
+#: fm1companion/ui/pages/presets.py:148 fm1companion/ui/projects_page.py:86
 #: fm1companion/ui/samples_page.py:105
 msgid "Name"
 msgstr ""
@@ -9199,7 +9199,7 @@ msgstr ""
 msgid "No telemetry, no accounts. The app only asks for two things automatically (can be switched off): when an FM-1 is plugged in, the version list of its firmware on GitHub, and when the catalog is opened, the catalog of awesome-fm-1 with preview images. Everything else only when you click. Bug reports are only saved locally."
 msgstr ""
 
-#: fm1companion/ui/about.py:36 fm1companion/ui/main_window.py:606
+#: fm1companion/ui/about.py:36 fm1companion/ui/main_window.py:611
 #, python-brace-format
 msgid "About {name}"
 msgstr ""
@@ -9251,7 +9251,7 @@ msgstr ""
 
 #: fm1companion/ui/about.py:91 fm1companion/ui/about.py:143
 #: fm1companion/ui/clean_check.py:166 fm1companion/ui/common.py:319
-#: fm1companion/ui/common.py:512 fm1companion/ui/crash.py:267
+#: fm1companion/ui/common.py:533 fm1companion/ui/crash.py:267
 #: fm1companion/ui/linkimport_dialog.py:404 fm1companion/ui/notify.py:124
 #: fm1companion/ui/notify.py:391 fm1companion/ui/pages/discover.py:1147
 #: fm1companion/ui/slicer_dialog.py:145 fm1companion/ui/statusbar.py:159
@@ -9264,7 +9264,7 @@ msgid "Pages"
 msgstr ""
 
 #: fm1companion/ui/about.py:125 fm1companion/ui/about.py:128
-#: fm1companion/ui/main_window.py:598
+#: fm1companion/ui/main_window.py:603
 msgid "Keyboard shortcuts"
 msgstr ""
 
@@ -9276,7 +9276,7 @@ msgstr ""
 msgid "Filter …"
 msgstr ""
 
-#: fm1companion/ui/about.py:134 fm1companion/ui/palette.py:93
+#: fm1companion/ui/about.py:134 fm1companion/ui/palette.py:96
 msgid "Action"
 msgstr ""
 
@@ -9463,7 +9463,7 @@ msgid "The FM-1 does not respond. Check the cable and reconnect."
 msgstr ""
 
 #: fm1companion/ui/backups_page.py:108 fm1companion/ui/backups_page.py:118
-#: fm1companion/ui/firmware_page.py:717 fm1companion/ui/flash_tools.py:771
+#: fm1companion/ui/firmware_page.py:709 fm1companion/ui/flash_tools.py:771
 msgid "Backup not possible"
 msgstr ""
 
@@ -9566,7 +9566,7 @@ msgstr ""
 
 #: fm1companion/ui/backups_page.py:313 fm1companion/ui/backups_page.py:544
 #: fm1companion/ui/main_window.py:339 fm1companion/ui/main_window.py:530
-#: fm1companion/ui/overview.py:111 fm1companion/ui/overview.py:147
+#: fm1companion/ui/overview.py:93
 msgid "Back up now"
 msgstr ""
 
@@ -9655,7 +9655,7 @@ msgid "Automatic backup"
 msgstr ""
 
 #: fm1companion/ui/backups_page.py:512 fm1companion/ui/main_window.py:46
-#: fm1companion/ui/pages/devices.py:259
+#: fm1companion/ui/pages/devices.py:260
 msgid "Backups"
 msgstr ""
 
@@ -9672,7 +9672,7 @@ msgid "pinned only"
 msgstr ""
 
 #: fm1companion/ui/backups_page.py:526 fm1companion/ui/backups_page.py:1159
-#: fm1companion/ui/firmware_page.py:1104 fm1companion/ui/pages/discover.py:422
+#: fm1companion/ui/firmware_page.py:1096 fm1companion/ui/pages/discover.py:422
 #: fm1companion/ui/pages/discover.py:756 fm1companion/ui/pages/studio.py:57
 #: fm1companion/ui/projects_page.py:86
 msgid "Date"
@@ -9680,15 +9680,15 @@ msgstr ""
 
 #: fm1companion/ui/backups_page.py:526 fm1companion/ui/backups_page.py:1159
 #: fm1companion/ui/fm1_page.py:98 fm1companion/ui/main_window.py:313
-#: fm1companion/ui/overview.py:59 fm1companion/ui/pages/__init__.py:30
-#: fm1companion/ui/pages/presets.py:149 fm1companion/ui/pages/studio.py:57
+#: fm1companion/ui/overview.py:41 fm1companion/ui/pages/__init__.py:30
+#: fm1companion/ui/pages/presets.py:148 fm1companion/ui/pages/studio.py:57
 #: fm1companion/ui/projects_page.py:86
 msgid "Device"
 msgstr ""
 
 #: fm1companion/ui/backups_page.py:526
 #: fm1companion/ui/pages/backup_browser.py:418
-#: fm1companion/ui/pages/presets.py:97 fm1companion/ui/pages/presets.py:149
+#: fm1companion/ui/pages/presets.py:97 fm1companion/ui/pages/presets.py:148
 msgid "Kind"
 msgstr ""
 
@@ -9703,7 +9703,7 @@ msgstr ""
 #: fm1companion/ui/pages/backup_browser.py:199
 #: fm1companion/ui/pages/discover.py:422 fm1companion/ui/projects_page.py:41
 #: fm1companion/ui/projects_page.py:86 fm1companion/ui/projects_page.py:234
-#: fm1companion/ui/projects_page.py:393 fm1companion/ui/recorder_page.py:157
+#: fm1companion/ui/projects_page.py:393 fm1companion/ui/recorder_page.py:159
 #: fm1companion/ui/storage_tab.py:35
 msgid "Size"
 msgstr ""
@@ -9728,11 +9728,11 @@ msgstr ""
 msgid "Restore everything …"
 msgstr ""
 
-#: fm1companion/ui/backups_page.py:549
+#: fm1companion/ui/backups_page.py:552
 msgid "Extract projects"
 msgstr ""
 
-#: fm1companion/ui/backups_page.py:555 fm1companion/ui/backups_page.py:1000
+#: fm1companion/ui/backups_page.py:553 fm1companion/ui/backups_page.py:1000
 #: fm1companion/ui/pages/backup_browser.py:166
 #: fm1companion/ui/pages/backup_browser.py:419
 #: fm1companion/ui/pages/backup_browser.py:642
@@ -9740,66 +9740,66 @@ msgctxt "backup"
 msgid "Note"
 msgstr ""
 
-#: fm1companion/ui/backups_page.py:556 fm1companion/ui/backups_page.py:1009
+#: fm1companion/ui/backups_page.py:554 fm1companion/ui/backups_page.py:1009
 #: fm1companion/ui/pages/backup_browser.py:167
 #: fm1companion/ui/pages/backup_browser.py:419
 #: fm1companion/ui/pages/backup_browser.py:650
-#: fm1companion/ui/pages/presets.py:149 fm1companion/ui/pages/presets.py:822
-#: fm1companion/ui/pages/presets.py:832 fm1companion/ui/samples_page.py:73
+#: fm1companion/ui/pages/presets.py:148 fm1companion/ui/pages/presets.py:809
+#: fm1companion/ui/pages/presets.py:819 fm1companion/ui/samples_page.py:73
 #: fm1companion/ui/samples_page.py:105 fm1companion/ui/samples_page.py:601
 msgid "Labels"
 msgstr ""
 
-#: fm1companion/ui/backups_page.py:556
+#: fm1companion/ui/backups_page.py:554
 msgid "e.g. “before firmware change”, “live set October”"
 msgstr ""
 
-#: fm1companion/ui/backups_page.py:557
+#: fm1companion/ui/backups_page.py:555
 #: fm1companion/ui/pages/backup_browser.py:168
 msgid "Pin"
 msgstr ""
 
-#: fm1companion/ui/backups_page.py:558
+#: fm1companion/ui/backups_page.py:556
 msgid "Pinned backups are never deleted automatically"
 msgstr ""
 
-#: fm1companion/ui/backups_page.py:559 fm1companion/ui/projects_page.py:114
+#: fm1companion/ui/backups_page.py:557 fm1companion/ui/projects_page.py:114
 msgid "Add file …"
 msgstr ""
 
-#: fm1companion/ui/backups_page.py:560
+#: fm1companion/ui/backups_page.py:558
 msgid "A backup file (.json) – or the SLOOP 3 editor's own backup (.s3b), taken over as a SLOOP 3 backup"
 msgstr ""
 
-#: fm1companion/ui/backups_page.py:562
+#: fm1companion/ui/backups_page.py:560
 msgid "As .s3b …"
 msgstr ""
 
-#: fm1companion/ui/backups_page.py:563
+#: fm1companion/ui/backups_page.py:561
 msgid "Save a SLOOP 3 backup as the SLOOP 3 editor's own file (.s3b: the project and your sounds)"
 msgstr ""
 
-#: fm1companion/ui/backups_page.py:564 fm1companion/ui/backups_page.py:1366
-#: fm1companion/ui/backups_page.py:1366 fm1companion/ui/pages/midi.py:1141
-#: fm1companion/ui/pages/presets.py:666 fm1companion/ui/pages/presets.py:669
-#: fm1companion/ui/pages/presets.py:696 fm1companion/ui/pages/presets.py:921
-#: fm1companion/ui/projects_page.py:112 fm1companion/ui/projects_page.py:741
-#: fm1companion/ui/projects_page.py:743 fm1companion/ui/projects_page.py:752
-#: fm1companion/ui/projects_page.py:754 fm1companion/ui/recorder_page.py:188
-#: fm1companion/ui/recorder_page.py:584 fm1companion/ui/recorder_page.py:586
-#: fm1companion/ui/recorder_page.py:591 fm1companion/ui/samples_page.py:153
-#: fm1companion/ui/samples_page.py:701 fm1companion/ui/storage_tab.py:185
-#: fm1companion/ui/storage_tab.py:242 fm1companion/ui/storage_tab.py:396
-msgid "Delete"
-msgstr ""
-
-#: fm1companion/ui/backups_page.py:567 fm1companion/ui/feedback.py:76
-#: fm1companion/ui/main_window.py:1099 fm1companion/ui/pages/presets.py:168
+#: fm1companion/ui/backups_page.py:562 fm1companion/ui/feedback.py:76
+#: fm1companion/ui/main_window.py:1104 fm1companion/ui/pages/presets.py:166
 #: fm1companion/ui/pages/project_view.py:763
 #: fm1companion/ui/pages/project_view.py:775
 #: fm1companion/ui/pages/recovery.py:919 fm1companion/ui/pages/studio.py:1281
 #: fm1companion/ui/storage_tab.py:42 fm1companion/ui/storage_tab.py:350
 msgid "Open folder"
+msgstr ""
+
+#: fm1companion/ui/backups_page.py:564 fm1companion/ui/backups_page.py:1368
+#: fm1companion/ui/backups_page.py:1368 fm1companion/ui/pages/midi.py:1141
+#: fm1companion/ui/pages/presets.py:653 fm1companion/ui/pages/presets.py:656
+#: fm1companion/ui/pages/presets.py:683 fm1companion/ui/pages/presets.py:908
+#: fm1companion/ui/projects_page.py:112 fm1companion/ui/projects_page.py:741
+#: fm1companion/ui/projects_page.py:743 fm1companion/ui/projects_page.py:752
+#: fm1companion/ui/projects_page.py:754 fm1companion/ui/recorder_page.py:190
+#: fm1companion/ui/recorder_page.py:586 fm1companion/ui/recorder_page.py:588
+#: fm1companion/ui/recorder_page.py:593 fm1companion/ui/samples_page.py:153
+#: fm1companion/ui/samples_page.py:701 fm1companion/ui/storage_tab.py:185
+#: fm1companion/ui/storage_tab.py:242 fm1companion/ui/storage_tab.py:396
+msgid "Delete"
 msgstr ""
 
 #: fm1companion/ui/backups_page.py:580
@@ -9918,7 +9918,7 @@ msgstr ""
 msgid "nothing yet"
 msgstr ""
 
-#: fm1companion/ui/backups_page.py:732 fm1companion/ui/overview.py:304
+#: fm1companion/ui/backups_page.py:732 fm1companion/ui/overview.py:236
 #, python-brace-format
 msgid "<b>Backup folder not reachable.</b> {error}"
 msgstr ""
@@ -10012,11 +10012,11 @@ msgstr ""
 msgid "Restore not possible"
 msgstr ""
 
-#: fm1companion/ui/backups_page.py:883 fm1companion/ui/pages/devices.py:459
+#: fm1companion/ui/backups_page.py:883 fm1companion/ui/pages/devices.py:464
 msgid "Check target"
 msgstr ""
 
-#: fm1companion/ui/backups_page.py:893 fm1companion/ui/pages/devices.py:468
+#: fm1companion/ui/backups_page.py:893 fm1companion/ui/pages/devices.py:473
 msgid "What is possible:"
 msgstr ""
 
@@ -10135,7 +10135,7 @@ msgstr ""
 
 #: fm1companion/ui/backups_page.py:970 fm1companion/ui/fm1_page.py:180
 #: fm1companion/ui/pages/backup_browser.py:218
-#: fm1companion/ui/pages/presets.py:97 fm1companion/ui/pages/presets.py:149
+#: fm1companion/ui/pages/presets.py:97 fm1companion/ui/pages/presets.py:148
 msgid "Slot"
 msgstr ""
 
@@ -10271,8 +10271,8 @@ msgid "SLOOP 3 editor backup taken over: {name} → {dest} (the project and your
 msgstr ""
 
 #: fm1companion/ui/backups_page.py:1124 fm1companion/ui/backups_page.py:1146
-#: fm1companion/ui/firmware_page.py:397 fm1companion/ui/firmware_page.py:1686
-#: fm1companion/ui/firmware_page.py:1780
+#: fm1companion/ui/firmware_page.py:390 fm1companion/ui/firmware_page.py:1658
+#: fm1companion/ui/firmware_page.py:1752
 #: fm1companion/ui/pages/backup_browser.py:35
 msgid "Not possible"
 msgstr ""
@@ -10326,7 +10326,7 @@ msgstr ""
 
 #: fm1companion/ui/backups_page.py:1159
 #: fm1companion/ui/pages/backup_browser.py:415
-#: fm1companion/ui/recorder_page.py:157 fm1companion/ui/samples_page.py:532
+#: fm1companion/ui/recorder_page.py:159 fm1companion/ui/samples_page.py:532
 msgid "File"
 msgstr ""
 
@@ -10371,106 +10371,106 @@ msgstr ""
 msgid "The same from a flash copy M-Flasher saved (a .bin of the whole flash)"
 msgstr ""
 
-#: fm1companion/ui/backups_page.py:1204
+#: fm1companion/ui/backups_page.py:1206
 msgid "A flash backup is a copy of the FM-1's whole flash (1 MiB): made here or on Recovery › Tools with M-Flasher in USB download mode, or in m-bootloader's MIDI MODE (Firmware+ › SLOOP 3). It holds this unit's boot area and factory data, so “Write back …” writes it only onto the FM-1 it came from – same unit ID and flash chip, checked by M-Flasher right before it writes – and only after a fresh backup of the current state."
-msgstr ""
-
-#: fm1companion/ui/backups_page.py:1239
-#, python-brace-format
-msgid "✓ matches – CRC-32 {crc}, the chip's own when copied"
 msgstr ""
 
 #: fm1companion/ui/backups_page.py:1241
 #, python-brace-format
-msgid "✗ {problem}"
+msgid "✓ matches – CRC-32 {crc}, the chip's own when copied"
 msgstr ""
 
 #: fm1companion/ui/backups_page.py:1243
+#, python-brace-format
+msgid "✗ {problem}"
+msgstr ""
+
+#: fm1companion/ui/backups_page.py:1245
 msgid "not checked"
 msgstr ""
 
-#: fm1companion/ui/backups_page.py:1260
+#: fm1companion/ui/backups_page.py:1262
 #, python-brace-format
 msgid "{n} flash backup"
 msgid_plural "{n} flash backups"
 msgstr[0] ""
 msgstr[1] ""
 
-#: fm1companion/ui/backups_page.py:1261
+#: fm1companion/ui/backups_page.py:1263
 msgid "No flash backups here yet."
 msgstr ""
 
-#: fm1companion/ui/backups_page.py:1266
+#: fm1companion/ui/backups_page.py:1268
 #: fm1companion/ui/pages/backup_browser.py:519
 #: fm1companion/ui/pages/backup_browser.py:609
-#: fm1companion/ui/pages/devices.py:479
+#: fm1companion/ui/pages/devices.py:484
 msgid "Nothing selected"
 msgstr ""
 
-#: fm1companion/ui/backups_page.py:1266
+#: fm1companion/ui/backups_page.py:1268
 msgid "Please select a flash backup in the list first."
 msgstr ""
 
-#: fm1companion/ui/backups_page.py:1303
+#: fm1companion/ui/backups_page.py:1305
 msgid "Flash copy (whole flash)"
 msgstr ""
 
-#: fm1companion/ui/backups_page.py:1304
+#: fm1companion/ui/backups_page.py:1306
 msgid "Flash copies (*.bin);;All files (*)"
 msgstr ""
 
-#: fm1companion/ui/backups_page.py:1321
+#: fm1companion/ui/backups_page.py:1323
 msgid "the WAV files cannot be written"
 msgstr ""
 
-#: fm1companion/ui/backups_page.py:1323 fm1companion/ui/backups_page.py:1346
+#: fm1companion/ui/backups_page.py:1325 fm1companion/ui/backups_page.py:1348
 msgid "Samples from the flash copy"
 msgstr ""
 
-#: fm1companion/ui/backups_page.py:1328
+#: fm1companion/ui/backups_page.py:1330
 msgid "No samples taken out"
 msgstr ""
 
-#: fm1companion/ui/backups_page.py:1339
+#: fm1companion/ui/backups_page.py:1341
 #, python-brace-format
 msgid "{slot} “{name}”: {n} sound"
 msgid_plural "{slot} “{name}”: {n} sounds"
 msgstr[0] ""
 msgstr[1] ""
 
-#: fm1companion/ui/backups_page.py:1344
+#: fm1companion/ui/backups_page.py:1346
 #, python-brace-format
 msgid "{n} WAV file is in {folder}:"
 msgid_plural "{n} WAV files are in {folder}:"
 msgstr[0] ""
 msgstr[1] ""
 
-#: fm1companion/ui/backups_page.py:1345
+#: fm1companion/ui/backups_page.py:1347
 #, python-brace-format
 msgid "No sample found in {name}."
 msgstr ""
 
-#: fm1companion/ui/backups_page.py:1348
+#: fm1companion/ui/backups_page.py:1350
 msgid "These four places are shared: SLOOP 2.8 keeps its samples at the same addresses and in the same format, so a copy made under SLOOP 2.8 gives SLOOP 2.8's samples. Nothing was sent to an FM-1."
 msgstr ""
 
-#: fm1companion/ui/backups_page.py:1365
+#: fm1companion/ui/backups_page.py:1367
 msgid "<b>This backup is pinned.</b>"
 msgstr ""
 
-#: fm1companion/ui/backups_page.py:1366
+#: fm1companion/ui/backups_page.py:1368
 #, python-brace-format
 msgid "Delete {name} permanently?"
 msgstr ""
 
-#: fm1companion/ui/backups_page.py:1369
+#: fm1companion/ui/backups_page.py:1371
 #, python-brace-format
 msgid "Deleted: {name}"
 msgstr ""
 
-#: fm1companion/ui/backups_page.py:1371 fm1companion/ui/pages/presets.py:927
+#: fm1companion/ui/backups_page.py:1373 fm1companion/ui/pages/presets.py:914
 #: fm1companion/ui/projects_page.py:748 fm1companion/ui/projects_page.py:759
-#: fm1companion/ui/samples_page.py:705 fm1companion/ui/settings_dialog.py:456
+#: fm1companion/ui/samples_page.py:705 fm1companion/ui/settings_dialog.py:452
 #: fm1companion/ui/storage_tab.py:191 fm1companion/ui/storage_tab.py:247
 #: fm1companion/ui/storage_tab.py:270 fm1companion/ui/storage_tab.py:312
 #: fm1companion/ui/storage_tab.py:411
@@ -10846,7 +10846,7 @@ msgstr ""
 #: fm1companion/ui/clean_check.py:498 fm1companion/ui/crash.py:358
 #: fm1companion/ui/flash_tools.py:395 fm1companion/ui/flash_tools.py:604
 #: fm1companion/ui/flash_tools.py:618 fm1companion/ui/flash_tools.py:678
-#: fm1companion/ui/flash_tools.py:1101 fm1companion/ui/pages/midi.py:309
+#: fm1companion/ui/flash_tools.py:1109 fm1companion/ui/pages/midi.py:309
 #: fm1companion/ui/pages/midi.py:662 fm1companion/ui/pages/recovery.py:777
 #: fm1companion/ui/risk_dialog.py:28 fm1companion/ui/sloop3_ui.py:484
 msgid "Continue"
@@ -10914,142 +10914,147 @@ msgstr ""
 msgid "Error"
 msgstr ""
 
-#: fm1companion/ui/common.py:366
+#: fm1companion/ui/common.py:384
 msgid "Proceed"
 msgstr ""
 
-#: fm1companion/ui/common.py:370 fm1companion/ui/common.py:447
-#: fm1companion/ui/firmware_page.py:325 fm1companion/ui/firmware_page.py:1544
+#: fm1companion/ui/common.py:391 fm1companion/ui/common.py:468
+#: fm1companion/ui/firmware_page.py:324 fm1companion/ui/firmware_page.py:1516
 #: fm1companion/ui/linkimport_dialog.py:153
 #: fm1companion/ui/linkimport_dialog.py:368
 #: fm1companion/ui/pages/presets.py:55 fm1companion/ui/pages/studio.py:79
 #: fm1companion/ui/pages/studio.py:178 fm1companion/ui/pages/studio.py:322
-#: fm1companion/ui/pages/studio.py:1209 fm1companion/ui/recorder_page.py:707
+#: fm1companion/ui/pages/studio.py:1209 fm1companion/ui/recorder_page.py:709
 #: fm1companion/ui/risk_dialog.py:29 fm1companion/ui/samplepacks_tab.py:74
-#: fm1companion/ui/settings_dialog.py:445 fm1companion/ui/sloop3_ui.py:651
+#: fm1companion/ui/settings_dialog.py:441 fm1companion/ui/sloop3_ui.py:651
 #: fm1companion/ui/wizard.py:318
 msgid "Cancel"
 msgstr ""
 
-#: fm1companion/ui/common.py:416
+#: fm1companion/ui/common.py:437
 #, python-brace-format
 msgid "{title} – running …"
 msgstr ""
 
-#: fm1companion/ui/common.py:432 fm1companion/ui/common.py:480
+#: fm1companion/ui/common.py:453 fm1companion/ui/common.py:501
 #: fm1companion/ui/crash.py:352 fm1companion/ui/crash.py:355
 msgid "Show details"
 msgstr ""
 
-#: fm1companion/ui/common.py:449
+#: fm1companion/ui/common.py:470
 msgid "Cancels at the next safe point."
 msgstr ""
 
-#: fm1companion/ui/common.py:450
+#: fm1companion/ui/common.py:471
 msgid "This operation cannot be cancelled safely – please wait until it is finished."
 msgstr ""
 
-#: fm1companion/ui/common.py:476
+#: fm1companion/ui/common.py:497
 msgid "Cancellation requested – takes effect at the next safe point."
 msgstr ""
 
-#: fm1companion/ui/common.py:480 fm1companion/ui/crash.py:355
+#: fm1companion/ui/common.py:501 fm1companion/ui/crash.py:355
 msgid "Hide details"
 msgstr ""
 
-#: fm1companion/ui/common.py:523
+#: fm1companion/ui/common.py:544
 #, python-brace-format
 msgid "{title}: done."
 msgstr ""
 
-#: fm1companion/ui/common.py:524 fm1companion/ui/pages/studio.py:1239
+#: fm1companion/ui/common.py:545 fm1companion/ui/pages/studio.py:1239
 msgid "Finished"
 msgstr ""
 
-#: fm1companion/ui/common.py:541
+#: fm1companion/ui/common.py:562
 msgid "Failed"
 msgstr ""
 
-#: fm1companion/ui/common.py:701
+#: fm1companion/ui/common.py:722
 msgid "Show/hide background and details"
 msgstr ""
 
-#: fm1companion/ui/common.py:855
+#: fm1companion/ui/common.py:876
 msgid "another FM-1"
 msgstr ""
 
-#: fm1companion/ui/common.py:920
+#: fm1companion/ui/common.py:941
 #, python-brace-format
 msgid "This undo belongs to {device} – please connect that device again. (Otherwise the old content would end up on the wrong FM-1.)"
 msgstr ""
 
-#: fm1companion/ui/common.py:930
+#: fm1companion/ui/common.py:951
 msgid "Undo not possible"
 msgstr ""
 
-#: fm1companion/ui/common.py:944
+#: fm1companion/ui/common.py:965
 #, python-brace-format
 msgid "No write permission ({path}) – please check the folder's permissions or choose a different main folder in the settings."
 msgstr ""
 
-#: fm1companion/ui/common.py:946
+#: fm1companion/ui/common.py:967
 msgid "No write permission – please check the folder's permissions or choose a different main folder in the settings."
 msgstr ""
 
-#: fm1companion/ui/common.py:949
+#: fm1companion/ui/common.py:970
 #, python-brace-format
 msgid "The storage device is full ({path})."
 msgstr ""
 
-#: fm1companion/ui/common.py:949
+#: fm1companion/ui/common.py:970
 msgid "The storage device is full."
 msgstr ""
 
-#: fm1companion/ui/common.py:951
+#: fm1companion/ui/common.py:972
 #, python-brace-format
 msgid "File or folder not found ({path})."
 msgstr ""
 
-#: fm1companion/ui/common.py:951
+#: fm1companion/ui/common.py:972
 msgid "File or folder not found."
 msgstr ""
 
-#: fm1companion/ui/common.py:953
+#: fm1companion/ui/common.py:974
 #, python-brace-format
 msgid "This is a folder, not a file ({path})."
 msgstr ""
 
-#: fm1companion/ui/common.py:953
+#: fm1companion/ui/common.py:974
 msgid "This is a folder, not a file."
 msgstr ""
 
-#: fm1companion/ui/common.py:955
+#: fm1companion/ui/common.py:976
 #, python-brace-format
 msgid "Part of the path is not a folder ({path})."
 msgstr ""
 
-#: fm1companion/ui/common.py:955
+#: fm1companion/ui/common.py:976
 msgid "Part of the path is not a folder."
 msgstr ""
 
-#: fm1companion/ui/common.py:958
+#: fm1companion/ui/common.py:979
 #, python-brace-format
 msgid "File error ({path}): {error}"
 msgstr ""
 
-#: fm1companion/ui/common.py:959
+#: fm1companion/ui/common.py:980
 #, python-brace-format
 msgid "File error: {error}"
 msgstr ""
 
-#: fm1companion/ui/common.py:962
+#: fm1companion/ui/common.py:983
 #, python-brace-format
 msgid "{what}: {error}"
 msgstr ""
 
-#: fm1companion/ui/common.py:975
+#: fm1companion/ui/common.py:996
 #, python-brace-format
 msgid "Folder “{name}” cannot be created"
+msgstr ""
+
+#: fm1companion/ui/common.py:1103 fm1companion/ui/pages/discover.py:621
+#: fm1companion/ui/pages/discover.py:623 fm1companion/ui/pages/presets.py:136
+msgid "More"
 msgstr ""
 
 #: fm1companion/ui/crash.py:26
@@ -11237,7 +11242,7 @@ msgstr ""
 msgid "{device} – virtual"
 msgstr ""
 
-#: fm1companion/ui/device.py:432 fm1companion/ui/overview.py:232
+#: fm1companion/ui/device.py:432 fm1companion/ui/overview.py:176
 msgid "update mode"
 msgstr ""
 
@@ -11256,7 +11261,7 @@ msgstr ""
 msgid "{firmware} (public beta)"
 msgstr ""
 
-#: fm1companion/ui/device.py:439 fm1companion/ui/overview.py:234
+#: fm1companion/ui/device.py:439 fm1companion/ui/overview.py:178
 msgid "unknown – please choose"
 msgstr ""
 
@@ -11284,7 +11289,7 @@ msgstr ""
 msgid "connected – MIDI only (firmware without editor protocol)"
 msgstr ""
 
-#: fm1companion/ui/device.py:458 fm1companion/ui/main_window.py:1030
+#: fm1companion/ui/device.py:458 fm1companion/ui/main_window.py:1035
 msgid "not connected"
 msgstr ""
 
@@ -11293,7 +11298,7 @@ msgid "in update mode – finish the installation (page “Recovery”)"
 msgstr ""
 
 #: fm1companion/ui/device.py:532 fm1companion/ui/device.py:1337
-#: fm1companion/ui/main_window.py:1058 fm1companion/ui/pages/midi.py:1363
+#: fm1companion/ui/main_window.py:1063 fm1companion/ui/pages/midi.py:1363
 msgid "FM-1 disconnected"
 msgstr ""
 
@@ -11377,7 +11382,7 @@ msgstr ""
 #: fm1companion/ui/device.py:1203 fm1companion/ui/device.py:1274
 #: fm1companion/ui/device.py:1276 fm1companion/ui/flash_tools.py:454
 #: fm1companion/ui/hw_revision.py:22 fm1companion/ui/hw_revision.py:44
-#: fm1companion/ui/overview.py:224 fm1companion/ui/pages/recovery.py:649
+#: fm1companion/ui/overview.py:168 fm1companion/ui/pages/recovery.py:649
 #: fm1companion/ui/pages/recovery.py:689
 msgid "Which FM-1 is this?"
 msgstr ""
@@ -11420,7 +11425,7 @@ msgstr ""
 msgid "disconnected"
 msgstr ""
 
-#: fm1companion/ui/device.py:1347 fm1companion/ui/firmware_page.py:624
+#: fm1companion/ui/device.py:1347 fm1companion/ui/firmware_page.py:617
 #: fm1companion/ui/pages/recovery.py:884 fm1companion/ui/pages/voices.py:664
 #: fm1companion/ui/samples_page.py:1279 fm1companion/ui/samples_page.py:1351
 msgid "No device"
@@ -11451,7 +11456,7 @@ msgstr ""
 msgid "Editor"
 msgstr ""
 
-#: fm1companion/ui/editor_page.py:40 fm1companion/ui/firmware_page.py:1119
+#: fm1companion/ui/editor_page.py:40 fm1companion/ui/firmware_page.py:1111
 msgid "Reload"
 msgstr ""
 
@@ -11632,938 +11637,910 @@ msgstr ""
 msgid "RESULT: {text}"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:162
+#: fm1companion/ui/firmware_page.py:163
 #, python-brace-format
 msgid "The FM-1 now runs the original firmware V15 and shows its unit ID – it is not “{name}”{other}. The target firmware was NOT written: it was planned for “{name}”, and this unit may have the other flash chip. The FM-1 keeps running V15. Connect it again, check which FM-1 it is, and plan the installation anew."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:166
+#: fm1companion/ui/firmware_page.py:167
 #, python-brace-format
 msgid " but “{other}”"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:287
+#: fm1companion/ui/firmware_page.py:288
 msgid "Installation plan"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:307
+#: fm1companion/ui/firmware_page.py:308
 msgid "Expert: install directly without the V15 step"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:308
+#: fm1companion/ui/firmware_page.py:309
 msgid "Skips the original V15 before the switch – against what most firmware authors expect. Only for experts; the choice is not remembered."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:312 fm1companion/ui/firmware_page.py:374
-msgid "Make a backup first (recommended)"
-msgstr ""
-
-#: fm1companion/ui/firmware_page.py:320
+#: fm1companion/ui/firmware_page.py:319
 msgid "Dry run only: check everything, write nothing"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:323 fm1companion/ui/firmware_page.py:341
+#: fm1companion/ui/firmware_page.py:322 fm1companion/ui/firmware_page.py:339
 #: fm1companion/ui/flash_tools.py:778 fm1companion/ui/pages/discover.py:502
 #: fm1companion/ui/pages/discover.py:1144
 msgid "Install"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:328 fm1companion/ui/firmware_page.py:437
+#: fm1companion/ui/firmware_page.py:327 fm1companion/ui/firmware_page.py:430
 msgid "Please confirm above"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:341
+#: fm1companion/ui/firmware_page.py:339
 msgid "Start dry run"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:364
+#: fm1companion/ui/firmware_page.py:362
 msgid "Mandatory: according to the catalog, this firmware is only installed from the original V15."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:367
+#: fm1companion/ui/firmware_page.py:365
 msgid "Without the V15 step: not the start most firmware authors expect (see Notes)."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:372
-msgid "Make a backup first (mandatory when switching with V16)"
-msgstr ""
-
-#: fm1companion/ui/firmware_page.py:380
-msgid "Without backup: you have to confirm this explicitly below."
-msgstr ""
-
-#: fm1companion/ui/firmware_page.py:383
+#: fm1companion/ui/firmware_page.py:376
 msgid "Backup: this plan does not back up SLOOP 3's project, sounds and banks as a step of its own – the app does that on the page “Backups” (“Back up now”), before you start here."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:385
+#: fm1companion/ui/firmware_page.py:378
 msgid "The whole-flash backup in the plan keeps everything, SLOOP 3's data included."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:387
+#: fm1companion/ui/firmware_page.py:380
 msgid "Backup: the app cannot make a backup of the running firmware (no editor protocol). Back up important projects first with the firmware's own tool."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:389
+#: fm1companion/ui/firmware_page.py:382
 msgid "The whole-flash backup in the plan keeps everything."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:390
+#: fm1companion/ui/firmware_page.py:383
 msgid "writes"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:400 fm1companion/ui/pages/discover.py:422
+#: fm1companion/ui/firmware_page.py:393 fm1companion/ui/pages/discover.py:422
 msgid "Notes"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:404
+#: fm1companion/ui/firmware_page.py:397
 msgid "While writing, do not unplug the USB cable and do not switch the FM-1 off."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:409
+#: fm1companion/ui/firmware_page.py:402
 msgid "What is no longer on the device afterwards:"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:437
+#: fm1companion/ui/firmware_page.py:430
 msgid "Not possible – see above"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:441
+#: fm1companion/ui/firmware_page.py:434
 msgid "Original V15 is running. Continuing with the target firmware …"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:450
+#: fm1companion/ui/firmware_page.py:443
 msgid "Stops the installation as long as nothing has been written to the FM-1. Once the FM-1 switches to update mode, the installation runs to the end – stopping there would leave the FM-1 in update mode."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:453
+#: fm1companion/ui/firmware_page.py:446
 msgid "The installation can no longer be cancelled – please wait until it is finished."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:458
+#: fm1companion/ui/firmware_page.py:451
 msgid "<b>Do not unplug and do not switch off now.</b> The FM-1 is writing its firmware. This takes a few minutes – after that it restarts by itself."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:467 fm1companion/ui/firmware_page.py:496
+#: fm1companion/ui/firmware_page.py:460 fm1companion/ui/firmware_page.py:489
 msgid "Cancel (only before writing)"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:496
+#: fm1companion/ui/firmware_page.py:489
 msgid "Can no longer be cancelled"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:503
+#: fm1companion/ui/firmware_page.py:496
 msgid "Cancellation requested – the app stops before anything is written to the FM-1. If it turns out to be too late for that, the next lines say so."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:519
+#: fm1companion/ui/firmware_page.py:512
 msgctxt "install state"
 msgid "Cancelled"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:545 fm1companion/ui/firmware_page.py:778
-#: fm1companion/ui/firmware_page.py:799 fm1companion/ui/firmware_page.py:802
-#: fm1companion/ui/firmware_page.py:821 fm1companion/ui/firmware_page.py:856
-#: fm1companion/ui/firmware_page.py:885 fm1companion/ui/pages/recovery.py:597
+#: fm1companion/ui/firmware_page.py:538 fm1companion/ui/firmware_page.py:770
+#: fm1companion/ui/firmware_page.py:791 fm1companion/ui/firmware_page.py:794
+#: fm1companion/ui/firmware_page.py:813 fm1companion/ui/firmware_page.py:848
+#: fm1companion/ui/firmware_page.py:877 fm1companion/ui/pages/recovery.py:597
 #, python-brace-format
 msgid "Technical details: {details}"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:554
+#: fm1companion/ui/firmware_page.py:547
 msgid "The original V15 is needed for this switch, but it is not on this computer and could not be downloaded."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:561
+#: fm1companion/ui/firmware_page.py:554
 #, python-brace-format
 msgid "Reason: {error} Nothing has been changed on the FM-1. Once you are online: Firmware+ › Install & Versions › “Download the original V15 for offline use” – after that the switch also works without internet."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:565
+#: fm1companion/ui/firmware_page.py:558
 msgid "For experts there is also “Expert: install directly without the V15 step” in the plan."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:572
+#: fm1companion/ui/firmware_page.py:565
 #, python-brace-format
 msgid "What is left in this app: the plan's “Expert: install directly without the V15 step” (an update loader of the Felucca family writes only the firmware area and leaves the boot area as it is). Whether {name} runs with the changed boot area of this FM-1, the app cannot tell. The clean way is download mode with another tool: “Recovery” page, stage 2 › Details (M-Flasher)."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:576
+#: fm1companion/ui/firmware_page.py:569
 #, python-brace-format
 msgid "For {name} the V15 step is mandatory, so this app has no direct way. The way out is download mode with another tool: see the “Recovery” page, stage 2 › Details (M-Flasher; the app's own “Write back original V15” only writes under the factory boot area and would refuse here too)."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:593
+#: fm1companion/ui/firmware_page.py:586
 msgid "The loader family of the package is unknown – it is not sent to any update loader."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:595
+#: fm1companion/ui/firmware_page.py:588
 #, python-brace-format
 msgid "This is not the unmodified original firmware ({identity})."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:597
+#: fm1companion/ui/firmware_page.py:590
 msgid "The file has changed since the plan (different checksum)."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:599
+#: fm1companion/ui/firmware_page.py:592
 #, python-brace-format
 msgid "{label}: {product}, SHA-256 {sha256}…, loader family {family}"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:602
+#: fm1companion/ui/firmware_page.py:595
 #, python-brace-format
 msgid "{line}, DAMAGED ({damage})"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:604
+#: fm1companion/ui/firmware_page.py:597
 #, python-brace-format
 msgid "{line} – OK"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:607
+#: fm1companion/ui/firmware_page.py:600
 #, python-brace-format
 msgid "{label} is not installed: {problems}"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:620 fm1companion/ui/firmware_page.py:1682
+#: fm1companion/ui/firmware_page.py:613 fm1companion/ui/firmware_page.py:1654
 #: fm1companion/ui/flash_tools.py:274 fm1companion/ui/pages/recovery.py:866
 #: fm1companion/ui/sloop3_ui.py:454
 msgid "Not a real FM-1"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:620 fm1companion/ui/firmware_page.py:1682
+#: fm1companion/ui/firmware_page.py:613 fm1companion/ui/firmware_page.py:1654
 msgid "The Studio twin is not a real FM-1 – firmware is only installed on a connected device. Please choose a real FM-1 at the top."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:624
+#: fm1companion/ui/firmware_page.py:617
 msgid "Please connect the FM-1 via USB."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:642
+#: fm1companion/ui/firmware_page.py:635
 msgid "own file"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:648 fm1companion/ui/firmware_page.py:1430
+#: fm1companion/ui/firmware_page.py:641 fm1companion/ui/firmware_page.py:1424
 #: fm1companion/ui/pages/recovery.py:510
 msgid "No FM-1 package"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:683
+#: fm1companion/ui/firmware_page.py:676
 #, python-brace-format
 msgid "{firmware} on {device}"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:685
+#: fm1companion/ui/firmware_page.py:678
 msgid "this FM-1"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:691
+#: fm1companion/ui/firmware_page.py:683
 msgid "Installation not possible"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:695
+#: fm1companion/ui/firmware_page.py:687
 msgid "Confirmation missing"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:695
+#: fm1companion/ui/firmware_page.py:687
 msgid "Please confirm all points in bold in the plan explicitly:"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:701
+#: fm1companion/ui/firmware_page.py:693
 msgid "Device has changed"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:702
+#: fm1companion/ui/firmware_page.py:694
 msgid "While the plan was open, the FM-1 was disconnected or another device became active. Nothing was written. Please connect the desired FM-1 or select it at the top left, and open the plan again."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:707
+#: fm1companion/ui/firmware_page.py:699
 msgid "No dry run for this way"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:708
+#: fm1companion/ui/firmware_page.py:700
 msgid "Installing through download mode has no dry run: M-Flasher checks the package and the unit itself and shows its plan before it writes – the app asks you then. Untick the dry run to go on. Nothing was written."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:718 fm1companion/ui/flash_tools.py:748
+#: fm1companion/ui/firmware_page.py:710 fm1companion/ui/flash_tools.py:748
 msgid "The plan includes a backup, but the connection to the FM-1 is gone in the meantime. Nothing was written. Please reconnect and open the plan again."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:734
+#: fm1companion/ui/firmware_page.py:726
 msgid "Backup folder not writable"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:757
+#: fm1companion/ui/firmware_page.py:749
 msgid "Cancelled – nothing was changed on the FM-1."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:758
+#: fm1companion/ui/firmware_page.py:750
 #, python-brace-format
 msgid "Cancelled after the intermediate step: {written} was written to the FM-1 – it now runs the original firmware V15. {name} was NOT written. To continue: Firmware+ › Install & Versions › “Continue: install {name}” (the V15 step is not repeated)."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:770
+#: fm1companion/ui/firmware_page.py:762
 msgid "Step: load & check all packages (before any writing) …"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:780 fm1companion/ui/pages/voices.py:449
+#: fm1companion/ui/firmware_page.py:772 fm1companion/ui/pages/voices.py:449
 msgid "Original V15"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:786
+#: fm1companion/ui/firmware_page.py:778
 msgid "Checksum not available: this release has no checksum file (confirmed in the plan)."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:800 fm1companion/ui/firmware_page.py:803
+#: fm1companion/ui/firmware_page.py:792 fm1companion/ui/firmware_page.py:795
 #, python-brace-format
 msgid "{error} Nothing has been changed on the FM-1."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:804
+#: fm1companion/ui/firmware_page.py:796
 msgid "All packages checked."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:808 fm1companion/ui/flash_tools.py:800
+#: fm1companion/ui/firmware_page.py:800 fm1companion/ui/flash_tools.py:800
 msgid "Step: backup of the device …"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:810 fm1companion/ui/flash_tools.py:797
+#: fm1companion/ui/firmware_page.py:802 fm1companion/ui/flash_tools.py:797
 msgid "Backup not possible: the connection to the FM-1 is gone. Installation aborted – nothing was changed on the FM-1."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:817 fm1companion/ui/flash_tools.py:805
+#: fm1companion/ui/firmware_page.py:809 fm1companion/ui/flash_tools.py:805
 #, python-brace-format
 msgid "automatically before installing {label}"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:819 fm1companion/ui/flash_tools.py:807
-#: fm1companion/ui/main_window.py:1098
+#: fm1companion/ui/firmware_page.py:811 fm1companion/ui/flash_tools.py:807
+#: fm1companion/ui/main_window.py:1103
 #, python-brace-format
 msgid "Backup saved: {name}"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:822
+#: fm1companion/ui/firmware_page.py:814
 #, python-brace-format
 msgid "Backup failed – installation aborted, nothing was changed on the FM-1. Reason: {error} If you want to install without a backup, untick “Make a backup first” in the plan and confirm that."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:833
+#: fm1companion/ui/firmware_page.py:825
 msgid "Dry run finished – nothing was written."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:843
+#: fm1companion/ui/firmware_page.py:835
 msgid "Step: intermediate step original V15 …"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:860
+#: fm1companion/ui/firmware_page.py:852
 msgid "the original firmware V15"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:873
+#: fm1companion/ui/firmware_page.py:865
 #, python-brace-format
 msgid "Step: install {name} …"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:890
+#: fm1companion/ui/firmware_page.py:882
 #, python-brace-format
 msgid "{name} is not completely written; the FM-1 is probably waiting in update mode now. Do not unplug anything and look at the “Recovery” page: if the FM-1 is detected there, continue with “Finish installation”."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:894
+#: fm1companion/ui/firmware_page.py:886
 #, python-brace-format
 msgid "{name} was written, but the FM-1 did not report as expected afterwards. Switch it off and on again and check which firmware it shows."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:897
+#: fm1companion/ui/firmware_page.py:889
 #, python-brace-format
 msgid "The FM-1 now runs the original firmware V15; {name} was not written."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:898
+#: fm1companion/ui/firmware_page.py:890
 #, python-brace-format
 msgid "{error} Written before: {written}. {now}"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:901
+#: fm1companion/ui/firmware_page.py:893
 #, python-brace-format
 msgid "Device now reports: {identity}"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:907
+#: fm1companion/ui/firmware_page.py:899
 #, python-brace-format
 msgid "The editor will be provided later ({error})"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:913
+#: fm1companion/ui/firmware_page.py:905
 msgid "Dry run successful – all packages checked, the FM-1 answered. Nothing was changed on the FM-1."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:915
+#: fm1companion/ui/firmware_page.py:907
 #, python-brace-format
 msgid "Installation finished – the FM-1 now reports {identity} ({label})"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:916
+#: fm1companion/ui/firmware_page.py:908
 msgid "an unknown identity"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:918
+#: fm1companion/ui/firmware_page.py:910
 msgid "via the original V15"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:921
+#: fm1companion/ui/firmware_page.py:913
 msgid "backup saved beforehand"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:921
+#: fm1companion/ui/firmware_page.py:913
 msgid "without backup"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:924
+#: fm1companion/ui/firmware_page.py:916
 #, python-brace-format
 msgid "The app checked the checksum of the package and the identity after the restart ({identity}). Whether every byte in the flash is right can only be checked with a flash dump (Recovery › “Is my FM-1 clean?”)."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:952
+#: fm1companion/ui/firmware_page.py:944
 #, python-brace-format
 msgid "{label} check (dry run)"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:952
+#: fm1companion/ui/firmware_page.py:944
 #, python-brace-format
 msgid "{label} install"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:973
+#: fm1companion/ui/firmware_page.py:965
 msgid "Add firmware"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:977
+#: fm1companion/ui/firmware_page.py:969
 msgid "owner/repo on GitHub, e.g. charlesvestal/fm1-x0x"
 msgstr ""
 
 #. Translators: {ver} is typed literally by the user – keep it
-#: fm1companion/ui/firmware_page.py:980
+#: fm1companion/ui/firmware_page.py:972
 #, python-brace-format
 msgid "Package name in the release, {{ver}} = version, e.g. x0x-{{ver}}.fwsc"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:982
+#: fm1companion/ui/firmware_page.py:974
 #, python-brace-format
 msgid "optional: resource file, e.g. name-{{ver}}-res.bin"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:984 fm1companion/ui/overview.py:66
-#: fm1companion/ui/overview.py:410 fm1companion/ui/pages/devices.py:290
+#: fm1companion/ui/firmware_page.py:976 fm1companion/ui/overview.py:48
+#: fm1companion/ui/overview.py:342 fm1companion/ui/pages/devices.py:295
 #: fm1companion/ui/projects_page.py:695 fm1companion/ui/projects_page.py:712
-#: fm1companion/ui/recorder_page.py:92 fm1companion/ui/sample_recorder.py:137
-#: fm1companion/ui/samples_page.py:170 fm1companion/ui/settings_dialog.py:402
+#: fm1companion/ui/recorder_page.py:110 fm1companion/ui/sample_recorder.py:137
+#: fm1companion/ui/samples_page.py:170 fm1companion/ui/settings_dialog.py:398
 #: fm1companion/ui/wizard.py:198
 msgid "Name:"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:985
+#: fm1companion/ui/firmware_page.py:977
 msgid "GitHub repo:"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:986
+#: fm1companion/ui/firmware_page.py:978
 msgid "Package:"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:987
+#: fm1companion/ui/firmware_page.py:979
 msgid "Resources:"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:988
+#: fm1companion/ui/firmware_page.py:980
 msgid "Description:"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:989
+#: fm1companion/ui/firmware_page.py:981
 msgid "Every FM-1 firmware can be installed: the app uses the built-in installer and checks the package identity and update loader. Backups, projects and editor are only available for firmwares of the Felucca family with an editor protocol."
 msgstr ""
 
 #. Translators: strftime format of a date (day.month.year in German)
-#: fm1companion/ui/firmware_page.py:1010
+#: fm1companion/ui/firmware_page.py:1002
 #, python-format
 msgctxt "date format"
 msgid "%Y-%m-%d"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1035 fm1companion/ui/main_window.py:64
+#: fm1companion/ui/firmware_page.py:1027 fm1companion/ui/main_window.py:64
 #: fm1companion/ui/main_window.py:255
 msgid "Install & Versions"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1035
+#: fm1companion/ui/firmware_page.py:1027
 msgid "Check versions, update or switch to another firmware. Every FM-1 firmware: with installation plan, checksum, dry run and the matching update loader."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1047
+#: fm1companion/ui/firmware_page.py:1039
 msgid "Add firmware …"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1049 fm1companion/ui/firmware_page.py:1784
+#: fm1companion/ui/firmware_page.py:1041 fm1companion/ui/firmware_page.py:1756
 #: fm1companion/ui/linkimport_dialog.py:402
 #: fm1companion/ui/linkimport_dialog.py:448
 #: fm1companion/ui/linkimport_dialog.py:450
-#: fm1companion/ui/pages/presets.py:167 fm1companion/ui/pages/presets.py:919
-#: fm1companion/ui/pages/presets.py:927 fm1companion/ui/pages/voices.py:402
-#: fm1companion/ui/samples_page.py:184 fm1companion/ui/settings_dialog.py:206
+#: fm1companion/ui/pages/presets.py:165 fm1companion/ui/pages/presets.py:906
+#: fm1companion/ui/pages/presets.py:914 fm1companion/ui/pages/voices.py:402
+#: fm1companion/ui/samples_page.py:184 fm1companion/ui/settings_dialog.py:203
 #: fm1companion/ui/wizard.py:119
 msgid "Remove"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1062 fm1companion/ui/firmware_page.py:1494
+#: fm1companion/ui/firmware_page.py:1054
 #, python-brace-format
 msgid "<b>Caution V16:</b> {warning}"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1073
+#: fm1companion/ui/firmware_page.py:1065
 msgid "<b>This FM-1 runs V16 (experimental).</b> The way back goes via the original V15: the app first installs V15, then your target firmware and, with Melodee, the font and factory sounds after that."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1078
+#: fm1companion/ui/firmware_page.py:1070
 msgid "Way back from V16 …"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1080
+#: fm1companion/ui/firmware_page.py:1072
 msgid "Choose target firmware and version – then the installation plan shows every step"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1093
+#: fm1companion/ui/firmware_page.py:1085
 msgid "Continue the switch …"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1096
+#: fm1companion/ui/firmware_page.py:1088
 msgid "Dismiss"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1097
+#: fm1companion/ui/firmware_page.py:1089
 msgid "Forget this unfinished switch – only the note in the app is removed, nothing is sent to the FM-1. You can install any firmware as usual."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1104 fm1companion/ui/pages/discover.py:422
-#: fm1companion/ui/settings_dialog.py:416
+#: fm1companion/ui/firmware_page.py:1096 fm1companion/ui/pages/discover.py:422
+#: fm1companion/ui/settings_dialog.py:412
 msgid "Version"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1104
+#: fm1companion/ui/firmware_page.py:1096
 msgctxt "release list"
 msgid "Type"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1104
+#: fm1companion/ui/firmware_page.py:1096
 msgctxt "release list"
 msgid "Status"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1114 fm1companion/ui/firmware_page.py:1340
+#: fm1companion/ui/firmware_page.py:1106 fm1companion/ui/firmware_page.py:1334
 msgid "Install on active FM-1"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1117
+#: fm1companion/ui/firmware_page.py:1109
 msgid "Download only"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1121
+#: fm1companion/ui/firmware_page.py:1113
 msgid "Show release candidates"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1125
+#: fm1companion/ui/firmware_page.py:1116
 msgid "Install own .fwsc file …"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1129
+#: fm1companion/ui/firmware_page.py:1120
 msgid "Rewrite font && factory sounds"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1130
+#: fm1companion/ui/firmware_page.py:1121
 msgid "Melodee 1.6 and later: write the resource file (font, factory sounds, Bluetooth program) to the FM-1 afterwards – e.g. if the display stays empty after the update"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1133
+#: fm1companion/ui/firmware_page.py:1124
 msgid "Back to the original …"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1134
-msgid "Install M-VAVE's original firmware V15 or V16 (the checksum is always checked)"
+#: fm1companion/ui/firmware_page.py:1125
+msgid "The way back with one dialog: a whole-flash backup, SLOOP 3, a Felucca-family firmware or the original V15 – each with its route (the same as Device › Back to …)"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1136
+#: fm1companion/ui/firmware_page.py:1128
 msgid "Download the original V15 for offline use"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1208
+#: fm1companion/ui/firmware_page.py:1202
 #, python-brace-format
 msgid "Samples: {samples}"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1229
+#: fm1companion/ui/firmware_page.py:1223
 msgid "Versions are loaded as soon as you open this page."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1232 fm1companion/ui/firmware_page.py:1275
+#: fm1companion/ui/firmware_page.py:1226 fm1companion/ui/firmware_page.py:1269
 #: fm1companion/ui/pages/discover.py:558
 msgid "loading …"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1263
+#: fm1companion/ui/firmware_page.py:1257
 #, python-brace-format
 msgid "Releases could not be loaded: {error}"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1277
+#: fm1companion/ui/firmware_page.py:1271
 msgid "Possible reasons: no internet, the GitHub request limit (60 per hour) has been reached, or the project has no releases."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1280
+#: fm1companion/ui/firmware_page.py:1274
 #, python-brace-format
 msgid "No versions found. {reason} “Reload” tries again."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1291
+#: fm1companion/ui/firmware_page.py:1285
 msgid "● installed"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1293
+#: fm1companion/ui/firmware_page.py:1287
 msgctxt "release list"
 msgid "downloaded"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1294
+#: fm1companion/ui/firmware_page.py:1288
 msgid "public beta"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1295
+#: fm1companion/ui/firmware_page.py:1289
 msgid "Release candidate"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1295 fm1companion/ui/pages/discover.py:681
+#: fm1companion/ui/firmware_page.py:1289 fm1companion/ui/pages/discover.py:681
 msgid "stable"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1325
+#: fm1companion/ui/firmware_page.py:1319
 #, python-brace-format
 msgid "{tag}: no release notes available."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1333
+#: fm1companion/ui/firmware_page.py:1327
 msgid "SLOOP 3: the way onto the FM-1 …"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1335
+#: fm1companion/ui/firmware_page.py:1329
 msgid "SLOOP 3 is not installed by the app: this shows the way onto the FM-1 (m-bootloader, flash backup, the author's installer page)."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1338
+#: fm1companion/ui/firmware_page.py:1332
 msgid "SLOOP 3 has no package to download: its installer page carries the firmware."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1349 fm1companion/ui/firmware_page.py:1358
-#: fm1companion/ui/firmware_page.py:1363
+#: fm1companion/ui/firmware_page.py:1343 fm1companion/ui/firmware_page.py:1352
+#: fm1companion/ui/firmware_page.py:1357
 #, python-brace-format
 msgid "Only download {name} {tag} into the firmware folder (installs nothing)"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1352
+#: fm1companion/ui/firmware_page.py:1346
 msgid "First choose a version in the list."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1353
+#: fm1companion/ui/firmware_page.py:1347
 msgid "No version loaded – try “Reload” (internet needed) or choose your own .fwsc file."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1357
+#: fm1companion/ui/firmware_page.py:1351
 msgid "First connect an FM-1 via USB – or “Download only” for later."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1361
+#: fm1companion/ui/firmware_page.py:1355
 #, python-brace-format
 msgid "Install {name} {tag} on the active FM-1 – with plan, checksum and confirmation"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1370
+#: fm1companion/ui/firmware_page.py:1364
 msgid "Firmware of the device unknown"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1408
+#: fm1companion/ui/firmware_page.py:1402
 msgid "checksum checked"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1409
+#: fm1companion/ui/firmware_page.py:1403
 msgid "checksum not available (the release has no checksum file)"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1410
+#: fm1companion/ui/firmware_page.py:1404
 #, python-brace-format
 msgid "{name} {tag} downloaded ({file}, {check}) – NOT installed yet. Saved in {folder}."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1412
+#: fm1companion/ui/firmware_page.py:1406
 #, python-brace-format
 msgid "Download {name} {tag}"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1416
+#: fm1companion/ui/firmware_page.py:1410
 msgid "Install now …"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1423
+#: fm1companion/ui/firmware_page.py:1417
 msgid "Choose firmware package"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1424 fm1companion/ui/pages/recovery.py:479
+#: fm1companion/ui/firmware_page.py:1418 fm1companion/ui/pages/recovery.py:479
 msgid "FM-1 firmware (*.fwsc)"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1433 fm1companion/ui/pages/recovery.py:512
+#: fm1companion/ui/firmware_page.py:1427 fm1companion/ui/pages/recovery.py:512
 msgid "Original (M-VAVE)"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1433 fm1companion/ui/pages/recovery.py:512
+#: fm1companion/ui/firmware_page.py:1427 fm1companion/ui/pages/recovery.py:512
 msgid "Felucca family"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1434
+#: fm1companion/ui/firmware_page.py:1428
 #, python-brace-format
 msgid "Identity: <b>{product}</b>"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1435
+#: fm1companion/ui/firmware_page.py:1429
 #, python-brace-format
 msgid "Loader family: {family}"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1436
+#: fm1companion/ui/firmware_page.py:1430
 #, python-brace-format
 msgid "Damaged: {damage}"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1437
+#: fm1companion/ui/firmware_page.py:1431
 #, python-brace-format
 msgid "Recognized as <b>{name}</b> (checksum matches the catalog or a checked release)."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1439
+#: fm1companion/ui/firmware_page.py:1433
 msgid "This checksum is in no catalog and in no checked release – the file is <b>unknown</b>, no matter what it is called. You must confirm explicitly in the plan that you know what you are doing."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1444
+#: fm1companion/ui/firmware_page.py:1438
 msgid "Own firmware file"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1444 fm1companion/ui/firmware_page.py:1542
+#: fm1companion/ui/firmware_page.py:1438 fm1companion/ui/firmware_page.py:1514
 msgid "On to the plan"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1458
+#: fm1companion/ui/firmware_page.py:1452
 msgid "The original V15 is already on this computer (checksum checked) – a firmware switch and the recovery work without internet."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1460
+#: fm1companion/ui/firmware_page.py:1454
 msgid "A firmware switch and the recovery need M-VAVE's original firmware V15 (≈ 0.9 MB). The app only downloads it when it is needed – or now, with this button, so that it also works offline later. Nothing is installed."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1468
+#: fm1companion/ui/firmware_page.py:1462
 msgid "Download the original V15"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1472
+#: fm1companion/ui/firmware_page.py:1466
 #, python-brace-format
 msgid "The original V15 is on this computer now ({file}, checksum checked) – NOT installed. A firmware switch no longer needs internet for it."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1479
-msgid "Back to the original"
-msgstr ""
-
-#: fm1companion/ui/firmware_page.py:1482
-msgid "<b>V15</b> is the usual way back: the community's installers know it, and almost all community firmwares are installed from it. <b>V16</b> (October 2026) is M-VAVE's newest version with eight voices and 64-step patterns. M-VAVE occasionally replaces the V16 file on the server – if the checksum does not match, the app installs nothing.<br><br>Afterwards, on the FM-1, run <i>System &gt; Reset Patches</i> once if presets look garbled."
-msgstr ""
-
-#: fm1companion/ui/firmware_page.py:1491
-msgid "Original firmware V15 (recommended)"
-msgstr ""
-
-#: fm1companion/ui/firmware_page.py:1492
-msgid "Original firmware V16 (experimental – only with a backup)"
-msgstr ""
-
-#: fm1companion/ui/firmware_page.py:1512
+#: fm1companion/ui/firmware_page.py:1484
 msgid "Way back from V16"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1514
+#: fm1companion/ui/firmware_page.py:1486
 msgid "<b>This is how the way back works:</b><ol><li>A backup is not possible – V16 has no editor protocol. What you saved under V16 is gone afterwards.</li><li>Install the original V15 (same update loader as V16).</li><li>Install your target firmware; with Melodee, the font and factory sounds after that.</li><li>Restore your backup from before V16 (“Backups” page).</li></ol>Leftovers of V16 (0x93000–0xA8FFF) remain in the flash; you can check that in Recovery with “Is my FM-1 clean?”."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1530
+#: fm1companion/ui/firmware_page.py:1502
 msgid "Original firmware V15 (V15 only)"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1537
+#: fm1companion/ui/firmware_page.py:1509
 msgid "Target firmware:"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1538 fm1companion/ui/overview.py:66
+#: fm1companion/ui/firmware_page.py:1510 fm1companion/ui/overview.py:48
 msgid "Version:"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1555
+#: fm1companion/ui/firmware_page.py:1527
 msgid "Loading versions …"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1558
+#: fm1companion/ui/firmware_page.py:1530
 #, python-brace-format
 msgid "Versions cannot be loaded: {error}"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1561
+#: fm1companion/ui/firmware_page.py:1533
 #, python-brace-format
 msgid "{tag} (test version)"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1569
+#: fm1companion/ui/firmware_page.py:1541
 msgid "No version found."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1577
+#: fm1companion/ui/firmware_page.py:1549
 msgid "No version chosen"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1577
+#: fm1companion/ui/firmware_page.py:1549
 msgid "Please choose a version. Nothing was changed on the FM-1."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1615
+#: fm1companion/ui/firmware_page.py:1587
 #, python-brace-format
 msgid "<b>The switch to {name} stopped after its first step.</b> This FM-1 now runs the original firmware V15 – the second step installs {name} directly."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1618
+#: fm1companion/ui/firmware_page.py:1590
 #, python-brace-format
 msgid "Continue: install {name} …"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1632
+#: fm1companion/ui/firmware_page.py:1604
 msgid "Firmware not found"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1632
+#: fm1companion/ui/firmware_page.py:1604
 #, python-brace-format
 msgid "{name} is no longer in the list of firmwares. Please choose it again – the FM-1 runs the original V15, every firmware can be installed directly from it."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1640
+#: fm1companion/ui/firmware_page.py:1612
 msgid "Versions cannot be loaded"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1644
+#: fm1companion/ui/firmware_page.py:1616
 msgid "No version found"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1644
+#: fm1companion/ui/firmware_page.py:1616
 #, python-brace-format
 msgid "No version of {name} can be loaded right now."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1653
+#: fm1companion/ui/firmware_page.py:1625
 msgid "Firmware history of this device: no installation via the app yet."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1656
+#: fm1companion/ui/firmware_page.py:1628
 msgid "(via V15)"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1657
+#: fm1companion/ui/firmware_page.py:1629
 msgid "(found when connecting – installed outside the app)"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1661
+#: fm1companion/ui/firmware_page.py:1633
 msgid "Firmware history:"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1686
+#: fm1companion/ui/firmware_page.py:1658
 msgid "For this, an FM-1 with a known Melodee version must be connected."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1697
+#: fm1companion/ui/firmware_page.py:1669
 msgid "Version not in the list"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1698
+#: fm1companion/ui/firmware_page.py:1670
 #, python-brace-format
 msgid "The installed version {tag} is not in the loaded version list of {name}. Are you online? Please press “Reload” and then try again. Nothing was changed on the FM-1."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1706
+#: fm1companion/ui/firmware_page.py:1678
 #, python-brace-format
 msgid "{name} {tag} has no resource file – there is nothing to rewrite. Nothing was changed on the FM-1."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1713
+#: fm1companion/ui/firmware_page.py:1685
 msgid "Cancelled: the tool from the repo was not run. Nothing was changed on the FM-1."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1725
+#: fm1companion/ui/firmware_page.py:1697
 #, python-brace-format
 msgid "The resources of {name} {tag} (fonts, factory sounds, Bluetooth program) were already complete – the FM-1 confirmed length and checksum itself, nothing was written."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1728
+#: fm1companion/ui/firmware_page.py:1700
 #, python-brace-format
 msgid "Resources of {name} {tag} written (fonts, factory sounds, Bluetooth program). The firmware itself was not changed."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1740
+#: fm1companion/ui/firmware_page.py:1712
 #, python-brace-format
 msgid "<b>Caution:</b> the tag previously pointed to {commit}. A moved tag can be a harmless re-release – or modified code."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1743
+#: fm1companion/ui/firmware_page.py:1715
 msgid "Run tool from the firmware repo?"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1746
+#: fm1companion/ui/firmware_page.py:1718
 msgid "The tool is a Python program from this repo and runs with your user rights. Only allow it if you trust the repo. The approval applies to exactly this commit."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1748
+#: fm1companion/ui/firmware_page.py:1720
 msgid "Run"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1761
+#: fm1companion/ui/firmware_page.py:1733
 msgid "Firmware added – it is now in the list (nothing installed yet)."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1768
+#: fm1companion/ui/firmware_page.py:1740
 msgid "Incomplete"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1768
+#: fm1companion/ui/firmware_page.py:1740
 #, python-brace-format
 msgid "Please enter name, repo (owner/name) and package name with {{ver}}."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1775
+#: fm1companion/ui/firmware_page.py:1747
 #, python-brace-format
 msgid "Firmware “{name}” added – nothing downloaded or installed yet."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1780
+#: fm1companion/ui/firmware_page.py:1752
 msgid "The built-in firmwares cannot be removed."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1782
+#: fm1companion/ui/firmware_page.py:1754
 msgid "Remove from the list"
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1782
+#: fm1companion/ui/firmware_page.py:1754
 #, python-brace-format
 msgid "Remove “{name}” from the firmware list?<br>Downloaded packages stay in the firmware folder, nothing changes on the FM-1."
 msgstr ""
 
-#: fm1companion/ui/firmware_page.py:1791
+#: fm1companion/ui/firmware_page.py:1763
 #, python-brace-format
 msgid "“{name}” removed from the list. Downloaded packages stay in the firmware folder, nothing changes on the FM-1."
 msgstr ""
@@ -12665,7 +12642,7 @@ msgstr ""
 msgid "Flash backups (*.bin)"
 msgstr ""
 
-#: fm1companion/ui/flash_tools.py:388 fm1companion/ui/flash_tools.py:1218
+#: fm1companion/ui/flash_tools.py:388 fm1companion/ui/flash_tools.py:1226
 msgid "Not written back"
 msgstr ""
 
@@ -12743,7 +12720,7 @@ msgstr ""
 msgid "An FM-1 is in USB download mode already ({device}). Nothing was written."
 msgstr ""
 
-#: fm1companion/ui/flash_tools.py:521 fm1companion/ui/main_window.py:540
+#: fm1companion/ui/flash_tools.py:521 fm1companion/ui/main_window.py:543
 #: fm1companion/ui/tools_card.py:95
 msgid "Into download mode"
 msgstr ""
@@ -13009,128 +12986,132 @@ msgstr ""
 msgid "The original V15 the usual way on Firmware+ (the boot area is the original one or not known; the plan checks it)."
 msgstr ""
 
-#: fm1companion/ui/flash_tools.py:993
+#: fm1companion/ui/flash_tools.py:992
+msgid "Afterwards, on the FM-1, run System > Reset Patches once if presets look garbled."
+msgstr ""
+
+#: fm1companion/ui/flash_tools.py:994
 msgid "A newer unit (logo on the front): the app never writes V15's boot area there. The way back to the factory state is a whole-flash backup of this unit from before m-bootloader."
 msgstr ""
 
-#: fm1companion/ui/flash_tools.py:995
+#: fm1companion/ui/flash_tools.py:996
 #, python-brace-format
 msgid "The app has one: {date} (pre-selected in the list above)."
 msgstr ""
 
-#: fm1companion/ui/flash_tools.py:1025 fm1companion/ui/flash_tools.py:1043
-#: fm1companion/ui/main_window.py:557 fm1companion/ui/tools_card.py:132
+#: fm1companion/ui/flash_tools.py:1033 fm1companion/ui/flash_tools.py:1051
+#: fm1companion/ui/main_window.py:562 fm1companion/ui/tools_card.py:132
 msgid "Back to …"
 msgstr ""
 
-#: fm1companion/ui/flash_tools.py:1025
+#: fm1companion/ui/flash_tools.py:1033
 msgid "Next: Firmware+ › Install & Versions › the original V15 – the plan checks the boot area once more."
 msgstr ""
 
-#: fm1companion/ui/flash_tools.py:1046
+#: fm1companion/ui/flash_tools.py:1054
 msgid "Where should this FM-1 go back to? Each way runs the app's own steps one after the other, each with its own question; none skips a backup."
 msgstr ""
 
-#: fm1companion/ui/flash_tools.py:1085
+#: fm1companion/ui/flash_tools.py:1093
 msgid "recommended"
 msgstr ""
 
-#: fm1companion/ui/flash_tools.py:1145
+#: fm1companion/ui/flash_tools.py:1153
 msgid "M-Flasher's own output ends with “everything written is verified”, but the app did not check it afterwards."
 msgstr ""
 
-#: fm1companion/ui/flash_tools.py:1147
+#: fm1companion/ui/flash_tools.py:1155
 msgid "M-Flasher had started erasing and writing; its output does not say it finished."
 msgstr ""
 
-#: fm1companion/ui/flash_tools.py:1148
+#: fm1companion/ui/flash_tools.py:1156
 msgid "It is not known how far M-Flasher got."
 msgstr ""
 
-#: fm1companion/ui/flash_tools.py:1150
+#: fm1companion/ui/flash_tools.py:1158
 #, python-brace-format
 msgid "The write did not end verified: {reason}"
 msgstr ""
 
-#: fm1companion/ui/flash_tools.py:1152
+#: fm1companion/ui/flash_tools.py:1160
 #, python-brace-format
 msgid "Installing {identity} through download mode"
 msgstr ""
 
-#: fm1companion/ui/flash_tools.py:1154
+#: fm1companion/ui/flash_tools.py:1162
 msgid "Installing SLOOP 3 over m-bootloader's MIDI MODE"
 msgstr ""
 
-#: fm1companion/ui/flash_tools.py:1156
+#: fm1companion/ui/flash_tools.py:1164
 #, python-brace-format
 msgid "{what} onto “{device}” (unit ID {uid}) started on {when} did not end verified – the app was closed or ended while it wrote, or the write failed."
 msgstr ""
 
-#: fm1companion/ui/flash_tools.py:1161
+#: fm1companion/ui/flash_tools.py:1169
 #, python-brace-format
 msgid "The boot area (m-bootloader) was not written, so the FM-1 still reaches its menu (hold PLAY while switching it on) and download mode. Nothing is done automatically. Its state before the write: {pre} – writing it back goes through all the usual checks; installing again works as well."
 msgstr ""
 
-#: fm1companion/ui/flash_tools.py:1167
+#: fm1companion/ui/flash_tools.py:1175
 #, python-brace-format
 msgid "Writing the boot area of “{device}” (unit ID {uid}, m-bootloader) started on {when} did not end verified – the app was closed or ended while M-Flasher wrote, or the write failed."
 msgstr ""
 
-#: fm1companion/ui/flash_tools.py:1172
+#: fm1companion/ui/flash_tools.py:1180
 #, python-brace-format
 msgid "The FM-1 may be in download mode now. Nothing is done automatically. Its state before the write: {pre} – writing it back goes through all the usual checks."
 msgstr ""
 
-#: fm1companion/ui/flash_tools.py:1176
+#: fm1companion/ui/flash_tools.py:1184
 #, python-brace-format
 msgid "A flash write-back onto “{device}” (unit ID {uid}) started on {when} did not end verified – the app was closed or ended while M-Flasher wrote, or the write failed."
 msgstr ""
 
-#: fm1companion/ui/flash_tools.py:1181
+#: fm1companion/ui/flash_tools.py:1189
 msgid "The FM-1 may be in download mode now. Nothing is done automatically. Writing back again goes through all the usual checks (M-Flasher reads the unit first, unit ID and flash chip must match)."
 msgstr ""
 
-#: fm1companion/ui/flash_tools.py:1183
+#: fm1companion/ui/flash_tools.py:1191
 #, python-brace-format
 msgid "The image: {image}<br>Its state before the write: {pre}"
 msgstr ""
 
-#: fm1companion/ui/flash_tools.py:1202
+#: fm1companion/ui/flash_tools.py:1210
 msgid "M-Flasher is still writing"
 msgstr ""
 
-#: fm1companion/ui/flash_tools.py:1203
+#: fm1companion/ui/flash_tools.py:1211
 #, python-brace-format
 msgid "M-Flasher is still writing the flash of “{device}” (started by an earlier run of the app). Do not unplug the FM-1 or switch it off. Look again on Recovery › Tools once it has ended."
 msgstr ""
 
-#: fm1companion/ui/flash_tools.py:1208
+#: fm1companion/ui/flash_tools.py:1216
 msgid "Write the image back again …"
 msgstr ""
 
-#: fm1companion/ui/flash_tools.py:1208
+#: fm1companion/ui/flash_tools.py:1216
 msgid "Write the state before back …"
 msgstr ""
 
-#: fm1companion/ui/flash_tools.py:1208
+#: fm1companion/ui/flash_tools.py:1216
 msgid "Later"
 msgstr ""
 
-#: fm1companion/ui/flash_tools.py:1208 fm1companion/ui/flash_tools.py:1222
+#: fm1companion/ui/flash_tools.py:1216 fm1companion/ui/flash_tools.py:1230
 msgid "Forget this"
 msgstr ""
 
-#: fm1companion/ui/flash_tools.py:1211
+#: fm1companion/ui/flash_tools.py:1219
 msgid "Interrupted flash write-back"
 msgstr ""
 
-#: fm1companion/ui/flash_tools.py:1222
+#: fm1companion/ui/flash_tools.py:1230
 msgid "Forget the interrupted write-back? Do this only when the FM-1 works again or you have written it back yourself."
 msgstr ""
 
-#: fm1companion/ui/flash_tools.py:1224 fm1companion/ui/pages/devices.py:262
-#: fm1companion/ui/pages/devices.py:346 fm1companion/ui/settings_dialog.py:244
-#: fm1companion/ui/settings_dialog.py:444
+#: fm1companion/ui/flash_tools.py:1232 fm1companion/ui/pages/devices.py:263
+#: fm1companion/ui/pages/devices.py:351 fm1companion/ui/settings_dialog.py:241
+#: fm1companion/ui/settings_dialog.py:440
 msgid "Forget"
 msgstr ""
 
@@ -13139,7 +13120,7 @@ msgid "Profile:"
 msgstr ""
 
 #: fm1companion/ui/fm1_page.py:35 fm1companion/ui/fm1_page.py:247
-#: fm1companion/ui/overview.py:66 fm1companion/ui/settings_dialog.py:413
+#: fm1companion/ui/overview.py:48 fm1companion/ui/settings_dialog.py:409
 msgid "Firmware:"
 msgstr ""
 
@@ -13147,12 +13128,12 @@ msgstr ""
 msgid "Engines:"
 msgstr ""
 
-#: fm1companion/ui/fm1_page.py:35 fm1companion/ui/recorder_page.py:87
+#: fm1companion/ui/fm1_page.py:35 fm1companion/ui/recorder_page.py:105
 msgid "Tracks:"
 msgstr ""
 
 #: fm1companion/ui/fm1_page.py:36 fm1companion/ui/fm1_page.py:248
-#: fm1companion/ui/overview.py:67
+#: fm1companion/ui/overview.py:49
 msgid "Serial number:"
 msgstr ""
 
@@ -13274,7 +13255,7 @@ msgstr ""
 msgid "Track levels:"
 msgstr ""
 
-#: fm1companion/ui/fm1_page.py:148 fm1companion/ui/settings_dialog.py:257
+#: fm1companion/ui/fm1_page.py:148 fm1companion/ui/settings_dialog.py:254
 msgid "Storage"
 msgstr ""
 
@@ -13300,7 +13281,7 @@ msgid "used only"
 msgstr ""
 
 #: fm1companion/ui/fm1_page.py:180 fm1companion/ui/pages/backup_browser.py:218
-#: fm1companion/ui/pages/presets.py:97 fm1companion/ui/pages/presets.py:149
+#: fm1companion/ui/pages/presets.py:97 fm1companion/ui/pages/presets.py:148
 msgid "Engine"
 msgstr ""
 
@@ -13312,8 +13293,8 @@ msgstr ""
 msgid " (guessed from the ID)"
 msgstr ""
 
-#: fm1companion/ui/fm1_page.py:239 fm1companion/ui/overview.py:239
-#: fm1companion/ui/overview.py:381
+#: fm1companion/ui/fm1_page.py:239 fm1companion/ui/overview.py:183
+#: fm1companion/ui/overview.py:313
 msgid "change"
 msgstr ""
 
@@ -13327,7 +13308,7 @@ msgstr ""
 msgid "State:"
 msgstr ""
 
-#: fm1companion/ui/fm1_page.py:245 fm1companion/ui/main_window.py:1030
+#: fm1companion/ui/fm1_page.py:245 fm1companion/ui/main_window.py:1035
 msgid "connected"
 msgstr ""
 
@@ -13341,7 +13322,7 @@ msgstr ""
 msgid "not read yet"
 msgstr ""
 
-#: fm1companion/ui/fm1_page.py:249 fm1companion/ui/overview.py:68
+#: fm1companion/ui/fm1_page.py:249 fm1companion/ui/overview.py:50
 msgid "USB:"
 msgstr ""
 
@@ -13472,7 +13453,7 @@ msgid_plural "{n} playing"
 msgstr[0] ""
 msgstr[1] ""
 
-#: fm1companion/ui/fm1_page.py:526 fm1companion/ui/recorder_page.py:276
+#: fm1companion/ui/fm1_page.py:526 fm1companion/ui/recorder_page.py:278
 #, python-brace-format
 msgid "bar {bar}.{beat}"
 msgstr ""
@@ -13483,7 +13464,7 @@ msgstr ""
 
 #: fm1companion/ui/fm1_page.py:527 fm1companion/ui/pages/midi.py:671
 #: fm1companion/ui/pages/midi.py:765 fm1companion/ui/pages/studio.py:902
-#: fm1companion/ui/recorder_page.py:277
+#: fm1companion/ui/recorder_page.py:279
 msgid "stopped"
 msgstr ""
 
@@ -13569,8 +13550,7 @@ msgstr ""
 msgid "(cut off/given up)"
 msgstr ""
 
-#: fm1companion/ui/fm1_page.py:596 fm1companion/ui/overview.py:287
-#: fm1companion/ui/pages/devices.py:224
+#: fm1companion/ui/fm1_page.py:596 fm1companion/ui/pages/devices.py:224
 #: fm1companion/ui/pages/project_view.py:539
 msgid "active"
 msgstr ""
@@ -13619,7 +13599,7 @@ msgstr ""
 msgid "status {n} – suspicious"
 msgstr ""
 
-#: fm1companion/ui/fm1_page.py:637 fm1companion/ui/pages/presets.py:417
+#: fm1companion/ui/fm1_page.py:637 fm1companion/ui/pages/presets.py:404
 msgid "(empty)"
 msgstr ""
 
@@ -13848,7 +13828,7 @@ msgstr ""
 msgid "Remove “{key}” from your firmwares? Downloaded packages are kept."
 msgstr ""
 
-#: fm1companion/ui/main_window.py:36 fm1companion/ui/overview.py:51
+#: fm1companion/ui/main_window.py:36 fm1companion/ui/overview.py:33
 msgid "Overview"
 msgstr ""
 
@@ -13875,7 +13855,7 @@ msgstr ""
 #: fm1companion/ui/main_window.py:44 fm1companion/ui/recorder_page.py:47
 #: fm1companion/ui/sample_recorder.py:25
 #: fm1companion/ui/sample_recorder.py:396
-#: fm1companion/ui/settings_dialog.py:229
+#: fm1companion/ui/settings_dialog.py:226
 msgid "Recording"
 msgstr ""
 
@@ -13983,7 +13963,7 @@ msgstr ""
 msgid "Create a full backup of the active FM-1 (Ctrl+B)"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:345 fm1companion/ui/main_window.py:1156
+#: fm1companion/ui/main_window.py:345 fm1companion/ui/main_window.py:1161
 #: fm1companion/ui/notify.py:374 fm1companion/ui/notify.py:377
 msgid "Notifications"
 msgstr ""
@@ -13993,7 +13973,7 @@ msgstr ""
 msgid "{tool} {version} is available – Recovery › Tools"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:425 fm1companion/ui/main_window.py:1077
+#: fm1companion/ui/main_window.py:425 fm1companion/ui/main_window.py:1082
 msgid "View"
 msgstr ""
 
@@ -14046,257 +14026,261 @@ msgstr ""
 msgid "FM-1 status"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:541
+#: fm1companion/ui/main_window.py:544
 msgid "USB download mode through M-Flasher (writes nothing); the app sends the FM-1 there only when it recognised it, otherwise it tells you how"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:543
+#: fm1companion/ui/main_window.py:546
 msgid "Restart the FM-1 (leave download mode)"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:544
+#: fm1companion/ui/main_window.py:547
 msgid "M-Flasher starts the FM-1's firmware again (writes nothing)"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:545
+#: fm1companion/ui/main_window.py:548
 msgid "Install m-bootloader …"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:546
+#: fm1companion/ui/main_window.py:549
 msgid "Writes the bundled m-bootloader into the boot area – after a whole-flash backup and your confirmation (the same as on Recovery › Tools)"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:548
+#: fm1companion/ui/main_window.py:551
 msgid "Remove m-bootloader …"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:549
+#: fm1companion/ui/main_window.py:552
 msgid "Puts back V15's boot area on an earlier unit – after a whole-flash backup and your confirmation (the same as on Recovery › Tools)"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:551 fm1companion/ui/tools_card.py:121
+#: fm1companion/ui/main_window.py:554 fm1companion/ui/tools_card.py:121
 msgid "Install SLOOP 3 (MIDI MODE) …"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:552
+#: fm1companion/ui/main_window.py:555
 msgid "Writes the bundled SLOOP 3 through m-bootloader's MIDI MODE – after a whole-flash backup and your confirmation (the same as on Recovery › Tools)"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:554 fm1companion/ui/tools_card.py:127
+#: fm1companion/ui/main_window.py:557 fm1companion/ui/tools_card.py:127
 msgid "Check SLOOP 3 in the flash …"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:555
+#: fm1companion/ui/main_window.py:558
 msgid "Compares the flash with what the app's last SLOOP 3 install on this FM-1 wrote – nothing is written (the same as on Recovery › Tools)"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:558
-msgid "The way back with one button: a whole-flash backup, SLOOP 3, a Felucca-family firmware or the original V15 – each with its route and its own questions"
-msgstr ""
-
-#: fm1companion/ui/main_window.py:561
-msgid "&View"
-msgstr ""
-
-#: fm1companion/ui/main_window.py:562
-msgid "Sidebar"
+#: fm1companion/ui/main_window.py:560
+msgid "Recovery › Tools"
 msgstr ""
 
 #: fm1companion/ui/main_window.py:563
-msgid "Sidebar: width"
+msgid "The way back with one button: a whole-flash backup, SLOOP 3, a Felucca-family firmware or the original V15 – each with its route and its own questions"
 msgstr ""
 
 #: fm1companion/ui/main_window.py:566
-msgid "Automatic (by window width)"
-msgstr ""
-
-#: fm1companion/ui/main_window.py:566
-msgid "Wide, with names"
+msgid "&View"
 msgstr ""
 
 #: fm1companion/ui/main_window.py:567
-msgid "Narrow, icons only"
+msgid "Sidebar"
+msgstr ""
+
+#: fm1companion/ui/main_window.py:568
+msgid "Sidebar: width"
+msgstr ""
+
+#: fm1companion/ui/main_window.py:571
+msgid "Automatic (by window width)"
+msgstr ""
+
+#: fm1companion/ui/main_window.py:571
+msgid "Wide, with names"
 msgstr ""
 
 #: fm1companion/ui/main_window.py:572
-msgid "Full screen"
-msgstr ""
-
-#: fm1companion/ui/main_window.py:574
-msgid "Zoom in"
-msgstr ""
-
-#: fm1companion/ui/main_window.py:575
-msgid "Zoom out"
-msgstr ""
-
-#: fm1companion/ui/main_window.py:576
-msgid "Normal size"
+msgid "Narrow, icons only"
 msgstr ""
 
 #: fm1companion/ui/main_window.py:577
+msgid "Full screen"
+msgstr ""
+
+#: fm1companion/ui/main_window.py:579
+msgid "Zoom in"
+msgstr ""
+
+#: fm1companion/ui/main_window.py:580
+msgid "Zoom out"
+msgstr ""
+
+#: fm1companion/ui/main_window.py:581
+msgid "Normal size"
+msgstr ""
+
+#: fm1companion/ui/main_window.py:582
 msgid "Theme"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:586
+#: fm1companion/ui/main_window.py:591
 msgid "Notifications …"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:588
+#: fm1companion/ui/main_window.py:593
 msgid "&Tools"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:589
+#: fm1companion/ui/main_window.py:594
 msgid "Command search …"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:590
+#: fm1companion/ui/main_window.py:595
 msgid "Find pages, actions and help"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:591 fm1companion/ui/pages/help.py:196
+#: fm1companion/ui/main_window.py:596 fm1companion/ui/pages/help.py:196
 msgid "System check …"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:592
+#: fm1companion/ui/main_window.py:597
 msgid "Check USB, power and audio for problems"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:593
+#: fm1companion/ui/main_window.py:598
 msgid "Storage and cleanup …"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:594
+#: fm1companion/ui/main_window.py:599
 msgid "Logs, downloaded firmware and caches: sizes, delete"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:596
+#: fm1companion/ui/main_window.py:601
 msgid "&Help"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:597 fm1companion/ui/wizard.py:372
+#: fm1companion/ui/main_window.py:602 fm1companion/ui/wizard.py:372
 msgid "Help Center"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:600
+#: fm1companion/ui/main_window.py:605
 msgid "Setup assistant …"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:601 fm1companion/ui/wizard.py:397
+#: fm1companion/ui/main_window.py:606 fm1companion/ui/wizard.py:397
 msgid "What's new in 2.0"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:603
+#: fm1companion/ui/main_window.py:608
 msgid "Create bug report …"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:604 fm1companion/ui/pages/help.py:108
+#: fm1companion/ui/main_window.py:609 fm1companion/ui/pages/help.py:108
 msgid "Diagnostics"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:615
+#: fm1companion/ui/main_window.py:620
 #, python-brace-format
 msgid "Ctrl+{n}"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:629
+#: fm1companion/ui/main_window.py:634
 msgid " – demo mode"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:705
+#: fm1companion/ui/main_window.py:710
 msgid "Show the sidebar with names"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:706
+#: fm1companion/ui/main_window.py:711
 msgid "Narrow sidebar: icons only (more room for the page)"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:760
+#: fm1companion/ui/main_window.py:765
 #, python-brace-format
 msgid "Loading {page} …"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:896 fm1companion/ui/overview.py:262
+#: fm1companion/ui/main_window.py:901 fm1companion/ui/overview.py:206
 msgid "no FM-1 connected"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:899
+#: fm1companion/ui/main_window.py:904
 msgid "new FM-1"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:903
+#: fm1companion/ui/main_window.py:908
 msgid "m-bootloader MIDI MODE"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:905
+#: fm1companion/ui/main_window.py:910
 msgid "  (update mode)"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:913
+#: fm1companion/ui/main_window.py:918
 #, python-brace-format
 msgid "{label}  ·  virtual (not a real FM-1)"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:916
+#: fm1companion/ui/main_window.py:921
 msgid "The twin in the Studio: Projects, Compose, Presets, Backups and Editor then work with it instead of a real FM-1. Firmware, Recovery and USB audio are not available for it."
 msgstr ""
 
-#: fm1companion/ui/main_window.py:978
+#: fm1companion/ui/main_window.py:983
 #, python-brace-format
 msgid "Reconnecting to “{port}” …"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:987
+#: fm1companion/ui/main_window.py:992
 #, python-brace-format
 msgid "Searched again: {result}"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:988
+#: fm1companion/ui/main_window.py:993
 #, python-brace-format
 msgid "{n} FM-1 found."
 msgstr ""
 
-#: fm1companion/ui/main_window.py:989
+#: fm1companion/ui/main_window.py:994
 msgid "no FM-1 found – check the USB data cable."
 msgstr ""
 
-#: fm1companion/ui/main_window.py:1005
+#: fm1companion/ui/main_window.py:1010
 #, python-brace-format
 msgid "Could not disable it: {error}"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:1006
+#: fm1companion/ui/main_window.py:1011
 msgid "The system's FluidSynth service starts at every login and takes the first sound card (on the Pi: HDMI) – then your speaker/HDMI output is missing. The app does not need the service (the sound module starts FluidSynth itself)."
 msgstr ""
 
-#: fm1companion/ui/main_window.py:1009
+#: fm1companion/ui/main_window.py:1014
 msgid "Disable service"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:1030
+#: fm1companion/ui/main_window.py:1035
 msgid "not responding"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:1047 fm1companion/ui/main_window.py:1055
+#: fm1companion/ui/main_window.py:1052 fm1companion/ui/main_window.py:1060
 #, python-brace-format
 msgid "Active: {name} – {firmware}"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:1051
+#: fm1companion/ui/main_window.py:1056
 #, python-brace-format
 msgid "{name} connected – {firmware}"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:1074
+#: fm1companion/ui/main_window.py:1079
 #, python-brace-format
 msgid "New firmware available: {new} (installed: {current})"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:1083
+#: fm1companion/ui/main_window.py:1088
 msgid "Back to your data?"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:1084
+#: fm1companion/ui/main_window.py:1089
 #, python-brace-format
 msgid ""
 "There is a backup from this device for this firmware:\n"
@@ -14305,45 +14289,45 @@ msgid ""
 "Restore it now? (Projects, presets and settings from back then.)"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:1087
+#: fm1companion/ui/main_window.py:1092
 msgid "Go to backups"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:1088
+#: fm1companion/ui/main_window.py:1093
 msgid "No, thanks"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:1130
+#: fm1companion/ui/main_window.py:1135
 #, python-brace-format
 msgid "Zoom {percent}%"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:1156
+#: fm1companion/ui/main_window.py:1161
 #, python-brace-format
 msgid "Notifications ({n} new)"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:1257
+#: fm1companion/ui/main_window.py:1262
 msgid "m-bootloader is writing"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:1258
+#: fm1companion/ui/main_window.py:1263
 msgid "m-bootloader is writing SLOOP 3 into the FM-1's flash, and this app hands it the data. The app stays open until it has finished – do not unplug the FM-1 or switch it off."
 msgstr ""
 
-#: fm1companion/ui/main_window.py:1264
+#: fm1companion/ui/main_window.py:1269
 msgid "M-Flasher is writing"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:1265
+#: fm1companion/ui/main_window.py:1270
 msgid "M-Flasher is writing the FM-1's flash. The app stays open until it has finished – do not unplug the FM-1 or switch it off."
 msgstr ""
 
-#: fm1companion/ui/main_window.py:1271
+#: fm1companion/ui/main_window.py:1276
 msgid "Recording in progress"
 msgstr ""
 
-#: fm1companion/ui/main_window.py:1271
+#: fm1companion/ui/main_window.py:1276
 msgid "A recording is running. Stop and save it?"
 msgstr ""
 
@@ -14355,7 +14339,7 @@ msgstr ""
 msgid "Piano roll: colour = velocity, bar across several steps = held note (TIE)"
 msgstr ""
 
-#: fm1companion/ui/notify.py:26 fm1companion/ui/pages/devices.py:428
+#: fm1companion/ui/notify.py:26 fm1companion/ui/pages/devices.py:433
 #: fm1companion/ui/statusbar.py:24
 msgid "Note"
 msgstr ""
@@ -14381,242 +14365,183 @@ msgstr ""
 msgid "No notifications yet."
 msgstr ""
 
-#: fm1companion/ui/overview.py:24 fm1companion/ui/overview.py:26
-#: fm1companion/ui/pages/studio.py:748 fm1companion/ui/settings_dialog.py:390
-msgid "firmware unknown"
-msgstr ""
-
-#: fm1companion/ui/overview.py:29
-#, python-brace-format
-msgid "last seen: {firmware} ({date})"
-msgstr ""
-
-#: fm1companion/ui/overview.py:31
-#, python-brace-format
-msgid "last seen: {firmware}"
-msgstr ""
-
-#: fm1companion/ui/overview.py:51
+#: fm1companion/ui/overview.py:33
 msgid "Your FM-1 at a glance. Several devices? Switch at the top left."
 msgstr ""
 
-#: fm1companion/ui/overview.py:67
+#: fm1companion/ui/overview.py:49
 msgid "Connection:"
 msgstr ""
 
-#: fm1companion/ui/overview.py:68
+#: fm1companion/ui/overview.py:50
 msgid "Unit:"
 msgstr ""
 
-#: fm1companion/ui/overview.py:83 fm1companion/ui/pages/devices.py:254
-#: fm1companion/ui/pages/presets.py:643 fm1companion/ui/pages/presets.py:659
-#: fm1companion/ui/pages/presets.py:873 fm1companion/ui/pages/presets.py:881
+#: fm1companion/ui/overview.py:65 fm1companion/ui/pages/devices.py:255
+#: fm1companion/ui/pages/presets.py:630 fm1companion/ui/pages/presets.py:646
+#: fm1companion/ui/pages/presets.py:860 fm1companion/ui/pages/presets.py:868
 #: fm1companion/ui/projects_page.py:108 fm1companion/ui/projects_page.py:695
-#: fm1companion/ui/projects_page.py:712 fm1companion/ui/settings_dialog.py:240
-#: fm1companion/ui/settings_dialog.py:402
+#: fm1companion/ui/projects_page.py:712 fm1companion/ui/settings_dialog.py:237
+#: fm1companion/ui/settings_dialog.py:398
 msgid "Rename"
 msgstr ""
 
-#: fm1companion/ui/overview.py:84 fm1companion/ui/pages/devices.py:255
+#: fm1companion/ui/overview.py:66 fm1companion/ui/pages/devices.py:256
 msgid "Colour"
 msgstr ""
 
-#: fm1companion/ui/overview.py:90
+#: fm1companion/ui/overview.py:72
 msgid "Notes on this device (e.g. “the one with the scratch, for live sets”)"
 msgstr ""
 
-#: fm1companion/ui/overview.py:106
+#: fm1companion/ui/overview.py:88
 msgctxt "overview"
 msgid "Backup"
 msgstr ""
 
-#: fm1companion/ui/overview.py:115
+#: fm1companion/ui/overview.py:97
 msgid "All backups"
 msgstr ""
 
-#: fm1companion/ui/overview.py:124
+#: fm1companion/ui/overview.py:106
 msgid "Firmware & Updates"
 msgstr ""
 
-#: fm1companion/ui/overview.py:125 fm1companion/ui/overview.py:355
+#: fm1companion/ui/overview.py:107 fm1companion/ui/overview.py:287
 msgid "Not checked yet."
 msgstr ""
 
-#: fm1companion/ui/overview.py:129 fm1companion/ui/tools_card.py:73
+#: fm1companion/ui/overview.py:111 fm1companion/ui/tools_card.py:73
 msgid "Check now"
 msgstr ""
 
-#: fm1companion/ui/overview.py:131
+#: fm1companion/ui/overview.py:113
 msgid "To the firmwares"
 msgstr ""
 
 #: fm1companion/ui/overview.py:141
-msgid "Quick access"
-msgstr ""
-
-#: fm1companion/ui/overview.py:148 fm1companion/ui/overview.py:272
-msgid "Make a complete backup of the active FM-1 (Ctrl+B)"
-msgstr ""
-
-#: fm1companion/ui/overview.py:149
-msgid "Open editor"
-msgstr ""
-
-#: fm1companion/ui/overview.py:150
-msgid "The web editor of the installed firmware"
-msgstr ""
-
-#: fm1companion/ui/overview.py:151
-msgid "Check firmware"
-msgstr ""
-
-#: fm1companion/ui/overview.py:152
-msgid "Look for new versions for this device"
-msgstr ""
-
-#: fm1companion/ui/overview.py:153
-msgid "Back up presets"
-msgstr ""
-
-#: fm1companion/ui/overview.py:154
-msgid "Read and back up all user presets of the FM-1"
-msgstr ""
-
-#: fm1companion/ui/overview.py:164
-msgid "Known devices"
-msgstr ""
-
-#: fm1companion/ui/overview.py:188
 msgid "New in the catalogue"
 msgstr ""
 
-#: fm1companion/ui/overview.py:222
+#: fm1companion/ui/overview.py:166
 msgid "another FM-1?"
 msgstr ""
 
-#: fm1companion/ui/overview.py:224
+#: fm1companion/ui/overview.py:168
 msgid "not said yet"
 msgstr ""
 
-#: fm1companion/ui/overview.py:230
+#: fm1companion/ui/overview.py:174
 msgid "m-bootloader – MIDI MODE (no firmware running)"
 msgstr ""
 
-#: fm1companion/ui/overview.py:245
+#: fm1companion/ui/overview.py:189
 #, python-brace-format
 msgid "m-bootloader {version} · flash chip {chip}"
 msgstr ""
 
-#: fm1companion/ui/overview.py:249
+#: fm1companion/ui/overview.py:193
 #, python-brace-format
 msgid "{version} (public beta)"
 msgstr ""
 
-#: fm1companion/ui/overview.py:251
+#: fm1companion/ui/overview.py:195
 #, python-brace-format
 msgid "ID {id}"
 msgstr ""
 
-#: fm1companion/ui/overview.py:260
+#: fm1companion/ui/overview.py:204
 #, python-brace-format
 msgid "via {port}"
 msgstr ""
 
-#: fm1companion/ui/overview.py:264
+#: fm1companion/ui/overview.py:208
 msgid "none (the device is recognised by choosing the profile)"
 msgstr ""
 
-#: fm1companion/ui/overview.py:265
+#: fm1companion/ui/overview.py:209
 #, python-brace-format
 msgid "{id} · port {path}"
 msgstr ""
 
-#: fm1companion/ui/overview.py:273
+#: fm1companion/ui/overview.py:216
+msgid "Make a complete backup of the active FM-1 (Ctrl+B)"
+msgstr ""
+
+#: fm1companion/ui/overview.py:217
 msgid "Connect an FM-1 first."
 msgstr ""
 
-#: fm1companion/ui/overview.py:287 fm1companion/ui/pages/devices.py:224
-msgid "plugged in"
-msgstr ""
-
-#: fm1companion/ui/overview.py:288 fm1companion/ui/pages/devices.py:224
-msgid "not plugged in"
-msgstr ""
-
-#: fm1companion/ui/overview.py:292
-msgid "No devices yet. Connect an FM-1."
-msgstr ""
-
-#: fm1companion/ui/overview.py:315 fm1companion/ui/overview.py:318
+#: fm1companion/ui/overview.py:247 fm1companion/ui/overview.py:250
 msgid "No backup of this device yet. <b>Best make one now.</b>"
 msgstr ""
 
-#: fm1companion/ui/overview.py:323
+#: fm1companion/ui/overview.py:255
 #, python-brace-format
 msgid "Last backup: <b>{date}</b> ({firmware}), {n} in total, {size}."
 msgstr ""
 
-#: fm1companion/ui/overview.py:341
+#: fm1companion/ui/overview.py:273
 msgid "No device connected."
 msgstr ""
 
-#: fm1companion/ui/overview.py:344 fm1companion/ui/projects_page.py:162
+#: fm1companion/ui/overview.py:276 fm1companion/ui/projects_page.py:162
 msgid "The FM-1 is waiting in update mode – finish the installation first (page “Recovery”)."
 msgstr ""
 
-#: fm1companion/ui/overview.py:349
+#: fm1companion/ui/overview.py:281
 msgid "Firmware unknown – please choose it under “Device” (Firmware: “change”) or go “To the firmwares” (Firmware+)."
 msgstr ""
 
-#: fm1companion/ui/overview.py:352
+#: fm1companion/ui/overview.py:284
 msgid "Firmware unknown – a version check is not possible like this."
 msgstr ""
 
-#: fm1companion/ui/overview.py:358
+#: fm1companion/ui/overview.py:290
 #, python-brace-format
 msgid "Check not possible: {error}"
 msgstr ""
 
-#: fm1companion/ui/overview.py:361
+#: fm1companion/ui/overview.py:293
 msgid "incl. release candidates"
 msgstr ""
 
-#: fm1companion/ui/overview.py:361
+#: fm1companion/ui/overview.py:293
 msgid "stable versions only"
 msgstr ""
 
-#: fm1companion/ui/overview.py:363
+#: fm1companion/ui/overview.py:295
 #, python-brace-format
 msgid "<b>New version available: {new}</b><br>Installed: {current} ({channel})"
 msgstr ""
 
-#: fm1companion/ui/overview.py:366
+#: fm1companion/ui/overview.py:298
 #, python-brace-format
 msgid "Newest version: {new} ({channel}). The app does not know which version is installed – it remembers it from the first installation via the app."
 msgstr ""
 
-#: fm1companion/ui/overview.py:370
+#: fm1companion/ui/overview.py:302
 #, python-brace-format
 msgid "Up to date: {current} ({channel})"
 msgstr ""
 
-#: fm1companion/ui/overview.py:372
+#: fm1companion/ui/overview.py:304
 msgid "No versions found – are you online?"
 msgstr ""
 
-#: fm1companion/ui/overview.py:381
+#: fm1companion/ui/overview.py:313
 msgid "logo on the front?"
 msgstr ""
 
-#: fm1companion/ui/overview.py:410 fm1companion/ui/pages/devices.py:290
+#: fm1companion/ui/overview.py:342 fm1companion/ui/pages/devices.py:295
 msgid "Rename device"
 msgstr ""
 
-#: fm1companion/ui/overview.py:416 fm1companion/ui/pages/devices.py:300
+#: fm1companion/ui/overview.py:348 fm1companion/ui/pages/devices.py:305
 msgid "Rename not possible"
 msgstr ""
 
-#: fm1companion/ui/overview.py:420
+#: fm1companion/ui/overview.py:352
 msgid "Colour for this device"
 msgstr ""
 
@@ -14638,8 +14563,8 @@ msgid "Tools"
 msgstr ""
 
 #: fm1companion/ui/pages/__init__.py:36 fm1companion/ui/pages/help.py:74
-#: fm1companion/ui/pages/help.py:268 fm1companion/ui/palette.py:108
-#: fm1companion/ui/palette.py:109
+#: fm1companion/ui/pages/help.py:268 fm1companion/ui/palette.py:56
+#: fm1companion/ui/palette.py:111 fm1companion/ui/palette.py:112
 msgid "Help"
 msgstr ""
 
@@ -14800,8 +14725,8 @@ msgid "Compare with:"
 msgstr ""
 
 #: fm1companion/ui/pages/backup_browser.py:233
-#: fm1companion/ui/pages/devices.py:128 fm1companion/ui/pages/devices.py:405
-#: fm1companion/ui/pages/presets.py:159 fm1companion/ui/pages/presets.py:814
+#: fm1companion/ui/pages/devices.py:128 fm1companion/ui/pages/devices.py:410
+#: fm1companion/ui/pages/presets.py:158 fm1companion/ui/pages/presets.py:801
 msgid "Compare"
 msgstr ""
 
@@ -14820,7 +14745,7 @@ msgstr ""
 
 #: fm1companion/ui/pages/backup_browser.py:245
 #: fm1companion/ui/pages/backup_browser.py:250
-#: fm1companion/ui/pages/presets.py:809
+#: fm1companion/ui/pages/presets.py:796
 msgid "Comparison"
 msgstr ""
 
@@ -14886,7 +14811,7 @@ msgstr ""
 
 #: fm1companion/ui/pages/backup_browser.py:359
 #: fm1companion/ui/pages/backup_browser.py:551
-#: fm1companion/ui/pages/devices.py:449
+#: fm1companion/ui/pages/devices.py:454
 msgid "Backup not readable"
 msgstr ""
 
@@ -15001,7 +14926,7 @@ msgid "Export to"
 msgstr ""
 
 #: fm1companion/ui/pages/backup_browser.py:618
-#: fm1companion/ui/pages/presets.py:907
+#: fm1companion/ui/pages/presets.py:894
 msgid "Not exported"
 msgstr ""
 
@@ -15429,8 +15354,8 @@ msgstr ""
 
 #: fm1companion/ui/pages/compose.py:290 fm1companion/ui/pages/compose.py:515
 #: fm1companion/ui/pages/compose.py:685 fm1companion/ui/pages/compose.py:688
-#: fm1companion/ui/pages/presets.py:135 fm1companion/ui/pages/presets.py:453
-#: fm1companion/ui/pages/presets.py:607 fm1companion/ui/pages/presets.py:619
+#: fm1companion/ui/pages/presets.py:134 fm1companion/ui/pages/presets.py:440
+#: fm1companion/ui/pages/presets.py:594 fm1companion/ui/pages/presets.py:606
 #: fm1companion/ui/pages/studio.py:475 fm1companion/ui/pages/voices.py:335
 #: fm1companion/ui/pages/voices.py:764 fm1companion/ui/pages/voices.py:771
 #: fm1companion/ui/samples_page.py:251 fm1companion/ui/samples_page.py:1141
@@ -15682,8 +15607,8 @@ msgstr ""
 msgid "The old content has been read – “Undo” brings it back. Please stop the FM-1 first. It only becomes permanent with SAVE on the FM-1."
 msgstr ""
 
-#: fm1companion/ui/pages/compose.py:647 fm1companion/ui/pages/presets.py:776
-#: fm1companion/ui/pages/presets.py:779 fm1companion/ui/samples_page.py:678
+#: fm1companion/ui/pages/compose.py:647 fm1companion/ui/pages/presets.py:763
+#: fm1companion/ui/pages/presets.py:766 fm1companion/ui/samples_page.py:678
 #: fm1companion/ui/samples_page.py:1080
 msgid "Overwrite"
 msgstr ""
@@ -15807,8 +15732,8 @@ msgstr ""
 msgid "Next …"
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:114 fm1companion/ui/pages/devices.py:492
-#: fm1companion/ui/settings_dialog.py:251 fm1companion/ui/wizard.py:371
+#: fm1companion/ui/pages/devices.py:114 fm1companion/ui/pages/devices.py:497
+#: fm1companion/ui/settings_dialog.py:248 fm1companion/ui/wizard.py:371
 msgid "Devices"
 msgstr ""
 
@@ -15881,6 +15806,14 @@ msgstr ""
 msgid "Source: the newest backup of A – target: the connected FM-1. The target is backed up first."
 msgstr ""
 
+#: fm1companion/ui/pages/devices.py:224
+msgid "plugged in"
+msgstr ""
+
+#: fm1companion/ui/pages/devices.py:224
+msgid "not plugged in"
+msgstr ""
+
 #: fm1companion/ui/pages/devices.py:228
 #, python-brace-format
 msgid "History: {history}"
@@ -15916,148 +15849,148 @@ msgstr ""
 msgid "Possibly the same FM-1 as “{other}”: both were last seen at the same USB port, one with a serial number and one without. An FM-1 only reports a serial number under the original firmware, and earlier versions of this app then made a second profile. If it is one FM-1: “Merge …” joins the two (backups are moved, nothing is deleted). If you own two FM-1, leave them as they are."
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:257 fm1companion/ui/pages/devices.py:310
+#: fm1companion/ui/pages/devices.py:258 fm1companion/ui/pages/devices.py:315
 msgctxt "device"
 msgid "Note"
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:258
+#: fm1companion/ui/pages/devices.py:259
 msgid "Unit …"
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:261
+#: fm1companion/ui/pages/devices.py:262
 msgid "Merge …"
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:267
+#: fm1companion/ui/pages/devices.py:268
 msgid "The active device cannot be forgotten – choose another one at the top left first."
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:268
+#: fm1companion/ui/pages/devices.py:269
 msgid "Remove the profile (the backups stay in the folder)"
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:270
+#: fm1companion/ui/pages/devices.py:271
 msgid "If this profile is really the same FM-1 as another one: merge the backups, forget this profile."
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:273
+#: fm1companion/ui/pages/devices.py:274
 msgid "Browse and compare the backups of this device."
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:275
+#: fm1companion/ui/pages/devices.py:276
 msgid "Does this FM-1 have the M-VAVE logo on the front? The newer units have another flash chip; the app then only installs firmware versions that know it."
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:303
+#: fm1companion/ui/pages/devices.py:308
 #, python-brace-format
 msgid "Colour for {device}"
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:310
+#: fm1companion/ui/pages/devices.py:315
 #, python-brace-format
 msgid "Note on {device}:"
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:341 fm1companion/ui/settings_dialog.py:435
+#: fm1companion/ui/pages/devices.py:346 fm1companion/ui/settings_dialog.py:431
 msgid "Forget device"
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:341
+#: fm1companion/ui/pages/devices.py:346
 #, python-brace-format
 msgid "Remove the profile <b>{device}</b> (name, colour, note, firmware history)? The backups stay in {folder}."
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:344
+#: fm1companion/ui/pages/devices.py:349
 msgid "The device is connected right now – as soon as it becomes active, the app creates a new profile for it."
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:355 fm1companion/ui/pages/devices.py:358
-#: fm1companion/ui/pages/devices.py:367 fm1companion/ui/pages/devices.py:376
+#: fm1companion/ui/pages/devices.py:360 fm1companion/ui/pages/devices.py:363
+#: fm1companion/ui/pages/devices.py:372 fm1companion/ui/pages/devices.py:381
 msgid "Merge"
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:355
+#: fm1companion/ui/pages/devices.py:360
 msgid "There is no second profile."
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:358
+#: fm1companion/ui/pages/devices.py:363
 #, python-brace-format
 msgid "“{device}” is the same device as:"
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:367
+#: fm1companion/ui/pages/devices.py:372
 msgid "The active device cannot be merged into another one – merge the other way round."
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:376
+#: fm1companion/ui/pages/devices.py:381
 #, python-brace-format
 msgid "The backups of “{device}” could not be moved completely: {error}. Nothing was deleted; both profiles stay."
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:396
+#: fm1companion/ui/pages/devices.py:401
 msgid "Device A and B are the same – please choose two different devices."
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:397
+#: fm1companion/ui/pages/devices.py:402
 msgid "Compare the newest backups of A and B side by side"
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:405
+#: fm1companion/ui/pages/devices.py:410
 msgid "Device A and device B are the same FM-1 – choose two different devices."
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:420 fm1companion/ui/pages/devices.py:421
+#: fm1companion/ui/pages/devices.py:425 fm1companion/ui/pages/devices.py:426
 #, python-brace-format
 msgid "Presets only on {device}"
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:422
+#: fm1companion/ui/pages/devices.py:427
 msgid "Presets on both"
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:428
+#: fm1companion/ui/pages/devices.py:433
 msgid "The comparison uses the newest backup of each – for a device without a backup: connect it and press Ctrl+B."
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:443
+#: fm1companion/ui/pages/devices.py:448
 msgid "Same device"
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:443
+#: fm1companion/ui/pages/devices.py:448
 msgid "Source and target are the same FM-1. For older states of the same device use Backups › Browse & Compare."
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:452
+#: fm1companion/ui/pages/devices.py:457
 msgid "No backup"
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:452
+#: fm1companion/ui/pages/devices.py:457
 #, python-brace-format
 msgid "There is no backup of <b>{device}</b> yet. Connect it and make one (Ctrl+B) – that is the source for the copy."
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:466
+#: fm1companion/ui/pages/devices.py:471
 msgid "Copy not possible"
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:470
+#: fm1companion/ui/pages/devices.py:475
 #, python-brace-format
 msgid "Not compatible: {reason}"
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:479
+#: fm1companion/ui/pages/devices.py:484
 msgid "Nothing was selected for copying."
 msgstr ""
 
-#: fm1companion/ui/pages/devices.py:482
+#: fm1companion/ui/pages/devices.py:487
 #, python-brace-format
 msgid "Copied from {device}: {n} part."
 msgid_plural "Copied from {device}: {n} parts."
 msgstr[0] ""
 msgstr[1] ""
 
-#: fm1companion/ui/pages/devices.py:494
+#: fm1companion/ui/pages/devices.py:499
 msgid "all FM-1: profiles, firmware history, compare, copy from device to device"
 msgstr ""
 
@@ -16399,10 +16332,6 @@ msgstr ""
 msgid "Reload the catalog (awesome-fm-1 and Mooring)"
 msgstr ""
 
-#: fm1companion/ui/pages/discover.py:621 fm1companion/ui/pages/discover.py:623
-msgid "More"
-msgstr ""
-
 #: fm1companion/ui/pages/discover.py:626
 msgid "My firmwares …"
 msgstr ""
@@ -16454,8 +16383,8 @@ msgid "Status"
 msgstr ""
 
 #: fm1companion/ui/pages/discover.py:709
-#: fm1companion/ui/settings_dialog.py:318
-#: fm1companion/ui/settings_dialog.py:334
+#: fm1companion/ui/settings_dialog.py:314
+#: fm1companion/ui/settings_dialog.py:330
 msgid "Reset"
 msgstr ""
 
@@ -16886,7 +16815,7 @@ msgstr ""
 msgid "Discard the log (not just the display)"
 msgstr ""
 
-#: fm1companion/ui/pages/midi.py:125 fm1companion/ui/pages/presets.py:165
+#: fm1companion/ui/pages/midi.py:125 fm1companion/ui/pages/presets.py:163
 msgid "Export …"
 msgstr ""
 
@@ -17090,7 +17019,7 @@ msgstr ""
 
 #: fm1companion/ui/pages/midi.py:664 fm1companion/ui/pages/simulator.py:746
 #: fm1companion/ui/pages/studio.py:426 fm1companion/ui/playback_bar.py:147
-#: fm1companion/ui/recorder_page.py:172 fm1companion/ui/sample_recorder.py:300
+#: fm1companion/ui/recorder_page.py:174 fm1companion/ui/sample_recorder.py:300
 #: fm1companion/ui/samples_page.py:116
 msgid "Stop"
 msgstr ""
@@ -17366,7 +17295,7 @@ msgstr ""
 msgid "Search: name, engine, slot, tag …  (Ctrl+F)"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:76 fm1companion/ui/pages/presets.py:374
+#: fm1companion/ui/pages/presets.py:76 fm1companion/ui/pages/presets.py:361
 msgid "all engines"
 msgstr ""
 
@@ -17382,7 +17311,7 @@ msgstr ""
 msgid "<b>On the FM-1</b>"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:100 fm1companion/ui/pages/presets.py:403
+#: fm1companion/ui/pages/presets.py:100 fm1companion/ui/pages/presets.py:390
 msgid "No FM-1 with Melodee connected yet – here's how: plug in the FM-1 via USB, Melodee 1.5 or newer must be running."
 msgstr ""
 
@@ -17394,298 +17323,294 @@ msgstr ""
 msgid "Read the list of slots again (F5)"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:108
+#: fm1companion/ui/pages/presets.py:107
 msgid "Back up all"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:109
+#: fm1companion/ui/pages/presets.py:108
 msgid "fetch all used slots completely into the library"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:111
+#: fm1companion/ui/pages/presets.py:110
 msgid "To library"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:112
+#: fm1companion/ui/pages/presets.py:111
 msgid "fetch the marked slots into the library"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:115 fm1companion/ui/workshop_page.py:129
+#: fm1companion/ui/pages/presets.py:114 fm1companion/ui/workshop_page.py:129
 msgid "Track:"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:116 fm1companion/ui/pages/presets.py:120
+#: fm1companion/ui/pages/presets.py:115 fm1companion/ui/pages/presets.py:119
 msgid "Track on the FM-1 for listening / saving"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:122 fm1companion/ui/pages/presets.py:760
-#: fm1companion/ui/pages/voices.py:308 fm1companion/ui/recorder_page.py:170
-#: fm1companion/ui/recorder_page.py:750 fm1companion/ui/sample_recorder.py:142
+#: fm1companion/ui/pages/presets.py:121 fm1companion/ui/pages/presets.py:747
+#: fm1companion/ui/pages/voices.py:308 fm1companion/ui/recorder_page.py:172
+#: fm1companion/ui/recorder_page.py:752 fm1companion/ui/sample_recorder.py:142
 #: fm1companion/ui/samples_page.py:114 fm1companion/ui/samples_page.py:186
 #: fm1companion/ui/samples_page.py:891 fm1companion/ui/workshop_page.py:165
 msgid "Listen"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:123
+#: fm1companion/ui/pages/presets.py:122
 msgid "Load the preset onto the track (changes only the sound of the track, saves nothing)"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:124
+#: fm1companion/ui/pages/presets.py:123
 msgid "Save current sound as preset …"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:125
+#: fm1companion/ui/pages/presets.py:124
 msgid "save the current sound of the track into this slot"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:128 fm1companion/ui/pages/presets.py:161
+#: fm1companion/ui/pages/presets.py:127 fm1companion/ui/pages/presets.py:160
 msgid "Rename …"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:128
+#: fm1companion/ui/pages/presets.py:127
 msgid "Rename the preset on the FM-1 (F2)"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:130
+#: fm1companion/ui/pages/presets.py:129
 msgid "Favourite ★ on/off"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:130
+#: fm1companion/ui/pages/presets.py:129
 msgid "Favourite on/off"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:131
+#: fm1companion/ui/pages/presets.py:130
 msgid "Move/swap …"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:132
+#: fm1companion/ui/pages/presets.py:131
 msgid "Move a slot into another slot or swap two slots"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:134 fm1companion/ui/projects_page.py:69
+#: fm1companion/ui/pages/presets.py:133 fm1companion/ui/projects_page.py:69
 #: fm1companion/ui/projects_page.py:501
 msgid "Clear slot …"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:134
+#: fm1companion/ui/pages/presets.py:133
 msgid "Clear the slot on the FM-1"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:136 fm1companion/ui/pages/presets.py:454
+#: fm1companion/ui/pages/presets.py:135 fm1companion/ui/pages/presets.py:441
 msgid "take back the last change on the FM-1"
 msgstr ""
 
 #: fm1companion/ui/pages/presets.py:137
-msgid "More ▾"
-msgstr ""
-
-#: fm1companion/ui/pages/presets.py:138
 msgid "Rename, favourite, move, clear, undo"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:148
+#: fm1companion/ui/pages/presets.py:147
 msgid "<b>Library</b> (all devices)"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:152
+#: fm1companion/ui/pages/presets.py:151
 msgid "No presets in the library yet – here's how: “Back up all” fetches all used slots from the FM-1, “Import” reads .fm1preset, set, editor and .syx files."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:157
+#: fm1companion/ui/pages/presets.py:156
 msgid "Write to slot …"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:158
+#: fm1companion/ui/pages/presets.py:157
 msgid "Write the library preset into the marked slot on the FM-1"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:159
+#: fm1companion/ui/pages/presets.py:158
 msgid "Compare the slot on the FM-1 with the library preset"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:160 fm1companion/ui/samples_page.py:122
+#: fm1companion/ui/pages/presets.py:159 fm1companion/ui/samples_page.py:122
 msgid "Labels …"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:160
+#: fm1companion/ui/pages/presets.py:159
 msgid "Set tags (separated by commas)"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:162
+#: fm1companion/ui/pages/presets.py:161
 msgid "Change the name of the library preset (only the file, nothing on the FM-1)"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:164 fm1companion/ui/pages/voices.py:231
+#: fm1companion/ui/pages/presets.py:162 fm1companion/ui/pages/voices.py:231
 msgid "Import …"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:164
+#: fm1companion/ui/pages/presets.py:162
 msgid "Fetch files into the library"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:166
+#: fm1companion/ui/pages/presets.py:164
 msgid "marked presets as a set (.zip), single (.fm1preset) or for the web editor (.json)"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:167
+#: fm1companion/ui/pages/presets.py:165
 msgid "delete from the library"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:168
+#: fm1companion/ui/pages/presets.py:166
 msgid "Library folder in the file manager"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:221
+#: fm1companion/ui/pages/presets.py:211
 msgid "Unknown device"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:257
+#: fm1companion/ui/pages/presets.py:247
 #, python-brace-format
 msgid "{firmware}: slots not read yet – “Read in” (F5)."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:259
+#: fm1companion/ui/pages/presets.py:249
 #, python-brace-format
 msgid "{firmware}: This firmware has no preset library via USB (MIDI only). You can still search and export your library on the right."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:261
+#: fm1companion/ui/pages/presets.py:251
 msgid "No FM-1 connected – the library on the right can be used anyway."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:307
+#: fm1companion/ui/pages/presets.py:297
 #, python-brace-format
 msgid "{title}: cancelled – nothing more was changed on the FM-1."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:309
+#: fm1companion/ui/pages/presets.py:299
 msgid " “Undo” takes back what was already changed."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:313
+#: fm1companion/ui/pages/presets.py:303
 #, python-brace-format
 msgid "{firmware}: no user presets via USB – you can still use the library on the right. Nothing was changed on the FM-1."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:318
+#: fm1companion/ui/pages/presets.py:308
 #, python-brace-format
 msgid "<b>{title} failed:</b> {error}"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:320
+#: fm1companion/ui/pages/presets.py:310
 msgid " Slots already changed can be taken back with “Undo”."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:327
+#: fm1companion/ui/pages/presets.py:317
 #, python-brace-format
 msgid ", about {n} s left"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:328
+#: fm1companion/ui/pages/presets.py:318
 #, python-brace-format
 msgid "{title} … {a} of {b} {unit}{rest}"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:328
+#: fm1companion/ui/pages/presets.py:318
 msgid "slots"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:339
+#: fm1companion/ui/pages/presets.py:329
 msgid "Stopping after the current slot …"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:359
+#: fm1companion/ui/pages/presets.py:349
 #, python-brace-format
 msgid "{firmware}: {used} of {total} slots used, {fav} favourites."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:361
+#: fm1companion/ui/pages/presets.py:351
 #, python-brace-format
 msgid "{firmware}: {used} of {total} slots used."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:368
+#: fm1companion/ui/pages/presets.py:355
 msgid "Read preset list"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:400
+#: fm1companion/ui/pages/presets.py:387
 msgid "This firmware has no preset library the app can read via USB (Melodee from 1.5 only). Here you save presets directly on the FM-1."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:453
+#: fm1companion/ui/pages/presets.py:440
 #, python-brace-format
 msgid "Undo: {what}"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:479
+#: fm1companion/ui/pages/presets.py:466
 msgid "Library not readable"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:488
+#: fm1companion/ui/pages/presets.py:475
 #, python-brace-format
 msgid "{slot} “{name}” ({engine})"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:489
+#: fm1companion/ui/pages/presets.py:476
 #, python-brace-format
 msgid "{slot} (empty)"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:494
+#: fm1companion/ui/pages/presets.py:481
 #, python-brace-format
 msgid "{title}: No used slot is chosen – nothing to back up."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:495
+#: fm1companion/ui/pages/presets.py:482
 #, python-brace-format
 msgid "{title}: First “Read in”, then back up."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:516
+#: fm1companion/ui/pages/presets.py:503
 msgid "Preset not saved in the library"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:524
+#: fm1companion/ui/pages/presets.py:511
 msgid " (cancelled)"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:525
+#: fm1companion/ui/pages/presets.py:512
 #, python-brace-format
 msgid "{got} of {total} presets read{stopped}, {new} new in the library (folder Presets/{device}); {old} were already there. Nothing was changed on the FM-1."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:529 fm1companion/ui/pages/presets.py:597
+#: fm1companion/ui/pages/presets.py:516 fm1companion/ui/pages/presets.py:584
 msgid "presets"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:532
+#: fm1companion/ui/pages/presets.py:519
 msgid "Back up all presets"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:535
+#: fm1companion/ui/pages/presets.py:522
 msgid "Fetch presets"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:556
+#: fm1companion/ui/pages/presets.py:543
 msgid "Not enough slots"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:556
+#: fm1companion/ui/pages/presets.py:543
 #, python-brace-format
 msgid "{n} presets no longer fit from {slot} on."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:559
+#: fm1companion/ui/pages/presets.py:546
 #, python-brace-format
 msgid "Write “{name}” into {slot}?"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:560
+#: fm1companion/ui/pages/presets.py:547
 #, python-brace-format
 msgid "Write {n} presets into {first}–{last}?"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:562
+#: fm1companion/ui/pages/presets.py:549
 #, python-brace-format
 msgid ""
 "\n"
@@ -17694,98 +17619,98 @@ msgid ""
 "{slots}"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:564 fm1companion/ui/pages/presets.py:665
-#: fm1companion/ui/pages/presets.py:918
+#: fm1companion/ui/pages/presets.py:551 fm1companion/ui/pages/presets.py:652
+#: fm1companion/ui/pages/presets.py:905
 #, python-brace-format
 msgid ""
 "\n"
 "… and {n} more"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:565
+#: fm1companion/ui/pages/presets.py:552
 msgid ""
 "\n"
 "\n"
 "The old content is read first – you can take it back with “Undo”. The FM-1 stops playback for this."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:567
+#: fm1companion/ui/pages/presets.py:554
 msgid "Write into the FM-1"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:567 fm1companion/ui/samples_page.py:1391
+#: fm1companion/ui/pages/presets.py:554 fm1companion/ui/samples_page.py:1391
 #: fm1companion/ui/workshop_page.py:435
 msgid "Write"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:583 fm1companion/ui/pages/presets.py:596
+#: fm1companion/ui/pages/presets.py:570 fm1companion/ui/pages/presets.py:583
 #, python-brace-format
 msgid "{slot} written"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:585
+#: fm1companion/ui/pages/presets.py:572
 msgid "Writing cancelled – nothing was changed on the FM-1."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:588
+#: fm1companion/ui/pages/presets.py:575
 #, python-brace-format
 msgid " ({n} not written after cancelling)"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:589
+#: fm1companion/ui/pages/presets.py:576
 #, python-brace-format
 msgid "“{name}” → {slot}"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:591
+#: fm1companion/ui/pages/presets.py:578
 #, python-brace-format
 msgid "{n} preset written{stopped}: {where}. “Undo” restores the old content."
 msgid_plural "{n} presets written{stopped}: {where}. “Undo” restores the old content."
 msgstr[0] ""
 msgstr[1] ""
 
-#: fm1companion/ui/pages/presets.py:596
+#: fm1companion/ui/pages/presets.py:583
 msgid "Write presets"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:605
+#: fm1companion/ui/pages/presets.py:592
 #, python-brace-format
 msgid "Take back {what}? {slot} gets “{name}” again."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:606
+#: fm1companion/ui/pages/presets.py:593
 #, python-brace-format
 msgid "Take back {what}? {slot} becomes empty again."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:607 fm1companion/ui/pages/voices.py:764
+#: fm1companion/ui/pages/presets.py:594 fm1companion/ui/pages/voices.py:764
 msgid "Revert"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:616
+#: fm1companion/ui/pages/presets.py:603
 #, python-brace-format
 msgid "Taken back: {what} – {slot} is “{name}” again."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:617
+#: fm1companion/ui/pages/presets.py:604
 #, python-brace-format
 msgid "Taken back: {what} – {slot} is empty again."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:629
+#: fm1companion/ui/pages/presets.py:616
 #, python-brace-format
 msgid "The name must not be empty – {reason}"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:630
+#: fm1companion/ui/pages/presets.py:617
 msgid "The name must not be empty."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:632 fm1companion/ui/pages/presets.py:774
+#: fm1companion/ui/pages/presets.py:619 fm1companion/ui/pages/presets.py:761
 msgid "Accept"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:632 fm1companion/ui/pages/presets.py:774
+#: fm1companion/ui/pages/presets.py:619 fm1companion/ui/pages/presets.py:761
 #, python-brace-format
 msgid ""
 "{reason}\n"
@@ -17793,24 +17718,24 @@ msgid ""
 "Take it like this?"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:643
+#: fm1companion/ui/pages/presets.py:630
 #, python-brace-format
 msgid ""
 "New name for {slot}\n"
 "(at most {n} characters, letters/digits/simple characters – the app transliterates umlauts):"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:656 fm1companion/ui/pages/presets.py:659
+#: fm1companion/ui/pages/presets.py:643 fm1companion/ui/pages/presets.py:646
 #, python-brace-format
 msgid "{slot} renamed"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:657
+#: fm1companion/ui/pages/presets.py:644
 #, python-brace-format
 msgid "{slot} renamed: “{old}” → “{new}”."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:666
+#: fm1companion/ui/pages/presets.py:653
 #, python-brace-format
 msgid ""
 "Clear {n} slot on the FM-1?\n"
@@ -17827,70 +17752,70 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: fm1companion/ui/pages/presets.py:685 fm1companion/ui/pages/presets.py:696
+#: fm1companion/ui/pages/presets.py:672 fm1companion/ui/pages/presets.py:683
 #, python-brace-format
 msgid "{slot} deleted"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:687
+#: fm1companion/ui/pages/presets.py:674
 msgid "Clearing cancelled – nothing was changed on the FM-1."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:690
+#: fm1companion/ui/pages/presets.py:677
 #, python-brace-format
 msgid ": {slot} “{name}”"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:691
+#: fm1companion/ui/pages/presets.py:678
 #, python-brace-format
 msgid " ({n} not any more after cancelling)"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:692
+#: fm1companion/ui/pages/presets.py:679
 #, python-brace-format
 msgid "{n} slot cleared{detail}{stopped}. “Undo” brings the content back."
 msgid_plural "{n} slots cleared{detail}{stopped}. “Undo” brings the content back."
 msgstr[0] ""
 msgstr[1] ""
 
-#: fm1companion/ui/pages/presets.py:708
+#: fm1companion/ui/pages/presets.py:695
 #, python-brace-format
 msgid "{slot} “{name}” is now a favourite ★"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:709
+#: fm1companion/ui/pages/presets.py:696
 #, python-brace-format
 msgid "{slot} “{name}” is no longer a favourite"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:710
+#: fm1companion/ui/pages/presets.py:697
 msgid " – saved."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:710
+#: fm1companion/ui/pages/presets.py:697
 msgid " – but only until switching off (no flash)."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:711
+#: fm1companion/ui/pages/presets.py:698
 msgid " – the FM-1 saves it after STOP."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:714 fm1companion/ui/samples_page.py:120
+#: fm1companion/ui/pages/presets.py:701 fm1companion/ui/samples_page.py:120
 msgid "Favourite"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:721 fm1companion/ui/pages/presets.py:728
+#: fm1companion/ui/pages/presets.py:708 fm1companion/ui/pages/presets.py:715
 msgid "Move/swap"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:721
+#: fm1companion/ui/pages/presets.py:708
 #, python-brace-format
 msgid ""
 "Target slot for {slot} (1–384):\n"
 "If the target is used, the two slots are swapped."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:728
+#: fm1companion/ui/pages/presets.py:715
 #, python-brace-format
 msgid ""
 "Swap {a} and {b}?\n"
@@ -17898,7 +17823,7 @@ msgid ""
 "Both old contents are read first (undo possible)."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:730
+#: fm1companion/ui/pages/presets.py:717
 #, python-brace-format
 msgid ""
 "Move {a} to {slot}?\n"
@@ -17906,65 +17831,65 @@ msgid ""
 "Both old contents are read first (undo possible)."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:731
+#: fm1companion/ui/pages/presets.py:718
 msgid "Execute"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:749 fm1companion/ui/pages/presets.py:753
+#: fm1companion/ui/pages/presets.py:736 fm1companion/ui/pages/presets.py:740
 #, python-brace-format
 msgid "{slot} changed"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:750
+#: fm1companion/ui/pages/presets.py:737
 #, python-brace-format
 msgid "Swapped: {a} ↔ {b}."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:751
+#: fm1companion/ui/pages/presets.py:738
 #, python-brace-format
 msgid "Moved: {a} → {target} ({source} is empty now)."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:753
+#: fm1companion/ui/pages/presets.py:740
 msgid "Move"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:761
+#: fm1companion/ui/pages/presets.py:748
 #, python-brace-format
 msgid "{slot} is now on track {track} – play a few notes on the FM-1. Nothing was saved."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:769 fm1companion/ui/pages/presets.py:774
-#: fm1companion/ui/pages/presets.py:795
+#: fm1companion/ui/pages/presets.py:756 fm1companion/ui/pages/presets.py:761
+#: fm1companion/ui/pages/presets.py:782
 msgid "Save track"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:769
+#: fm1companion/ui/pages/presets.py:756
 #, python-brace-format
 msgid "Name (empty = automatic), sound of track {track} to {slot}:"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:776
+#: fm1companion/ui/pages/presets.py:763
 #, python-brace-format
 msgid "{slot} will be overwritten. The old content is read first (undo possible)."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:785 fm1companion/ui/pages/presets.py:795
+#: fm1companion/ui/pages/presets.py:772 fm1companion/ui/pages/presets.py:782
 #, python-brace-format
 msgid "{slot} saved"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:787
+#: fm1companion/ui/pages/presets.py:774
 #, python-brace-format
 msgid "Sound of track {track} saved in {slot} as “{name}”. “Undo” restores the old content."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:789
+#: fm1companion/ui/pages/presets.py:776
 #, python-brace-format
 msgid "Sound of track {track} saved in {slot}. “Undo” restores the old content."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:810
+#: fm1companion/ui/pages/presets.py:797
 #, python-brace-format
 msgid ""
 "{slot} (FM-1) ↔ “{name}” (library):\n"
@@ -17972,55 +17897,55 @@ msgid ""
 "{lines}"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:822
+#: fm1companion/ui/pages/presets.py:809
 msgid "Tags (separated by commas):"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:832
+#: fm1companion/ui/pages/presets.py:819
 msgid "Tags not saved"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:834
+#: fm1companion/ui/pages/presets.py:821
 #, python-brace-format
 msgid "Tags saved for {n} preset (library only, nothing changed on the FM-1)."
 msgid_plural "Tags saved for {n} presets (library only, nothing changed on the FM-1)."
 msgstr[0] ""
 msgstr[1] ""
 
-#: fm1companion/ui/pages/presets.py:840
+#: fm1companion/ui/pages/presets.py:827
 msgid "Import presets"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:841
+#: fm1companion/ui/pages/presets.py:828
 msgid "Presets (*.fm1preset *.zip *.json *.syx);;All files (*)"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:855
+#: fm1companion/ui/pages/presets.py:842
 #, python-brace-format
 msgid "{name}: file not readable ({error})"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:857
+#: fm1companion/ui/pages/presets.py:844
 #, python-brace-format
 msgid "{n} preset imported, {new} of them new in the library (folder Presets/Importiert); {old} existed already."
 msgid_plural "{n} presets imported, {new} of them new in the library (folder Presets/Importiert); {old} existed already."
 msgstr[0] ""
 msgstr[1] ""
 
-#: fm1companion/ui/pages/presets.py:859
+#: fm1companion/ui/pages/presets.py:846
 msgid "Nothing imported."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:861
+#: fm1companion/ui/pages/presets.py:848
 #, python-brace-format
 msgid " Not readable: {list}"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:862 fm1companion/ui/pages/voices.py:582
+#: fm1companion/ui/pages/presets.py:849 fm1companion/ui/pages/voices.py:582
 msgid "Import"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:862
+#: fm1companion/ui/pages/presets.py:849
 #, python-brace-format
 msgid ""
 "{n} file could not be read:\n"
@@ -18037,60 +17962,60 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: fm1companion/ui/pages/presets.py:873
+#: fm1companion/ui/pages/presets.py:860
 #, python-brace-format
 msgid ""
 "New name for “{name}” in the library\n"
 "(at most 20 characters; only the file changes, nothing on the FM-1):"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:881 fm1companion/ui/projects_page.py:700
+#: fm1companion/ui/pages/presets.py:868 fm1companion/ui/projects_page.py:700
 msgid "Not renamed"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:883
+#: fm1companion/ui/pages/presets.py:870
 #, python-brace-format
 msgid "Renamed in the library: “{old}” → “{new}” ({file}). Nothing was changed on the FM-1."
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:893 fm1companion/ui/pages/studio.py:177
-#: fm1companion/ui/recorder_page.py:181
+#: fm1companion/ui/pages/presets.py:880 fm1companion/ui/pages/studio.py:177
+#: fm1companion/ui/recorder_page.py:183
 msgid "Export"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:894
+#: fm1companion/ui/pages/presets.py:881
 msgid "Set (*.zip);;Single (*.fm1preset);;Melodee web editor (*.json)"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:907
+#: fm1companion/ui/pages/presets.py:894
 msgctxt "error title"
 msgid "Export"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:909
+#: fm1companion/ui/pages/presets.py:896
 #, python-brace-format
 msgid "{n} preset exported: {file} – only as a file, nothing changed on the FM-1."
 msgid_plural "{n} presets exported: {file} – only as a file, nothing changed on the FM-1."
 msgstr[0] ""
 msgstr[1] ""
 
-#: fm1companion/ui/pages/presets.py:912
+#: fm1companion/ui/pages/presets.py:899
 #, python-brace-format
 msgid "{n} preset exported: {file}"
 msgid_plural "{n} presets exported: {file}"
 msgstr[0] ""
 msgstr[1] ""
 
-#: fm1companion/ui/pages/presets.py:916
+#: fm1companion/ui/pages/presets.py:903
 #, python-brace-format
 msgid "“{name}” ({device}{slot})"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:916
+#: fm1companion/ui/pages/presets.py:903
 msgid "without device"
 msgstr ""
 
-#: fm1companion/ui/pages/presets.py:919
+#: fm1companion/ui/pages/presets.py:906
 #, python-brace-format
 msgid ""
 "Delete {n} preset from the library?\n"
@@ -18107,14 +18032,14 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: fm1companion/ui/pages/presets.py:929
+#: fm1companion/ui/pages/presets.py:916
 #, python-brace-format
 msgid "{n} preset removed from the library – the FM-1 stays unchanged."
 msgid_plural "{n} presets removed from the library – the FM-1 stays unchanged."
 msgstr[0] ""
 msgstr[1] ""
 
-#: fm1companion/ui/pages/presets.py:945
+#: fm1companion/ui/pages/presets.py:932
 msgid "back up, compare, restore and listen to the FM-1 user presets"
 msgstr ""
 
@@ -19580,7 +19505,7 @@ msgstr ""
 msgid "additional MIDI input, e.g. a USB keyboard"
 msgstr ""
 
-#: fm1companion/ui/pages/simulator.py:200 fm1companion/ui/recorder_page.py:65
+#: fm1companion/ui/pages/simulator.py:200 fm1companion/ui/recorder_page.py:83
 #: fm1companion/ui/sample_recorder.py:58
 msgid "Search"
 msgstr ""
@@ -20083,7 +20008,7 @@ msgid "Stop"
 msgstr ""
 
 #: fm1companion/ui/pages/soundmodule.py:389
-#: fm1companion/ui/recorder_page.py:278
+#: fm1companion/ui/recorder_page.py:280
 msgid "running"
 msgstr ""
 
@@ -20285,7 +20210,7 @@ msgstr ""
 msgid "Single tracks (stems) as well"
 msgstr ""
 
-#: fm1companion/ui/pages/studio.py:170 fm1companion/ui/settings_dialog.py:377
+#: fm1companion/ui/pages/studio.py:170 fm1companion/ui/settings_dialog.py:373
 msgid "Choose folder"
 msgstr ""
 
@@ -20662,6 +20587,10 @@ msgstr ""
 #: fm1companion/ui/pages/studio.py:744
 #, python-brace-format
 msgid "The twin runs {twin} – it does not belong to the active FM-1 “{name}” ({firmware}). Nothing can be fetched from this FM-1 or written back to it."
+msgstr ""
+
+#: fm1companion/ui/pages/studio.py:748 fm1companion/ui/settings_dialog.py:386
+msgid "firmware unknown"
 msgstr ""
 
 #: fm1companion/ui/pages/studio.py:752
@@ -21674,21 +21603,21 @@ msgstr ""
 msgid "collect, audition, generate DX7 voices and send them to the FM-1"
 msgstr ""
 
-#: fm1companion/ui/palette.py:60 fm1companion/ui/palette.py:62
-#: fm1companion/ui/palette.py:78
+#: fm1companion/ui/palette.py:63 fm1companion/ui/palette.py:65
+#: fm1companion/ui/palette.py:81
 msgid "Page"
 msgstr ""
 
-#: fm1companion/ui/palette.py:99
+#: fm1companion/ui/palette.py:102
 msgid "Command"
 msgstr ""
 
-#: fm1companion/ui/palette.py:107
+#: fm1companion/ui/palette.py:110
 #, python-brace-format
 msgid "Help: {title}"
 msgstr ""
 
-#: fm1companion/ui/palette.py:177
+#: fm1companion/ui/palette.py:180
 msgid "Search for a page, action or help …"
 msgstr ""
 
@@ -22042,7 +21971,7 @@ msgstr ""
 msgid "View projects in older backups and fetch them one by one (Backups › Browse & Compare)"
 msgstr ""
 
-#: fm1companion/ui/projects_page.py:125 fm1companion/ui/recorder_page.py:195
+#: fm1companion/ui/projects_page.py:125 fm1companion/ui/recorder_page.py:197
 #: fm1companion/ui/samplepacks_tab.py:65 fm1companion/ui/samples_page.py:105
 #: fm1companion/ui/samples_page.py:532
 msgid "Folder"
@@ -22530,383 +22459,379 @@ msgstr[1] ""
 msgid "Records the FM-1 via USB audio (or any other source). With Melodee you can choose stereo or four separate tracks on the device – the app splits them. Bar-accurate: start with the FM-1 and stop after N bars."
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:66
-msgid "Search for audio devices again"
-msgstr ""
-
-#: fm1companion/ui/recorder_page.py:70
-msgid "Source:"
-msgstr ""
-
-#: fm1companion/ui/recorder_page.py:76
-msgid "Automatic (what the source offers)"
-msgstr ""
-
-#: fm1companion/ui/recorder_page.py:77
-msgid "Stereo (sum)"
-msgstr ""
-
-#: fm1companion/ui/recorder_page.py:78
-msgid "All tracks separate"
-msgstr ""
-
-#: fm1companion/ui/recorder_page.py:81
-msgid "Mode:"
-msgstr ""
-
-#: fm1companion/ui/recorder_page.py:83
-msgid "Split multichannel into stereo pairs"
-msgstr ""
-
-#: fm1companion/ui/recorder_page.py:84
-msgid "Split multichannel into single channels (mono)"
-msgstr ""
-
-#: fm1companion/ui/recorder_page.py:89
-msgid "Sample rate:"
-msgstr ""
-
-#: fm1companion/ui/recorder_page.py:91
-msgid "e.g. song idea 3 (optional)"
-msgstr ""
-
-#: fm1companion/ui/recorder_page.py:96
-msgid "bar-accurate to the MIDI clock"
-msgstr ""
-
-#: fm1companion/ui/recorder_page.py:97
-msgid "The recording starts exactly at the start (or next bar) of the FM-1 and ends after the chosen number of bars. The FM-1 must send MIDI clock (CLK OUT)."
-msgstr ""
-
-#: fm1companion/ui/recorder_page.py:102
-msgid "wait for start"
-msgstr ""
-
-#: fm1companion/ui/recorder_page.py:103
-msgid "from the next bar"
-msgstr ""
-
-#: fm1companion/ui/recorder_page.py:108
-msgid "until stop"
-msgstr ""
-
-#: fm1companion/ui/recorder_page.py:109 fm1companion/ui/workshop_page.py:78
-msgid " bars"
-msgstr ""
-
-#: fm1companion/ui/recorder_page.py:116
-msgid "Compensation if the start sits a tick too early/late (positive = cut later)"
-msgstr ""
-
-#: fm1companion/ui/recorder_page.py:119
-msgid "Compensation:"
-msgstr ""
-
-#: fm1companion/ui/recorder_page.py:121
-msgid "Bar:"
-msgstr ""
-
-#: fm1companion/ui/recorder_page.py:131
-msgid "Duration:"
-msgstr ""
-
-#: fm1companion/ui/recorder_page.py:134 fm1companion/ui/sample_recorder.py:80
-msgid "Level:"
-msgstr ""
-
-#: fm1companion/ui/recorder_page.py:142 fm1companion/ui/recorder_page.py:387
-#: fm1companion/ui/recorder_page.py:458
+#: fm1companion/ui/recorder_page.py:63 fm1companion/ui/recorder_page.py:389
+#: fm1companion/ui/recorder_page.py:460
 msgid "Start recording"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:144
+#: fm1companion/ui/recorder_page.py:65
 msgid "Start/stop recording (Ctrl+R)"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:154
+#: fm1companion/ui/recorder_page.py:84
+msgid "Search for audio devices again"
+msgstr ""
+
+#: fm1companion/ui/recorder_page.py:88
+msgid "Source:"
+msgstr ""
+
+#: fm1companion/ui/recorder_page.py:94
+msgid "Automatic (what the source offers)"
+msgstr ""
+
+#: fm1companion/ui/recorder_page.py:95
+msgid "Stereo (sum)"
+msgstr ""
+
+#: fm1companion/ui/recorder_page.py:96
+msgid "All tracks separate"
+msgstr ""
+
+#: fm1companion/ui/recorder_page.py:99
+msgid "Mode:"
+msgstr ""
+
+#: fm1companion/ui/recorder_page.py:101
+msgid "Split multichannel into stereo pairs"
+msgstr ""
+
+#: fm1companion/ui/recorder_page.py:102
+msgid "Split multichannel into single channels (mono)"
+msgstr ""
+
+#: fm1companion/ui/recorder_page.py:107
+msgid "Sample rate:"
+msgstr ""
+
+#: fm1companion/ui/recorder_page.py:109
+msgid "e.g. song idea 3 (optional)"
+msgstr ""
+
+#: fm1companion/ui/recorder_page.py:114
+msgid "bar-accurate to the MIDI clock"
+msgstr ""
+
+#: fm1companion/ui/recorder_page.py:115
+msgid "The recording starts exactly at the start (or next bar) of the FM-1 and ends after the chosen number of bars. The FM-1 must send MIDI clock (CLK OUT)."
+msgstr ""
+
+#: fm1companion/ui/recorder_page.py:120
+msgid "wait for start"
+msgstr ""
+
+#: fm1companion/ui/recorder_page.py:121
+msgid "from the next bar"
+msgstr ""
+
+#: fm1companion/ui/recorder_page.py:126
+msgid "until stop"
+msgstr ""
+
+#: fm1companion/ui/recorder_page.py:127 fm1companion/ui/workshop_page.py:78
+msgid " bars"
+msgstr ""
+
+#: fm1companion/ui/recorder_page.py:134
+msgid "Compensation if the start sits a tick too early/late (positive = cut later)"
+msgstr ""
+
+#: fm1companion/ui/recorder_page.py:137
+msgid "Compensation:"
+msgstr ""
+
+#: fm1companion/ui/recorder_page.py:139
+msgid "Bar:"
+msgstr ""
+
+#: fm1companion/ui/recorder_page.py:146 fm1companion/ui/sample_recorder.py:80
+msgid "Level:"
+msgstr ""
+
+#: fm1companion/ui/recorder_page.py:156
 msgid "Recordings"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:157
+#: fm1companion/ui/recorder_page.py:159
 msgid "Duration"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:165
+#: fm1companion/ui/recorder_page.py:167
 #, python-brace-format
 msgid "No recordings yet – how it works: choose a source, “Start recording”, play on the FM-1, “Stop recording”. The file lands in {folder}."
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:174
+#: fm1companion/ui/recorder_page.py:176
 msgid "Cut …"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:175
+#: fm1companion/ui/recorder_page.py:177
 msgid "Set start/end, fade in/out, normalise – as a new file"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:183 fm1companion/ui/recorder_page.py:634
+#: fm1companion/ui/recorder_page.py:185 fm1companion/ui/recorder_page.py:636
 msgid "Use as sample"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:184
+#: fm1companion/ui/recorder_page.py:186
 #, python-brace-format
 msgid "Copy to {folder} – shows up in the sample library"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:186
+#: fm1companion/ui/recorder_page.py:188
 msgid "Open in Audacity"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:191
+#: fm1companion/ui/recorder_page.py:193
 msgid "Delete the marked recordings (only possible with a selection)"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:275
+#: fm1companion/ui/recorder_page.py:277
 msgid "no clock"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:277
+#: fm1companion/ui/recorder_page.py:279
 msgid "waiting for MIDI clock"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:278
+#: fm1companion/ui/recorder_page.py:280
 msgid "recording waits for the cue …"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:279
+#: fm1companion/ui/recorder_page.py:281
 msgid "done"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:292
+#: fm1companion/ui/recorder_page.py:294
 msgid "Searching for audio devices …"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:308
+#: fm1companion/ui/recorder_page.py:310
 #, python-brace-format
 msgid "Audio devices could not be searched: {error}"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:327
+#: fm1companion/ui/recorder_page.py:329
 msgid "No recording input found. Is the FM-1 connected via USB? (After a firmware update unplug it once and plug it in again.)"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:338
+#: fm1companion/ui/recorder_page.py:340
 #, python-brace-format
 msgid "{device} · channels: {channels} · {way}"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:372 fm1companion/ui/recorder_page.py:389
+#: fm1companion/ui/recorder_page.py:374 fm1companion/ui/recorder_page.py:391
 msgid "Recording not possible"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:372
+#: fm1companion/ui/recorder_page.py:374
 msgid "Recording folder not writable"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:376
+#: fm1companion/ui/recorder_page.py:378
 msgid "Opening the input …"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:400
+#: fm1companion/ui/recorder_page.py:402
 msgid "Bar unknown (start not seen) – waiting for the FM-1 to start …"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:411
+#: fm1companion/ui/recorder_page.py:413
 #, python-brace-format
 msgid "Channel {n}"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:415
+#: fm1companion/ui/recorder_page.py:417
 msgid "Stop recording"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:435
+#: fm1companion/ui/recorder_page.py:437
 msgid "Stopping the recording …"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:437
+#: fm1companion/ui/recorder_page.py:439
 msgid "No MIDI start received – the whole recording is kept."
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:440
+#: fm1companion/ui/recorder_page.py:442
 msgid "Stopping the recording program …"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:444
+#: fm1companion/ui/recorder_page.py:446
 msgid "Trimming to the bar range …"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:449
+#: fm1companion/ui/recorder_page.py:451
 #, python-brace-format
 msgid "Splitting {n} channels …"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:463
+#: fm1companion/ui/recorder_page.py:465
 msgid "Post-process recording"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:463
+#: fm1companion/ui/recorder_page.py:465
 #, python-brace-format
 msgid "The raw recording is in the recording folder: {name}"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:468 fm1companion/ui/recorder_page.py:573
+#: fm1companion/ui/recorder_page.py:470 fm1companion/ui/recorder_page.py:575
 msgid "Audacity not found"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:468
+#: fm1companion/ui/recorder_page.py:470
 msgid "Audacity is not installed – on the Pi: sudo apt install audacity (or as a Flatpak). The recording is ready in the recording folder anyway; “Open in Audacity” works any time later."
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:474
+#: fm1companion/ui/recorder_page.py:476
 msgid "Finish recording"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:475
+#: fm1companion/ui/recorder_page.py:477
 #, python-brace-format
 msgid "{n} file saved."
 msgid_plural "{n} files saved."
 msgstr[0] ""
 msgstr[1] ""
 
-#: fm1companion/ui/recorder_page.py:499
+#: fm1companion/ui/recorder_page.py:501
 msgid "Recording ended"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:499
+#: fm1companion/ui/recorder_page.py:501
 msgid "The recording ended unexpectedly (USB disconnected?)."
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:513
+#: fm1companion/ui/recorder_page.py:515
 #, python-brace-format
 msgid "No MIDI clock from the FM-1 for {seconds} s – does it send clock (CLK OUT on) and is playback running? The recording runs anyway; “Stop recording” keeps everything."
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:526
+#: fm1companion/ui/recorder_page.py:528
 msgid "Recording folder not readable"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:573
+#: fm1companion/ui/recorder_page.py:575
 msgid "Audacity is not installed. On the Pi: sudo apt install audacity – or adjust the command in the settings (e.g. for a Flatpak)."
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:583
+#: fm1companion/ui/recorder_page.py:585
 #, python-brace-format
 msgid "… and {n} more"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:584
+#: fm1companion/ui/recorder_page.py:586
 #, python-brace-format
 msgid "Delete {n} recording for good?"
 msgid_plural "Delete {n} recordings for good?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: fm1companion/ui/recorder_page.py:591
+#: fm1companion/ui/recorder_page.py:593
 msgid "Not all recordings deleted"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:593
+#: fm1companion/ui/recorder_page.py:595
 #, python-brace-format
 msgid "{n} recording deleted."
 msgid_plural "{n} recordings deleted."
 msgstr[0] ""
 msgstr[1] ""
 
-#: fm1companion/ui/recorder_page.py:608
+#: fm1companion/ui/recorder_page.py:610
 #, python-brace-format
 msgid "{n} file exported as {format}."
 msgid_plural "{n} files exported as {format}."
 msgstr[0] ""
 msgstr[1] ""
 
-#: fm1companion/ui/recorder_page.py:610
+#: fm1companion/ui/recorder_page.py:612
 #, python-brace-format
 msgid "{done} of {n} recording exported as {format} (next to the original)."
 msgid_plural "{done} of {n} recordings exported as {format} (next to the original)."
 msgstr[0] ""
 msgstr[1] ""
 
-#: fm1companion/ui/recorder_page.py:614
+#: fm1companion/ui/recorder_page.py:616
 #, python-brace-format
 msgid "{n} skipped (not WAV)."
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:615
+#: fm1companion/ui/recorder_page.py:617
 msgid "Export failed"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:634
+#: fm1companion/ui/recorder_page.py:636
 #, python-brace-format
 msgid "{n} taken over, then aborted"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:636
+#: fm1companion/ui/recorder_page.py:638
 #, python-brace-format
 msgid "{n} file taken over into the sample library (Samples › Recordings)."
 msgid_plural "{n} files taken over into the sample library (Samples › Recordings)."
 msgstr[0] ""
 msgstr[1] ""
 
-#: fm1companion/ui/recorder_page.py:639
+#: fm1companion/ui/recorder_page.py:641
 #, python-brace-format
 msgid "{n} recording taken over as a sample (Samples › Recordings)."
 msgid_plural "{n} recordings taken over as samples (Samples › Recordings)."
 msgstr[0] ""
 msgstr[1] ""
 
-#: fm1companion/ui/recorder_page.py:682
+#: fm1companion/ui/recorder_page.py:684
 #, python-brace-format
 msgid "Cut – {name}"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:696
+#: fm1companion/ui/recorder_page.py:698
 msgid "Normalise (peak to −0.3 dB)"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:698
+#: fm1companion/ui/recorder_page.py:700
 msgid "Fade in:"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:699 fm1companion/ui/samples_page.py:211
+#: fm1companion/ui/recorder_page.py:701 fm1companion/ui/samples_page.py:211
 msgid "Fade out:"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:703
+#: fm1companion/ui/recorder_page.py:705
 msgid "Listen to selection"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:705 fm1companion/ui/recorder_page.py:778
+#: fm1companion/ui/recorder_page.py:707 fm1companion/ui/recorder_page.py:780
 msgid "Save as new file"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:712
+#: fm1companion/ui/recorder_page.py:714
 msgid "Loading the recording …"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:727 fm1companion/ui/slicer_dialog.py:186
+#: fm1companion/ui/recorder_page.py:729 fm1companion/ui/slicer_dialog.py:186
 #, python-brace-format
 msgid "File not readable: {error}"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:750
+#: fm1companion/ui/recorder_page.py:752
 msgid "Preview not possible"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:767
+#: fm1companion/ui/recorder_page.py:769
 msgid "Saving …"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:772
+#: fm1companion/ui/recorder_page.py:774
 #, python-brace-format
 msgid "Cut and saved: {name} (the original stays unchanged)."
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:779
+#: fm1companion/ui/recorder_page.py:781
 msgid "Cut"
 msgstr ""
 
-#: fm1companion/ui/recorder_page.py:779
+#: fm1companion/ui/recorder_page.py:781
 #, python-brace-format
 msgid ""
 "Not saved: {error}\n"
@@ -24220,259 +24145,255 @@ msgstr ""
 msgid "Asks GitHub whether there are new versions of M-Flasher, m-bootloader and SLOOP 3. Only while the firmware update check above is switched on. A new version is only shown – the app never installs it by itself."
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:92
-msgid "back up automatically before every update"
-msgstr ""
-
-#: fm1companion/ui/settings_dialog.py:96 fm1companion/ui/storage_tab.py:70
+#: fm1companion/ui/settings_dialog.py:94 fm1companion/ui/storage_tab.py:70
 msgid "keep all"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:98
+#: fm1companion/ui/settings_dialog.py:96
 msgid "How many automatic backups are kept per device. Manual backups always stay."
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:99
+#: fm1companion/ui/settings_dialog.py:97
 msgid "Update channel:"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:101
+#: fm1companion/ui/settings_dialog.py:99
 msgid "Look for new versions of the bundled tools:"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:103
+#: fm1companion/ui/settings_dialog.py:100
 msgid "Keep automatic backups:"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:105
+#: fm1companion/ui/settings_dialog.py:102
 msgid "automatic (when the FM-1 is connected through a USB hub)"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:106
-#: fm1companion/ui/settings_dialog.py:164
+#: fm1companion/ui/settings_dialog.py:103
+#: fm1companion/ui/settings_dialog.py:161
 msgid "always"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:107
-#: fm1companion/ui/settings_dialog.py:164 fm1companion/ui/storage_tab.py:69
+#: fm1companion/ui/settings_dialog.py:104
+#: fm1companion/ui/settings_dialog.py:161 fm1companion/ui/storage_tab.py:69
 #: fm1companion/ui/tools_card.py:24
 msgid "never"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:108
+#: fm1companion/ui/settings_dialog.py:105
 msgid "Careful USB mode waits longer for the FM-1 to restart, answers its requests more slowly and resumes the write automatically if the USB connection drops – the usual trouble with USB hubs. All safety checks stay the same."
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:112
+#: fm1companion/ui/settings_dialog.py:109
 msgid "Careful USB mode for flashing:"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:115
+#: fm1companion/ui/settings_dialog.py:112
 #, python-brace-format
 msgid "System language ({name})"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:120
+#: fm1companion/ui/settings_dialog.py:117
 msgid "Language of the user interface. Takes effect after restarting the app."
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:121
+#: fm1companion/ui/settings_dialog.py:118
 msgid "Takes effect after restarting the app."
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:123
+#: fm1companion/ui/settings_dialog.py:120
 msgid "Language:"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:125
+#: fm1companion/ui/settings_dialog.py:122
 msgid "Default values"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:126
+#: fm1companion/ui/settings_dialog.py:123
 msgid "Puts the options in this window back to their default values (also appearance and recording). Folders, devices and your firmware list stay. Only saved with OK."
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:130
-#: fm1companion/ui/settings_dialog.py:298
-#: fm1companion/ui/settings_dialog.py:332
+#: fm1companion/ui/settings_dialog.py:127
+#: fm1companion/ui/settings_dialog.py:294
+#: fm1companion/ui/settings_dialog.py:328
 msgid "Reset settings of …"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:131
+#: fm1companion/ui/settings_dialog.py:128
 msgid "Puts the settings the pages keep themselves (catalog, Studio, MIDI, recording …) back to their default values – chosen one by one, applied at once."
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:135
+#: fm1companion/ui/settings_dialog.py:132
 msgid "General"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:150
-#: fm1companion/ui/settings_dialog.py:364
+#: fm1companion/ui/settings_dialog.py:147
+#: fm1companion/ui/settings_dialog.py:360
 msgid "Custom color"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:151
+#: fm1companion/ui/settings_dialog.py:148
 msgid "Choose custom color …"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:155
+#: fm1companion/ui/settings_dialog.py:152
 msgid "App design (uniform)"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:156
+#: fm1companion/ui/settings_dialog.py:153
 msgid "System theme (Breeze/Papirus)"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:164
+#: fm1companion/ui/settings_dialog.py:161
 msgid "when the window is in the background"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:167
+#: fm1companion/ui/settings_dialog.py:164
 msgid "Show splash screen"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:169
+#: fm1companion/ui/settings_dialog.py:166
 msgid "Theme:"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:170
+#: fm1companion/ui/settings_dialog.py:167
 msgid "Accent color:"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:171
+#: fm1companion/ui/settings_dialog.py:168
 msgid "Icons:"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:172
+#: fm1companion/ui/settings_dialog.py:169
 msgid "Icons already shown change completely after restarting the app."
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:173
+#: fm1companion/ui/settings_dialog.py:170
 msgid "Interface size:"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:174
+#: fm1companion/ui/settings_dialog.py:171
 msgid "Desktop notifications:"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:176
+#: fm1companion/ui/settings_dialog.py:173
 msgid "Applies from the next start."
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:177
+#: fm1companion/ui/settings_dialog.py:174
 msgid "Run setup assistant again …"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:180
+#: fm1companion/ui/settings_dialog.py:177
 msgid "Appearance"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:192
+#: fm1companion/ui/settings_dialog.py:189
 msgid "Main folder:"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:194
+#: fm1companion/ui/settings_dialog.py:191
 msgid "It holds backups, projects, kits, recordings, firmware and the sample folder “Samples”."
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:195
+#: fm1companion/ui/settings_dialog.py:192
 msgid "Choosing another folder does not move existing files – move them yourself (with the app closed)."
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:199
+#: fm1companion/ui/settings_dialog.py:196
 msgid "More sample folders (e.g. your Pocket Operator samples):"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:204
+#: fm1companion/ui/settings_dialog.py:201
 msgid "Add …"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:213
+#: fm1companion/ui/settings_dialog.py:210
 msgid "normalize new kit sounds"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:215
+#: fm1companion/ui/settings_dialog.py:212
 msgid "trim silence at start/end"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:219
+#: fm1companion/ui/settings_dialog.py:216
 msgid "Folders && Samples"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:225
+#: fm1companion/ui/settings_dialog.py:222
 msgid "open in Audacity after recording"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:227
+#: fm1companion/ui/settings_dialog.py:224
 msgid "Audacity command:"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:234
+#: fm1companion/ui/settings_dialog.py:231
 msgid "Known FM-1. The app enters the firmware version itself when installing; for firmware installed before, you can set it here."
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:242
+#: fm1companion/ui/settings_dialog.py:239
 msgid "Set firmware version"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:300
+#: fm1companion/ui/settings_dialog.py:296
 msgid "Tick the pages whose settings go back to their default values. What is yours stays: folders, devices, backups, your firmware list, the GitHub token, the catalog's remembered list, MIDI learn assignments and routing presets, chosen sound fonts."
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:313
+#: fm1companion/ui/settings_dialog.py:309
 msgid "Pages that are already open may show the old values until the app is restarted."
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:333
+#: fm1companion/ui/settings_dialog.py:329
 #, python-brace-format
 msgid "Put these settings back to their default values?<br>{list}"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:341
+#: fm1companion/ui/settings_dialog.py:337
 #, python-brace-format
 msgid "Settings reset: {list}."
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:362
+#: fm1companion/ui/settings_dialog.py:358
 msgid "Accent color"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:382 fm1companion/ui/wizard.py:127
+#: fm1companion/ui/settings_dialog.py:378 fm1companion/ui/wizard.py:127
 msgid "Sample folder"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:391
+#: fm1companion/ui/settings_dialog.py:387
 #, python-brace-format
 msgid "  · Serial no. {serial}"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:416
+#: fm1companion/ui/settings_dialog.py:412
 msgid "Version (as in the release, e.g. v1.6.0-rc.7):"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:436
+#: fm1companion/ui/settings_dialog.py:432
 #, python-brace-format
 msgid "Forget {name}? Backups and projects are kept."
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:439
+#: fm1companion/ui/settings_dialog.py:435
 msgid "also delete its Studio state (your work in the Studio for this device)"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:442
+#: fm1companion/ui/settings_dialog.py:438
 msgid "The Studio is working on this state right now – open another state there first."
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:456
+#: fm1companion/ui/settings_dialog.py:452
 #, python-brace-format
 msgid "The device was forgotten, but its Studio state could not be deleted: {error}"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:488
+#: fm1companion/ui/settings_dialog.py:483
 msgid "Settings not saved"
 msgstr ""
 
-#: fm1companion/ui/settings_dialog.py:493
+#: fm1companion/ui/settings_dialog.py:488
 msgid "The new language is used after restarting the app."
 msgstr ""
 

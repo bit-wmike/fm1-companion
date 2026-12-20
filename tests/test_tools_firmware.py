@@ -554,3 +554,37 @@ def test_l5_back_to_offers_no_backup_taken_during_an_open_record(env):
     second = FJ.backup(env.job()).path
     assert json.loads(second.with_suffix(".json").read_text()).get("taken_during_open_write")
     assert FJ.latest_backup(env.backups / env.prof.folder_name / "Flash", UID) == first
+
+
+def test_back_to_v15_with_the_original_boot_area_opens_the_v15_plan_directly(monkeypatch):
+    """refinement review: one way back – “Back to …” and Firmware+ › “Back to the original …” are the same dialog; with
+    nothing to do first, its V15 choice opens the installation plan of the original V15 (no second dialog)"""
+    from types import SimpleNamespace as NS
+    pytest.importorskip("PyQt6.QtWidgets")
+    from fm1companion.ui import flash_tools
+    opt = {"key": "v15", "ok": True}
+    monkeypatch.setattr(flash_tools, "way_back_options", lambda ctx: [opt])
+    monkeypatch.setattr(flash_tools, "way_back_dialog", lambda parent, opts: NS(exec=lambda: True,
+                                                                                 choice=lambda: (opt, None)))
+    monkeypatch.setattr(bootarea, "current", lambda prof: {"kind": "original"})
+    monkeypatch.setattr(flash_tools, "remove_boot_flow", lambda *a, **k: pytest.fail("nothing to remove"))
+    seen = []
+    win = NS(firmware=NS(return_to_original=lambda: seen.append("v15 plan")), go=lambda key: seen.append(key))
+    parent = NS(window=lambda: win)
+    assert flash_tools.way_back_flow(parent, NS(profile=None, mboot=None)) == "v15"
+    assert seen == ["firmware", "v15 plan"]
+
+
+def test_safety_questions_keep_loss_way_back_and_tested_line_and_move_addresses_to_details():
+    """refinement review: the danger questions got shorter – the technical background (addresses, versions,
+    checksums) moves under “Show Details…”; what is lost, the way back, “do not unplug” and the tested line stay"""
+    pytest.importorskip("PyQt6.QtWidgets")
+    from fm1companion.ui.common import DETAIL, split_details
+    text = "<br><br>".join(["Install X?", DETAIL + "<b>Writes 0x04000</b> – 3 sectors &amp; more",
+                            "<b>Projects are gone afterwards.</b>", "Backed up just now: a.bin. That is the way back.",
+                            "Do not unplug.", "Tested on a real FM-1: once."])
+    short, det = split_details(text)
+    assert "0x04000" not in short and det == "Writes 0x04000 – 3 sectors & more"
+    for keep in ("Install X?", "gone afterwards", "way back", "Do not unplug", "Tested on a real FM-1"):
+        assert keep in short
+    assert split_details("plain") == ("plain", "")

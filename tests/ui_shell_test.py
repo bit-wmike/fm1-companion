@@ -146,6 +146,12 @@ def flow():
     check(res and res[0].title == "Backups" and res[0].kind == "Seite", f"command search finds 'Backups' ({res[0].title if res else '-'})")
     pal.input.setText("smpl")
     check(any(e.title.startswith("Samples") for e in pal.results()[:3]), "unscharfe Suche 'smpl' → Samples & Kits")
+    from fm1companion.ui.palette import Entry
+    from fm1companion.i18n import _ as tr
+    act = Entry("Back up now", "Device", None, kind=tr("Action"))
+    hlp = Entry("Glossary", tr("Help"), None, keywords="backup flash", kind=tr("Help"))
+    check(act.score("backup") > hlp.score("backup") > 0,
+          "command search: 'backup' finds the action 'Back up now' (spaces ignored) before a help page")
     pal.input.setText("backups")
     pal.execute()
     check(w.stack.currentWidget() is w.page("backups"), "Enter opens the page")

@@ -15,8 +15,8 @@ Ob es für dein FM-1 ein Update gibt, steht auch auf der [Übersicht](app://page
 
 ## So wechselst du
 
-1. **Backup anlegen** (Strg+B). Die App macht vor jedem Update zusätzlich selbst eines (abschaltbar in den
-   Einstellungen) und merkt sich, zu welcher Firmware es gehört.
+1. **Backup anlegen** (Strg+B). Die App macht vor jedem Update zusätzlich selbst eines (immer, nicht
+   abschaltbar) und merkt sich, zu welcher Firmware es gehört.
 2. In [Firmware+ › Installieren & Versionen](app://page/firmware) Firmware und Version wählen, *Auf aktives FM-1
    installieren*.
 3. **Strom und USB nicht trennen**, bis die App „fertig“ meldet. Andere Programme, die MIDI senden, schließen.

@@ -1058,9 +1058,6 @@ msgstr "Vaciar el slot en el FM-1"
 msgid "take back the last change on the FM-1"
 msgstr "deshacer el último cambio en el FM-1"
 
-#: fm1companion/ui/pages/presets.py:137
-msgid "More ▾"
-msgstr "Más ▾"
 
 #: fm1companion/ui/pages/presets.py:138
 msgid "Rename, favourite, move, clear, undo"

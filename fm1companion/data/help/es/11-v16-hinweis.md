@@ -29,7 +29,7 @@ Para cada afirmación, la app indica de dónde procede:
 
 ## Cómo funciona en la app
 
-* **Ida:** [Firmware+ › Instalar y versiones](app://page/firmware) › “Volver al original …” › V16. El plan muestra: copia de seguridad → V15 original
+* **Ida:** [Firmware+ › Instalar y versiones](app://page/firmware) › “Firmware original V16” en la lista › Instalar. El plan muestra: copia de seguridad → V15 original
   → V16 → comprobar identidad. Mientras el FM-1 escribe, aparece en rojo **“No desconectes ni apagues ahora.”**, y la cancelación queda
   bloqueada. Al final la app dice qué ha comprobado (suma de verificación, identidad `FM-1_016`) y qué no (cada byte –
   eso solo es posible con un volcado).

@@ -1225,9 +1225,6 @@ msgstr "Platz am FM-1 leeren"
 msgid "take back the last change on the FM-1"
 msgstr "letzte Änderung am FM-1 zurücknehmen"
 
-#: fm1companion/ui/pages/presets.py:137
-msgid "More ▾"
-msgstr "Mehr ▾"
 
 #: fm1companion/ui/pages/presets.py:138
 msgid "Rename, favourite, move, clear, undo"

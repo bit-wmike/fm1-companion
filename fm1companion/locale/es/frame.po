@@ -804,9 +804,6 @@ msgstr "buscar actualizaciones de firmware al conectar un FM-1 (consulta GitHub)
 msgid "Fetches the version list of the FM-1 firmware from GitHub. When switched off, the app only goes online for this when you click."
 msgstr "Obtiene de GitHub la lista de versiones del firmware del FM-1. Si está desactivado, la app solo se conecta para esto cuando haces clic."
 
-#: fm1companion/ui/settings_dialog.py:39
-msgid "back up automatically before every update"
-msgstr "hacer copia de seguridad automática antes de cada actualización"
 
 #: fm1companion/ui/settings_dialog.py:43
 msgid "keep all"
@@ -1589,3 +1586,6 @@ msgstr "habla con el modo de arranque ROM del chip para la recuperación de etap
 #, python-brace-format
 msgid "The app cannot write to {folders}. It uses a temporary folder for this run: what it stores there (your device profiles, downloaded editors and tools, the sample index, the record of firmware installations) is gone when you quit. Better not install firmware like this."
 msgstr "La app no puede escribir en {folders}. Para esta sesión usa una carpeta temporal: lo que guarda allí (tus perfiles de dispositivo, editores y herramientas descargados, el índice de samples, el registro de instalaciones de firmware) se pierde al salir. Mejor no instales firmware así."
+
+msgid "Recovery › Tools"
+msgstr "Recuperación › Herramientas"

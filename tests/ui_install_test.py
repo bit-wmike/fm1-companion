@@ -83,12 +83,12 @@ QInputDialog.getInt = staticmethod(lambda *a, **k: (answers["int"].pop(0) if ans
 _dialog_exec = QDialog.exec
 
 
-plan_ctl = {"confirm": True, "backup": None, "plans": [], "accept": True, "asked_fw": 0, "last_log": ""}
+plan_ctl = {"confirm": True, "plans": [], "accept": True, "asked_fw": 0, "last_log": ""}
 
 
 def dialog_exec(self):
     """let JobDialogs run until they are done; confirm other dialogs immediately.
-    Installation plan: tick all confirmations (plan_ctl), backup checkbox as wanted."""
+    Installation plan: tick all confirmations (plan_ctl)."""
     from fm1companion.ui.common import JobDialog
     from fm1companion.ui.device import FirmwareChoiceDialog
     from fm1companion.ui.firmware_page import PlanDialog
@@ -96,8 +96,6 @@ def dialog_exec(self):
         plan_ctl["asked_fw"] += 1
         return 1                                   # preselection "weiß nicht" (don't know)
     if isinstance(self, PlanDialog):
-        if plan_ctl["backup"] is not None:
-            self.chk_backup.setChecked(plan_ctl["backup"])
         if plan_ctl["confirm"]:
             for cb in self.confirm_checks.values():
                 cb.setChecked(True)
@@ -196,7 +194,7 @@ def flow():
     def plan_for(spec):
         return lambda via, b=True: planner.plan_install(stm, planner.Target.from_spec(spec, tag="v3.1"), via_v15=via,
                                                         backup=b)
-    dlg = fp.PlanDialog(w, plan_for(firmware.spec("karma")), "KARMA", True)
+    dlg = fp.PlanDialog(w, plan_for(firmware.spec("karma")), "KARMA")
     check(not dlg.chk_direct.isHidden() and not dlg.chk_direct.isChecked() and dlg.plan.via_stock
           and dlg.plan.kinds()[:3] == ["backup", "fetch", "stock"] and "Melodee" in dlg.v15_note.text()
           and "KARMA" in dlg.v15_note.text(), f"switch Melodee → KARMA: V15 first, shown ({dlg.v15_note.text()[:80]})")
@@ -205,9 +203,9 @@ def flow():
           and any("V15" in x and "KARMA" in x for x in dlg.plan.warnings), "expert opt-out: directly, with a warning")
     dlg.chk_direct.setChecked(False)
     check(dlg.plan.via_stock and not dlg.plan.direct, "opt-out undone: V15 again")
-    dlg2 = fp.PlanDialog(w, plan_for(firmware.spec("karma")), "KARMA", True)
+    dlg2 = fp.PlanDialog(w, plan_for(firmware.spec("karma")), "KARMA")
     check(dlg2.plan.via_stock and not dlg2.chk_direct.isChecked(), "a new plan does not remember the opt-out")
-    dlg3 = fp.PlanDialog(w, plan_for(firmware.spec("melodee")), "Melodee", True)
+    dlg3 = fp.PlanDialog(w, plan_for(firmware.spec("melodee")), "Melodee")
     check(dlg3.chk_direct.isHidden() and dlg3.v15_note.isHidden() and "stock" not in dlg3.plan.kinds(),
           "update of the same firmware: no V15 step, no option")
     # ---- hardware test 2026-11-18: behind a USB hub the mandatory confirmation must not claim a direct cable, and a
@@ -215,7 +213,7 @@ def flow():
     import dataclasses as _dc
     sth = _dc.replace(stm, hubs=2)
     dlg4 = fp.PlanDialog(w, lambda via, b=True: planner.plan_install(
-        sth, planner.Target.from_spec(firmware.spec("karma"), tag="v3.1"), via_v15=via, backup=b), "KARMA", True)
+        sth, planner.Target.from_spec(firmware.spec("karma"), tag="v3.1"), via_v15=via, backup=b), "KARMA")
     txt4 = dlg4.confirm_checks["power_hub"].text() if "power_hub" in dlg4.confirm_checks else ""
     check("power" not in dlg4.confirm_checks and "USB-Hub" in txt4 and "steckt direkt" not in txt4
           and "steckt direkt am Rechner" in dlg.confirm_checks["power"].text(),
@@ -276,23 +274,13 @@ def flow():
           and "Backup fehlgeschlagen" in plan_ctl["last_log"] and "Keine Schreibrechte" in plan_ctl["last_log"],
           "a failed backup aborts the installation (readable message, nothing sent)")
 
-    # ---- backup deselected: confirmation "no_backup" in the plan, no backup step
-    check(until(lambda: ctx.connected, 10000), "connected")
-    plan_ctl["backup"], plan_ctl["confirm"] = False, False
-    before = len(dev.sends)
-    ok = fp.install_flow(w, ctx, firmware.spec("melodee"), None, pkg, "v1.7.0")
-    p1 = plan_ctl["plans"][-1]
-    check(not ok and "no_backup" in p1.confirmations and "backup" not in p1.kinds()
-          and bytes(fi.UPGRADE) not in dev.sends[before:],
-          "without a backup: required confirmation in the plan, without it nothing is installed")
-    plan_ctl["backup"], plan_ctl["confirm"] = None, True
-    s.auto_backup_before_update = False
+    # ---- the backup cannot be switched off: no checkbox, no setting – the plan always backs up first
     check(until(lambda: ctx.connected, 10000), "connected")
     ok = fp.install_flow(w, ctx, firmware.spec("melodee"), None, pkg, "v1.7.0", dry_run=True)
     p2 = plan_ctl["plans"][-1]
-    s.auto_backup_before_update = True
-    check("no_backup" in p2.confirmations and "backup" not in p2.kinds(),
-          "setting \"no auto backup\": the plan requires the confirmation \"no_backup\"")
+    check("backup" in p2.kinds() and "no_backup" not in p2.confirmations
+          and not hasattr(fp.PlanDialog, "chk_backup") and not hasattr(s, "auto_backup_before_update"),
+          "the backup before an installation is always part of the plan and cannot be switched off")
 
     # ---- renamed foreign file: not detected as Melodee (only the checksum counts)
     check(until(lambda: ctx.connected, 10000), "connected")

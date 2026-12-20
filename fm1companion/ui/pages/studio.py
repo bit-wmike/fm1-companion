@@ -372,7 +372,7 @@ class StudioPage(QWidget):
                                 _("Choose the twin as a (virtual) device at the top: projects, compose, presets, "
                                   "backups and the editor then work with it instead of a real FM-1."))
         # (in the top row, so it is in view without scrolling – also at 1024×600; it was at the bottom of the tools)
-        self.b_export = button(_("Export as WAV …"), ("document-save", "media-record"), "primary",
+        self.b_export = button(_("Export as WAV …"), ("document-save", "media-record"), "",
                                lambda: self.export_wav(), _("Song or pattern as WAV (24 bit) – optionally single tracks.") + " " + STEMS_TIP)
         lay.addWidget(flow_row(self.b_fetch, self.b_backup, self.b_last, self.b_export, self.b_virtual))
         self.export_state = label("", "muted")

@@ -18,9 +18,6 @@ msgstr "Plan de instalación"
 msgid "Intermediate step: install original V15"
 msgstr "Paso intermedio: instalar la V15 original"
 
-#: fm1companion/ui/firmware_page.py:192 fm1companion/ui/firmware_page.py:257
-msgid "Make a backup first (recommended)"
-msgstr "Hacer antes una copia de seguridad (recomendado)"
 
 #: fm1companion/ui/firmware_page.py:200
 msgid "Dry run only: check everything, write nothing"
@@ -55,13 +52,7 @@ msgstr "Iniciar simulacro"
 msgid "Mandatory: according to the catalog, this firmware is only installed from the original V15."
 msgstr "Obligatorio: según el catálogo, este firmware solo se instala desde la V15 original."
 
-#: fm1companion/ui/firmware_page.py:255
-msgid "Make a backup first (mandatory when switching with V16)"
-msgstr "Hacer antes una copia de seguridad (obligatorio al cambiar con V16)"
 
-#: fm1companion/ui/firmware_page.py:261
-msgid "Without backup: you have to confirm this explicitly below."
-msgstr "Sin copia de seguridad: tienes que confirmarlo expresamente abajo."
 
 #: fm1companion/ui/firmware_page.py:262
 msgid "Backup: the app cannot make a backup of the running firmware (no editor protocol). Back up important projects first with the firmware's own tool."
@@ -445,9 +436,6 @@ msgstr "Melodee 1.6 y posteriores: escribir después el archivo de recursos (fue
 msgid "Back to the original …"
 msgstr "Volver al original …"
 
-#: fm1companion/ui/firmware_page.py:833
-msgid "Install M-VAVE's original firmware V15 or V16 (the checksum is always checked)"
-msgstr "Instalar el firmware original de M-VAVE V15 o V16 (la suma de comprobación se comprueba siempre)"
 
 #: fm1companion/ui/firmware_page.py:901
 #, python-brace-format
@@ -595,17 +583,8 @@ msgstr "Archivo de firmware propio"
 msgid "On to the plan"
 msgstr "Ir al plan"
 
-#: fm1companion/ui/firmware_page.py:1118
-msgid "Back to the original"
-msgstr "Volver al original"
 
-#: fm1companion/ui/firmware_page.py:1128
-msgid "Original firmware V15 (recommended)"
-msgstr "Firmware original V15 (recomendado)"
 
-#: fm1companion/ui/firmware_page.py:1129
-msgid "Original firmware V16 (experimental – only with a backup)"
-msgstr "Firmware original V16 (experimental, solo con copia de seguridad)"
 
 #: fm1companion/ui/firmware_page.py:1149
 msgid "Way back from V16"
@@ -3132,8 +3111,6 @@ msgstr "Descargar la V15 original"
 msgid "The original V15 is on this computer now ({file}, checksum checked) – NOT installed. A firmware switch no longer needs internet for it."
 msgstr "La V15 original está ahora en este ordenador ({file}, suma de comprobación verificada); NO está instalada. Un cambio de firmware ya no necesita internet para ello."
 
-msgid "<b>V15</b> is the usual way back: the community's installers know it, and almost all community firmwares are installed from it. <b>V16</b> (October 2026) is M-VAVE's newest version with eight voices and 64-step patterns. M-VAVE occasionally replaces the V16 file on the server – if the checksum does not match, the app installs nothing.<br><br>Afterwards, on the FM-1, run <i>System &gt; Reset Patches</i> once if presets look garbled."
-msgstr "<b>V15</b> es el camino de vuelta habitual: los instaladores de la comunidad la conocen, y casi todos los firmwares de la comunidad se instalan desde ella. <b>V16</b> (octubre de 2026) es la versión más reciente de M-VAVE, con ocho voces y patrones de 64 pasos. M-VAVE sustituye de vez en cuando el archivo de V16 en el servidor; si la suma de comprobación no coincide, la app no instala nada.<br><br>Después, en el FM-1, ejecuta una vez <i>System &gt; Reset Patches</i> si los presets se ven corruptos."
 
 msgid "before anything was sent"
 msgstr "antes de que se enviara nada"
@@ -3377,3 +3354,6 @@ msgstr "cualquier otra cosa en un FM-1 más reciente (logo en el frontal, flash 
 
 msgid "This app has not installed this firmware on a newer FM-1 yet."
 msgstr "Esta app aún no ha instalado este firmware en un FM-1 más reciente."
+
+msgid "The way back with one dialog: a whole-flash backup, SLOOP 3, a Felucca-family firmware or the original V15 – each with its route (the same as Device › Back to …)"
+msgstr "El camino de vuelta en un diálogo: una copia de toda la flash, SLOOP 3, un firmware de la familia Felucca o la V15 original – cada uno con su camino (lo mismo que Dispositivo › Volver a …)"

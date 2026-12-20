@@ -404,7 +404,7 @@ def test_d_the_plan_dialog_does_not_deny_the_sloop3_backup(english):
     qapp()
     from fm1companion.ui import firmware_page as fp
     plan, _t = _sloop3_plan()
-    dlg = fp.PlanDialog(None, lambda via, b=True: plan, "Skiff", True)
+    dlg = fp.PlanDialog(None, lambda via, b=True: plan, "Skiff")
     note = dlg.backup_note.text()
     assert "cannot make a backup" not in note and "page “Backups”" in note and \
         "whole-flash backup in the plan keeps everything" in note

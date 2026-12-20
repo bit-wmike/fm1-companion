@@ -85,7 +85,7 @@ before every use and never runs a changed file), and when it last looked for a n
   read must equal the copy; then the FM-1 is restarted. Once writing has started it cannot be cancelled – do not
   unplug the FM-1 then; even if the app is closed or crashes, M-Flasher finishes the write, and at the next start the app says what happened and asks what to do. A copy whose factory data (calibration, Bluetooth address) differs from the unit's is refused. If something goes wrong, the FM-1 stays in download mode and the backup made just before
   goes back the same way.
-* **Into download mode / Restart the FM-1** (Recovery › Tools, and the Device menu): the same switch on its own,
+* **Into download mode / Restart the FM-1** (Recovery › Tools, or Ctrl+K): the same switch on its own,
   without reading anything – by the app only to an FM-1 it recognised itself at its USB port, otherwise it tells you
   how. “Restart the FM-1” starts the firmware again from download mode. Neither writes anything.
 * **Install m-bootloader** (Recovery › Tools): writes the m-bootloader 2.4 the app brings (its checksum checked) into
@@ -108,8 +108,8 @@ before every use and never runs a changed file), and when it last looked for a n
   made itself (its `.bin` with its `.json`, kept elsewhere) into the app's backups – checked against its `.json`,
   filed under the device whose unit ID the `.json` names (the image itself does not carry it; if no profile is known
   as that unit you choose one, nothing is guessed). An imported copy with an intact boot area from before
-  m-bootloader is the way back the app offers on a newer unit. Install and remove m-bootloader are also in the
-  **Device** menu.
+  m-bootloader is the way back the app offers on a newer unit. Install and remove m-bootloader can also be found
+  with the command search (Ctrl+K).
 * **Why the original boot area matters:** many Felucca-family firmwares refuse the original V15 when the boot area is
   not V15's (“FAILED -5” on the FM-1, CHECK HEAD). When the app knows that your FM-1 has m-bootloader or FM1 Open's
   boot area (from a flash backup, from M-Flasher, from m-bootloader itself or from the firmware history), a plan that
@@ -138,7 +138,7 @@ before every use and never runs a changed file), and when it last looked for a n
   and names what may be lost (that firmware's projects, sounds and settings; the way back is the backup just made).
   The original V15, FM1 Open's boot area and an update of the same firmware keep their usual rules; on a newer unit
   the target must be one the hardware rule lets through.
-* **Install SLOOP 3 (MIDI MODE)** (Recovery › Tools, the Device menu, Firmware+ › SLOOP 3): the app writes the SLOOP 3
+* **Install SLOOP 3 (MIDI MODE)** (Recovery › Tools, Firmware+ › SLOOP 3, or Ctrl+K): the app writes the SLOOP 3
   3.4.0 it brings along through m-bootloader's MIDI MODE – offline, with the package built exactly as the author's
   installer page builds it. Only when m-bootloader answers in MIDI MODE with this unit's ID; first the whole flash is
   read twice there (each read checked against the chip's own checksum), then the danger question. m-bootloader checks

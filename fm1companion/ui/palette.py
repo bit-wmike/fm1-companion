@@ -44,13 +44,16 @@ class Entry:
         self.icon, self.keywords, self.shortcut, self.kind = icon_ or QIcon(), keywords, shortcut, kind
 
     def score(self, q: str) -> float:
-        best = max(fuzzy_score(q, self.title) * 1.2, fuzzy_score(q, self.keywords) * 0.8,
-                   fuzzy_score(q, self.subtitle) * 0.6)
+        # "backup" must find "Back up now": the title is also compared without spaces and hyphens
+        squeeze = lambda s: re.sub(r"[\s\-]+", "", s)  # noqa: E731
+        best = max(fuzzy_score(q, self.title) * 1.2, fuzzy_score(squeeze(q), squeeze(self.title)) * 1.15,
+                   fuzzy_score(q, self.keywords) * 0.8, fuzzy_score(q, self.subtitle) * 0.6)
         if not best and " " in q.strip():   # all words must appear somewhere
             hay = f"{self.title} {self.keywords} {self.subtitle}".lower()
             if all(w in hay for w in q.lower().split()):
                 best = 50
-        return best
+        # what the app can do comes before reading about it
+        return best * (0.7 if self.kind == _("Help") else 1.0)
 
 
 def collect(window) -> list[Entry]:

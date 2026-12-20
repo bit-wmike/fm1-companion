@@ -12,7 +12,7 @@ from PyQt6.QtWidgets import (QCheckBox, QComboBox, QFileDialog, QHBoxLayout, QIn
                              QMenu, QPushButton, QSpinBox, QSplitter, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget)
 
 from ... import presetlib as pl
-from ..common import (DeviceUndo, confirm, notify, device_tag, flow_row, fs_error_text, heading, icon,
+from ..common import (DeviceUndo, confirm, notify, device_tag, flow_row, fs_error_text, heading, icon, more_button,
                       device_title, safe_folder, same_device, show_error)
 from . import PageSpec
 from ...i18n import _, ngettext, pgettext
@@ -103,7 +103,6 @@ class PresetsPage(QWidget):
         ll.addWidget(self.empty)
         r1 = self._flow(ll)
         self.b_read = self._btn(_("Read in"), "view-refresh", self.read_list, _("Read the list of slots again (F5)"), r1)
-        self.b_read.setProperty("variant", "primary")
         QShortcut(QKeySequence("F5"), self, activated=self.read_list)
         self.b_all = self._btn(_("Back up all"), "document-save-all", self.save_all,
                                _("fetch all used slots completely into the library"), r1)
@@ -134,7 +133,7 @@ class PresetsPage(QWidget):
         self.b_del = self._menu_action(self.more, _("Clear slot …"), "edit-delete", self.erase, _("Clear the slot on the FM-1"))
         self.b_undo = self._menu_action(self.more, _("Undo"), "edit-undo", self.do_undo,
                                         _("take back the last change on the FM-1"))
-        self.b_more = QPushButton(icon("overflow-menu", "application-menu"), _("More ▾"))
+        self.b_more = QPushButton(icon("overflow-menu", "application-menu"), _("More"))
         self.b_more.setToolTip(_("Rename, favourite, move, clear, undo"))
         self.b_more.setMenu(self.more)
         r2.addWidget(self.b_more)
@@ -160,12 +159,15 @@ class PresetsPage(QWidget):
         self.b_tag = self._btn(_("Labels …"), "tag", self.edit_tags, _("Set tags (separated by commas)"), q1)
         self.b_lren = self._btn(_("Rename …"), "edit-rename", self.lib_rename,
                                 _("Change the name of the library preset (only the file, nothing on the FM-1)"), q1)
-        q2 = self._flow(rl)
-        self._btn(_("Import …"), "document-import", self.import_files, _("Fetch files into the library"), q2)
+        self._btn(_("Import …"), "document-import", self.import_files, _("Fetch files into the library"), q1)
         self.b_exp = self._btn(_("Export …"), "document-export", lambda: self.export(),   # (clicked passes False as target)
-                               _("marked presets as a set (.zip), single (.fm1preset) or for the web editor (.json)"), q2)
-        self.b_ldel = self._btn(_("Remove"), "edit-delete", self.lib_delete, _("delete from the library"), q2)
-        self._btn(_("Open folder"), "folder-open", self.open_folder, _("Library folder in the file manager"), q2)
+                               _("marked presets as a set (.zip), single (.fm1preset) or for the web editor (.json)"), q1)
+        self.b_ldel = self._btn(_("Remove"), "edit-delete", self.lib_delete, _("delete from the library"), q1)
+        b_folder = self._btn(_("Open folder"), "folder-open", self.open_folder, _("Library folder in the file manager"), q1)
+        # (refinement review: eight library buttons in two rows – the rarer ones in “More”)
+        for b in (self.b_cmp, self.b_tag, self.b_lren, self.b_exp, self.b_ldel, b_folder):
+            q1.removeWidget(b)
+        q1.addWidget(more_button(self.b_cmp, self.b_tag, self.b_lren, self.b_exp, b_folder, None, self.b_ldel))
         sp.addWidget(right)
         sp.setChildrenCollapsible(False)
         left.setMinimumWidth(300)
@@ -196,18 +198,6 @@ class PresetsPage(QWidget):
         a.setStatusTip(tip)
         a.triggered.connect(fn)
         return a
-
-    def backup_all(self):
-        """Overview quick access: read the slots (if needed) and back up all occupied ones."""
-        if not self.ctx.connected:
-            self.ctx.require(self)
-            return
-        if self.slots and not self.busy:
-            self.save_all()
-            return
-        self._save_after_read = True
-        if not self.busy:
-            self.read_list()
 
     @property
     def root(self) -> Path:
@@ -362,9 +352,6 @@ class PresetsPage(QWidget):
             self.state.setText((note + " — " if note else "") + summary)
             self._engines()
             self.fill()
-            if getattr(self, "_save_after_read", False):
-                self._save_after_read = False
-                QTimer.singleShot(0, self.save_all)
         self._job(_("Read preset list"), work, done, cancellable=True)
 
     def _engines(self):

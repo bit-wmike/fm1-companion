@@ -13,8 +13,8 @@ from PyQt6.QtWidgets import (QCheckBox, QColorDialog, QComboBox, QDialog, QDialo
 
 from ... import autobackup as AB, backup_inspect as BI, firmware
 from ..device import firmware_name
-from ..common import (Card, FlowLayout, confirm, fmt_date, fmt_size, fw_label, german_buttons, heading, icon, safe_folder,
-                      show_error)
+from ..common import (Card, FlowLayout, confirm, fmt_date, fmt_size, fw_label, german_buttons, heading, icon, more_button,
+                      safe_folder, show_error)
 from . import PageSpec
 from .backup_browser import selective_restore
 from ...i18n import _, ngettext, pgettext
@@ -251,6 +251,7 @@ class DevicesPage(QWidget):
         lab.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         card.lay.addWidget(lab)
         row = FlowLayout()
+        more = []                                  # (refinement review: seven buttons per card – three stay in view)
         for key, ic, txt, fn in (("rename", ("edit-rename",), _("Rename"), lambda _c=False, x=p: self.rename(x.id)),
                                  ("color", ("color-management", "preferences-desktop-color"), _("Colour"),
                                   lambda _c=False, x=p: self._color(x)),
@@ -274,7 +275,11 @@ class DevicesPage(QWidget):
             elif key == "unit":
                 b.setToolTip(_("Does this FM-1 have the M-VAVE logo on the front? The newer units have another "
                                "flash chip; the app then only installs firmware versions that know it."))
-            row.addWidget(b)
+            if key in ("rename", "backups"):
+                row.addWidget(b)
+            else:
+                more += [None, b] if key == "forget" else [b]
+        row.addWidget(more_button(*more))
         card.lay.addLayout(row)
         card.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Preferred)
         card.setMinimumWidth(240)

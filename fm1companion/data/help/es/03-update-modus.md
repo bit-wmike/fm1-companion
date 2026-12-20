@@ -89,7 +89,7 @@ nueva.
   Después, la comprobación de M-Flasher (el CRC-32 del chip) y una lectura nueva deben ser iguales a la copia; luego
   se reinicia el FM-1. Una vez empezada la escritura no se puede cancelar – no desconectes el FM-1 entonces; aunque la app se cierre o falle, M-Flasher termina la escritura, y en el siguiente inicio la app dice qué pasó y pregunta qué hacer. Una copia con otros datos de fábrica (calibración, dirección Bluetooth) que la unidad se rechaza. Si algo
   sale mal, el FM-1 se queda en modo de descarga y la copia hecha justo antes vuelve por el mismo camino.
-* **Al modo de descarga / Reiniciar el FM-1** (Recuperación › Herramientas y el menú Dispositivo): el mismo cambio
+* **Al modo de descarga / Reiniciar el FM-1** (Recuperación › Herramientas, o Ctrl+K): el mismo cambio
   por sí solo, sin leer nada – la app lo hace solo con un FM-1 que reconoció ella misma en su puerto USB; si no, te
   dice cómo. «Reiniciar el FM-1» vuelve a arrancar el firmware desde el modo de descarga. Ninguno escribe nada.
 * **Instalar m-bootloader** (Recuperación › Herramientas): escribe el m-bootloader 2.4 que trae la app (con la suma
@@ -115,7 +115,7 @@ nueva.
   otro sitio) – comprobada con su `.json`, guardada en el dispositivo cuyo ID de unidad indica el `.json` (la imagen
   misma no lo contiene; si ningún perfil se sabe que sea esa unidad, eliges uno, no se adivina nada). Una copia
   importada con la zona de arranque intacta de antes de m-bootloader es el camino de vuelta que la app ofrece en una
-  unidad más nueva. Instalar y quitar m-bootloader también están en el menú **Dispositivo**.
+  unidad más nueva. Instalar y quitar m-bootloader también los encuentra la búsqueda de comandos (Ctrl+K).
 * **Por qué importa la zona de arranque original:** muchos firmwares de la familia Felucca rechazan el V15 original si
   la zona de arranque no es la de V15 («FAILED -5» en el FM-1, CHECK HEAD). Si la app sabe que tu FM-1 tiene
   m-bootloader o la zona de arranque de FM1 Open (por una copia de la flash, por M-Flasher, por el propio m-bootloader
@@ -147,7 +147,7 @@ nueva.
   (proyectos, sonidos y ajustes de ese firmware; el camino de vuelta es la copia recién hecha). La V15 original, la
   zona de arranque de FM1 Open y una actualización del mismo firmware siguen con sus reglas habituales; en una unidad
   más reciente el destino debe ser uno que la regla de hardware deje pasar.
-* **Instalar SLOOP 3 (MIDI MODE)** (Recuperación › Herramientas, menú Dispositivo, Firmware+ › SLOOP 3): la app escribe
+* **Instalar SLOOP 3 (MIDI MODE)** (Recuperación › Herramientas, Firmware+ › SLOOP 3, o Ctrl+K): la app escribe
   el SLOOP 3 3.4.0 que trae a través del MIDI MODE de m-bootloader – sin conexión, con el paquete construido igual que
   lo construye la página del instalador del autor. Solo si m-bootloader responde en MIDI MODE con la ID de esta
   unidad; primero se lee allí toda la flash dos veces (cada lectura comprobada con la propia suma del chip), luego la
