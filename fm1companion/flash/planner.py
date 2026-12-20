@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import flashmodel as fm, package as pk, texts as rescue_texts
-from .. import fwfamily, hardware, melodee16 as m16
+from .. import fwfamily, hardware, melodee16 as m16, melodee2 as m2
 from ..i18n import _
 
 TRAP_TEXT = _("When switching to the original firmware, the running Felucca firmware compares the boot area "
@@ -70,6 +70,7 @@ CONFIRM_TEXT = {
                      "against any checksum (the release has no SHA256SUMS file)."),
     "melodee16_down": _("I understand: the older firmware cannot read projects, presets and backups from "
                         "Melodee 1.6. My way back is a backup from before the update to 1.6."),
+    "melodee2_leave": m2.CONFIRM_LEAVE_2,
     "no_logo": _("My FM-1 has NO M-VAVE logo on the front – it is an earlier unit. (On a newer unit with the logo "
                  "this installation could leave the FM-1 unable to save and unable to be updated.)"),
     "newchip_unverified": _("I understand: nobody has confirmed that this package works on a newer FM-1 (logo on the "
@@ -428,6 +429,9 @@ def plan_install(state: DeviceState, target: Target, journal_active: dict | None
     fam = t.family if t.family in ("stock", "felucca") else (info.family if info else "")
 
     # ---- locks
+    who = author_only(t)
+    if who:                                # (SHRUB, h1: their author's installer, never this app)
+        p.blockers.append(AUTHOR_ONLY.format(name=who))
     if state.busy:                         # (another program window: the lock file, checked when writing starts)
         p.blockers.append(_("An installation is already running. Please wait until it is finished."))
     if not state.connected:
@@ -639,6 +643,7 @@ def plan_install(state: DeviceState, target: Target, journal_active: dict | None
     if "projectsNotBackwardCompatible" in t.notes:
         p.warnings.append(_("Projects of this version cannot be loaded back into older versions."))
     _melodee16(p, state, t, mel)
+    _melodee2(p, state, t)
     if any(b in (t.key or "").lower() or b in (t.family or "").lower() for b in BOOT_CHANGERS):
         p.warnings.append(_("This installation changes the boot area of the FM-1. Afterwards many Felucca firmwares "
                             "(Melodee and SLOOP too) refuse the return to the original V15 (“FAILED -5”). The way "
@@ -934,6 +939,50 @@ def _melodee16(p: InstallPlan, state: DeviceState, t: Target, mel: str):
         if m16.DOWNGRADE_LOST not in p.lost:
             p.lost.append(m16.DOWNGRADE_LOST)
         p.confirmations.append("melodee16_down")
+
+
+# firmwares the app never installs itself (catalog.EXTRA_ENTRIES, flag "author-installer"): by key, by the package
+# identity only where it is their own (h1's FM-1_481XXYYZZ; SHRUB's FM-1_901 is shared with Felucca forks), and by a
+# documented package checksum (SHRUB 1.07, ekim-pl/awesome-fm1 catalogs/shrub.json)
+AUTHOR_ONLY_SHA256 = {"0097468bde8c0e863aca8648745d7213893d188319dad7e1e918bbfd71133e1e": "SHRUB"}
+AUTHOR_ONLY_NAMES = {"h1": "h1 (handy-1)", "shrub": "SHRUB"}
+AUTHOR_ONLY = _("The app does not install {name}: it goes onto the FM-1 only with its author's own installer (its "
+                "installer page or The Firmware Hub, in Chrome or Edge). The catalog (Firmware+ › Catalog) has the "
+                "link. Nothing was written.")
+
+
+def author_only(t: Target) -> str:
+    """the name of a firmware the app does not install, if the target is one ("" otherwise)"""
+    from .. import firmware as _fw
+    key = (t.key or "").lower()
+    if key in AUTHOR_ONLY_NAMES:
+        return AUTHOR_ONLY_NAMES[key]
+    product = t.product or (t.package.product if t.package is not None else "")
+    if _fw.H1_IDENTITY.fullmatch(product or ""):
+        return AUTHOR_ONLY_NAMES["h1"]
+    sha = (t.sha256 or (getattr(t.package, "sha256", "") if t.package is not None else "") or "").lower()
+    return AUTHOR_ONLY_SHA256.get(sha, "")
+
+
+def to_melodee2(t: Target) -> bool:
+    """is the target Melodee 2 (beta)? By its key and version, or by an own file's name"""
+    named = (t.key or "").lower() == "melodee" or "melodee" in (t.name or "").lower() or \
+        (t.file is not None and "melodee" in Path(t.file).name.lower())
+    tv = target_version(t) or (m2.version_key(Path(t.file).name) and Path(t.file).name if t.file is not None else "")
+    return named and m2.tag_is_2(tv)
+
+
+def _melodee2(p: InstallPlan, state: DeviceState, t: Target):
+    """Melodee 2 (beta, a new storage format: melodee2.py): the app never installs it – its web installer converts the
+    1.x data during the update, the app's installer would not; leaving it is untried and warned about"""
+    if to_melodee2(t):
+        p.blockers.append(m2.INSTALL_REFUSED)
+        return
+    if not state.update_mode and m2.is_2(state.version):
+        p.warnings.insert(0, m2.LEAVE_2)
+        if m2.LEAVE_2_LOST not in p.lost:
+            p.lost.append(m2.LEAVE_2_LOST)
+        p.confirmations.append("melodee2_leave")
 
 
 def _tail(p: InstallPlan, t: Target):

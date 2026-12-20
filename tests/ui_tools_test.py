@@ -8,7 +8,7 @@
 * Settings: the tool check choice (daily / weekly / only at start / never), saved in config.json, disabled while
   the firmware check switch is off;
 * "Into download mode", "Restart the FM-1", "Install m-bootloader", "Remove m-bootloader (original boot area)"
-  (Recovery › Tools, the first two also in the Device menu) with the fake M-Flasher;
+  (Recovery › Tools, all four also in the command search) with the fake M-Flasher;
 * "Back up the whole flash" (Recovery › Tools) and "Write back …" (Backups › Flash backups) with the fake
   M-Flasher (tests/fake_mflasher.py, synthetic ids): the copy is listed, the write-back asks the danger question,
   answers M-Flasher's "yes" only on a match, and an image of another unit is refused with nothing written.

@@ -155,6 +155,16 @@ def firmware_candidates(identity: str) -> list[str]:
     return out
 
 
+# firmwares the app recognises (by the update ID or the USB name) but has no protocol for: what it says when one connects
+NAME_ONLY_MESSAGES = {
+    "h1": lambda: _("FM-1 connected ({id}) – h1 (handy-1), experimental. The app recognises it but has no backups, "
+                    "projects or Studio for it: MIDI in and out over USB work (its MIDI out is on channel 1, and it "
+                    "ignores MIDI clock)."),
+    "shrub": lambda: _("FM-1 connected ({id}) – SHRUB (beta, closed source). The app recognises it by its USB name "
+                       "only and has no backups, projects or Studio for it; MIDI works. Use SHRUB's own editor."),
+}
+
+
 def firmware_name(key: str) -> str:
     """Display name for a firmware key (built-in, custom, catalog)"""
     if not key or key == UNKNOWN_CHOICE:
@@ -666,6 +676,9 @@ class DeviceContext(QObject):
                 self.store.save()
                 self.settings.last_device = p.id
                 config.save(self.settings)
+        if self.link is not None and self.link.firmware == "melodee2":      # (Melodee 2: a beta, read only here)
+            from .. import melodee2
+            self.message.emit(melodee2.CONNECTED.format(firmware=melodee2.label(info.version)))
         self._log_connected()
         self.changed.emit()
 
@@ -777,7 +790,9 @@ class DeviceContext(QObject):
             p.last_seen = time.time()
             self._note_found(p)
             self.store.save()
-        if ident and self.firmware_key == "fm1-open":   # (M-VAVE's FM1 Open: its own file protocol)
+        if self.firmware_key in NAME_ONLY_MESSAGES:      # (h1, SHRUB: experimental, MIDI only in this app)
+            self.message.emit(NAME_ONLY_MESSAGES[self.firmware_key]().format(id=ident or "–"))
+        elif ident and self.firmware_key == "fm1-open":   # (M-VAVE's FM1 Open: its own file protocol)
             self.message.emit(_("FM-1 connected ({id}) – FM1 Open: MIDI, presets via SysEx, its sample bank (page "
                                 "“Samples”) and the Studio (fetch, write back) work; the other pages need the editor "
                                 "protocol.").format(id=ident))

@@ -34,6 +34,16 @@ FM1_USB_IDS = {"4c4a:c755": "stock", "4c4a:4155": "stock", "4d4a:4155": "stock-u
                "1209:0001": "felucca", "1209:0002": "felucca-update", "3654:7756": "fm1-open"}
 # the product name FM1 Open reports (app USB descriptor) – it names that firmware even before its update ID is known
 FM1_OPEN_PRODUCT_RE = re.compile(r"^fm1 community\b", re.I)
+# USB product names that name a firmware by themselves – the hook for firmwares the app knows only by name. Only a
+# firmware with NO write path in this app may be named this way (NAME_ONLY_FIRMWARES: no editor protocol, no backup,
+# no Studio twin – so a wrong name can never start a firmware-specific write). Each row: (pattern, firmware key,
+# source). An empty pattern is a placeholder: nothing is matched until it is filled in from a real unit
+# (docs/firmware-support.md, "Telling the app a USB name": `lsusb -v` iProduct, or the client name in `aconnect -l`).
+USB_PRODUCT_NAMES: tuple[tuple[str, str, str], ...] = (
+    (r"^h1 fm-1\b", "h1", "jakehandy/h1 v0.4.0 app/fm1.toml: usb_product = \"h1 FM-1\""),
+    ("", "shrub", "SHRUB (closed source): its USB product name is not documented – fill in from the owner's Pi"),
+)
+NAME_ONLY_FIRMWARES = frozenset({"h1", "shrub"})
 UBOOT_USB_ID = "4c4a:8057"     # ROM boot mode (no MIDI)
 CLIENT_RE = re.compile(r"(\d+):(\d+)\s*$")
 PROFILES_FILE = DATA_DIR / "devices.json"
@@ -318,7 +328,8 @@ OWN_SERIAL_KINDS = ("stock", "stock-update", "fm1-open")
 
 def firmware_from_port(port) -> str:
     """the firmware key a port's own USB data names without asking the device: "fm1-open" for FM1 Open's USB ID or
-    its product name "FM1 Community"; "" otherwise (every other USB ID is shared by several firmwares)"""
+    its product name "FM1 Community", a firmware of USB_PRODUCT_NAMES by its product name ("h1 FM-1"); "" otherwise
+    (every other USB ID is shared by several firmwares)"""
     if port is None:
         return ""
     if FM1_USB_IDS.get((getattr(port, "usb_id", "") or "").lower(), "") == "fm1-open":
@@ -326,6 +337,22 @@ def firmware_from_port(port) -> str:
     for name in (getattr(port, "product", "") or "", getattr(port, "label", "") or ""):
         if FM1_OPEN_PRODUCT_RE.match(name.strip()):
             return "fm1-open"
+    for name in (getattr(port, "product", "") or "", getattr(port, "label", "") or ""):
+        key = firmware_by_usb_name(name)
+        if key:
+            return key
+    return ""
+
+
+def firmware_by_usb_name(name: str) -> str:
+    """the firmware a USB product (or ALSA client) name names by itself (USB_PRODUCT_NAMES), "" if none. Only the
+    firmwares without a write path in the app (NAME_ONLY_FIRMWARES) are ever answered."""
+    n = (name or "").strip()
+    if not n:
+        return ""
+    for pattern, key, _source in USB_PRODUCT_NAMES:
+        if pattern and key in NAME_ONLY_FIRMWARES and re.search(pattern, n, re.I):
+            return key
     return ""
 
 

@@ -22,7 +22,7 @@ import time
 from typing import Callable
 
 from .i18n import _
-from .protocol import Cmd, STEP12_FROM, command_refusal, frame, gate_name, parse_info, unframe, unsupported_text, ProtocolError
+from .protocol import MELODEE2, Cmd, STEP12_FROM, command_refusal, frame, gate_name, parse_info, unframe, unsupported_text, ProtocolError
 
 
 class LinkError(Exception):
@@ -274,6 +274,14 @@ class Link:
                 self.firmware = ""
         return self.firmware
 
+    def _learn_firmware(self, reply):
+        """an INFO answer that came by for anyone: the gate takes its name (a Melodee 2 is read only from then on, even
+        where nobody set ``firmware`` for this link)"""
+        try:
+            self.firmware = gate_name(parse_info(reply))
+        except (ProtocolError, IndexError, TypeError, ValueError):
+            pass
+
     def request(self, cmd: int, args=(), timeout: float = 1.5, retries: int = 1) -> list[int]:
         if self.closed:
             raise LinkError(_("device not connected"))
@@ -284,13 +292,21 @@ class Link:
                 why = command_refusal(self.firmware_name(), cmd, args)
                 if why:
                     raise UnsupportedCommand(why)
+            elif self.firmware == MELODEE2:
+                # Melodee 2 (beta, a new storage format): only the requests that read are sent (melodee2.read_only)
+                why = command_refusal(self.firmware, cmd, args)
+                if why:
+                    raise UnsupportedCommand(why)
             last = None
             for attempt in range(retries + 1):
                 q: queue.Queue = queue.Queue()
                 self._pending = (cmd, q)
                 try:
                     self._send(frame(cmd, args))
-                    return q.get(timeout=timeout)
+                    reply = q.get(timeout=timeout)
+                    if cmd == Cmd.INFO and self.firmware is None:
+                        self._learn_firmware(reply)
+                    return reply
                 except queue.Empty:
                     last = LinkError(_("no answer to command {cmd}").format(cmd=cmd))
                 except (OSError, ProtocolError) as e:

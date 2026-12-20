@@ -680,7 +680,7 @@ def wait_for_sloop3(parent, ctx, prof, title: str) -> bool:
 
 def verify_flow(parent, ctx, res=None, store=None):
     """the app's own check of SLOOP 3 in the flash – right after an install (`res`, kept with the unit) or later
-    (Recovery › Tools, Device menu: the kept check of this unit's last SLOOP 3 install by the app). A fresh
+    (Recovery › Tools or the command search: the kept check of this unit's last SLOOP 3 install by the app). A fresh
     whole-flash read in download mode (M-Flasher; the soft key to the running SLOOP 3), compared with what was meant to
     be written; nothing is written. It waits until the app has recognised SLOOP 3 on this unit. -> VerifyResult or
     None"""

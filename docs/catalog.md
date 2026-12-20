@@ -55,3 +55,17 @@ of the real API (field names follow the public documentation).
 
 `python3 tools/build_catalog_snapshot.py --mooring … --readme … --screenshots` → `fm1companion/data/catalog_snapshot.json`
 (252 firmwares, 96 directly installable, 151 tools/links, 141 thumbnail addresses, ~300 KB).
+
+## Entries the lists do not have (`catalog.EXTRA_ENTRIES`)
+
+Some firmwares are on neither awesome-fm-1 nor its Mooring catalog. They are written by hand in
+`fm1companion/catalog.py` (`EXTRA_ENTRIES`), each from documented facts with its source in a comment, and added by
+`with_builtins()` → `with_extras()` – so the snapshot builder, a live refresh and the cache all carry them. An entry the
+lists do have (the same key, repository or name) wins and the extra one is left out. The flag `author-installer` means
+the app never installs it: Firmware+ shows the author's installer page (or The Firmware Hub) instead, and the plan
+refuses such a target (`flash/planner.author_only`).
+
+As of 2026-11-29: **SHRUB** (Xfer Inc., closed-source freeware, beta; no package, its identity `FM-1_901` is shared with
+Felucca forks) and **h1 (handy-1)** (Jake Handy, MIT, experimental; a package with its identity `FM-1_481000400` and no
+download, so the app recognises it and installs nothing). The snapshot was extended with both without rebuilding the
+rest.

@@ -121,6 +121,25 @@ class EntryModel(QAbstractListModel):
                 self.dataChanged.emit(ix, ix)
 
 
+def author_install_text(e: catmod.Entry) -> str:
+    """how a firmware the app does not install goes onto the FM-1 (rich text; names and links from the catalog are
+    escaped)"""
+    name = _html.escape(e.name)
+    link = e.links.get("installer", "")
+    hub = "thefirmwarehub.com" in link
+    parts = [_("<b>{name}</b> is not installed by this app. Its author's own way is the official one:").format(
+        name=name)]
+    if link:
+        parts.append((_("open <a href='{url}'>The Firmware Hub's page</a> in Chrome or Edge, connect the FM-1 over USB "
+                        "and press “Install”.") if hub else
+                      _("open <a href='{url}'>the author's installer page</a> in Chrome or Edge, connect the FM-1 "
+                        "over USB and follow it.")).format(url=_html.escape(link, quote=True)))
+    parts.append(_("Before that: make a backup of your current firmware here (page “Backups”) – the new firmware may "
+                   "not read the old one's data. The app recognises the FM-1 afterwards; it has no backups or Studio "
+                   "for this firmware."))
+    return " ".join(parts)
+
+
 def badges(e: catmod.Entry) -> list[tuple[str, str]]:
     out = [(catmod.category_name(c), CAT_COLORS.get(c, "#888")) for c in e.categories[:1]]
     if e.lineage:
@@ -358,8 +377,11 @@ class DetailView(QWidget):
         acts = QHBoxLayout()
         self.b_install = _btn(_("Install …"), ("system-software-update", "go-down"), self.page.install,
                               _("install on the active FM-1 (with confirmation and backup)"), primary=True)
-        self.b_install.setEnabled(e.installable or e.builtin or bool(e.repo))
-        if not (e.installable or e.builtin):
+        self.b_install.setEnabled(e.installable or e.builtin or bool(e.repo) or catmod.author_installer(e))
+        if catmod.author_installer(e):
+            self.b_install.setToolTip(_("The app does not install {name}: this shows the author's own way (installer "
+                                        "page or The Firmware Hub)").format(name=e.name))
+        elif not (e.installable or e.builtin):
             self.b_install.setToolTip(_("No verified package in the catalog – the app looks for the firmware "
                                         "file in the GitHub releases (you check it before saving)") if e.repo else
                                       _("No verified package in the catalog – see the author's "
@@ -478,7 +500,10 @@ class DetailView(QWidget):
         w = QWidget()
         g = QGridLayout(w)
         g.setContentsMargins(0, 0, 0, 0)
-        if e.installable or e.builtin:
+        if catmod.author_installer(e):
+            inst = ("–", _("Installed with the author's own installer (its installer page or The Firmware Hub) – not "
+                           "by this app"))
+        elif e.installable or e.builtin:
             inst = ("✓", _("Install via M-VAVE's standard update protocol – the checksum is verified before "
                            "installing") if e.installable else _("Install via M-VAVE's standard update protocol"))
         elif "kostenpflichtig" in e.flags or e.section == "closed":
@@ -1124,6 +1149,9 @@ class DiscoverPage(QWidget):
         e = self.current
         if not e:
             return
+        if catmod.author_installer(e):
+            self.author_install(e)
+            return
         page = self.window.page("firmware") if self.window is not None else None
         if not (e.installable or e.builtin) and e.repo:
             # no checked package in the catalog: look at the GitHub releases (same as importing a link),
@@ -1168,9 +1196,25 @@ class DiscoverPage(QWidget):
     def editor(self):
         self._web(self.current.editor_url if self.current else "", "editor")
 
+    def author_install(self, e: catmod.Entry):
+        """a firmware the app never installs (SHRUB, h1): its author's way, with the links – nothing is written"""
+        text = author_install_text(e)
+        box = QMessageBox(QMessageBox.Icon.Information, _("Install"), text, parent=self)
+        box.setTextFormat(Qt.TextFormat.RichText)
+        web = box.addButton(_("Open the installer page"), QMessageBox.ButtonRole.ActionRole) \
+            if e.links.get("installer") else None
+        box.addButton(_("Close"), QMessageBox.ButtonRole.RejectRole)
+        box.exec()
+        if web is not None and box.clickedButton() is web:
+            _open_link(e.links["installer"])
+
     def add_own(self):
         e = self.current
         if not e:
+            return
+        if catmod.author_installer(e):                  # (no package the app installs: nothing to add)
+            self._note(_("{name} is installed with its author's own installer, not by this app.").format(name=e.name))
+            self.author_install(e)
             return
         if e.builtin:
             self._note(_("{name} is already built in – you find it in the tab “Install & versions”.").format(

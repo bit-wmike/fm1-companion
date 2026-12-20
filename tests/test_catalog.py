@@ -281,7 +281,7 @@ def test_catalog_cache_expiry(env, monkeypatch):
     snap.entries = snap.entries[:5]
     c.cached_file().write_text(json.dumps(snap.to_dict()))
     assert not c.needs_refresh()
-    assert len(c.load().entries) == 6 and c.load().source == "cache"       # (+ the app's built-in KARMA)
+    assert len(c.load().entries) == 8 and c.load().source == "cache"       # (+ KARMA, SHRUB and h1: the app's own)
     old = time.time() - 25 * 3600
     os.utime(c.cached_file(), (old, old))
     assert c.needs_refresh()

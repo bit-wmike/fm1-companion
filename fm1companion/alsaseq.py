@@ -217,3 +217,43 @@ def resolve(preset: Preset, ports: list[SeqPort]) -> tuple[list[tuple[str, str]]
 
 def presets_to_json(ps: list[Preset]) -> str:
     return json.dumps([p.to_json() for p in ps], ensure_ascii=False)
+
+
+# ------------------------------------------------- one FM-1 plays the others ---
+SOURCE_RE = r"melodee"                                   # Melodee's USB name: "Melodee FM-1" (firmware/src/usb.c STR2)
+UPDATE_RE = re.compile(r"\bupdate\b|^ota-", re.I)       # an FM-1 in update mode is no instrument
+
+
+def is_fm1(p: SeqPort) -> bool:
+    """does this sequencer port belong to an FM-1 (any firmware's USB name, the app's table of names included)?"""
+    from . import devices
+    text = f"{p.client_name} {p.name}"
+    return bool(devices.FM1_NAME_RE.search(text) or devices.firmware_by_usb_name(p.client_name)
+                or devices.firmware_by_usb_name(p.name)) and not UPDATE_RE.search(text)
+
+
+def fanout(ports: list[SeqPort], source: str = SOURCE_RE) -> tuple[SeqPort | None, list[SeqPort]]:
+    """the sender (the first FM-1 port whose name matches `source` and that can send) and every OTHER FM-1 that can
+    receive (one port per unit) – for “Melodee plays the other FM-1s”: Melodee's MIDI out to each of them. Nothing of
+    the app's own (rtmidi) or the system's ports."""
+    rx = re.compile(source, re.I)
+    src = next((p for p in ports if p.readable and not p.app and not p.system and is_fm1(p)
+                and (rx.search(p.client_name) or rx.search(p.name))), None)
+    if src is None:
+        return None, []
+    out, seen = [], {src.client}
+    for p in ports:
+        if p.writable and not p.app and not p.system and p.client not in seen and is_fm1(p):
+            out.append(p)
+            seen.add(p.client)
+    return src, out
+
+
+def fanout_pairs(ports: list[SeqPort], source: str = SOURCE_RE) -> list[tuple[str, str]]:
+    """the connections fanout() makes, as (sender, receiver) addresses; the ones already there are left out"""
+    src, dsts = fanout(ports, source)
+    if src is None:
+        return []
+    have = connections(ports)
+    return [(src.addr, d.addr) for d in dsts if (src.addr, d.addr) not in have]
+

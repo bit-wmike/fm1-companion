@@ -9811,6 +9811,89 @@
 "stars": null,
 "pushed_at": "",
 "builtin": false
+},
+{
+"key": "shrub",
+"name": "SHRUB",
+"author": "Xfer Inc. (Steve Duda)",
+"description": "Wavetable synthesizer by Xfer (Steve Duda) with a browser editor. Closed-source freeware, beta. Web installer in Chrome or Edge.",
+"section": "closed",
+"categories": [
+"Synth"
+],
+"lineage": [],
+"lineage_text": "",
+"license": "Freeware (closed source)",
+"repo": "",
+"links": {
+"site": "https://shrub.audio/",
+"editor": "https://shrub.audio/editor/",
+"installer": "https://shrub.audio/editor/"
+},
+"flags": [
+"beta",
+"author-installer"
+],
+"packages": [],
+"family": "shrub",
+"protocol": "none",
+"protocol_evidence": "closed source: no editor or backup protocol documented",
+"aliases": [],
+"screenshot": "",
+"stars": null,
+"pushed_at": "",
+"builtin": false
+},
+{
+"key": "h1",
+"name": "h1 (handy-1)",
+"author": "Jake Handy",
+"description": "Sixteen instruments, each a full-screen animated picture you play; loop recorder, step sequencer, arpeggiator and metronome. USB audio and USB MIDI (MIDI out on USB only), no Bluetooth. Built on fm1-base. Experimental. The Firmware Hub.",
+"section": "open",
+"categories": [
+"Synth"
+],
+"lineage": [
+"Felucca"
+],
+"lineage_text": "fm1-base; Felucca",
+"license": "MIT",
+"repo": "jakehandy/h1",
+"links": {
+"site": "https://jakehandy.com/h1",
+"installer": "https://thefirmwarehub.com/firmware/h1/",
+"emulator": "https://jakehandy.github.io/fm1-browser-simulator/?fw=h1",
+"manual": "https://jakehandy.com/h1"
+},
+"flags": [
+"experimentell",
+"author-installer"
+],
+"packages": [
+{
+"label": "h1 0.4.0",
+"version": "v0.4.0",
+"product": "FM-1_481000400",
+"sha256": "",
+"raw_size": 0,
+"url": "",
+"family": "",
+"license": "MIT",
+"notes": [],
+"requires_stock_v15": false,
+"stock": false,
+"source_repo": "https://github.com/jakehandy/h1",
+"loader_family": ""
+}
+],
+"family": "h1",
+"protocol": "none",
+"protocol_evidence": "fm1-base firmware: no Felucca editor protocol (its own 7D 4C requests are for development)",
+"aliases": [],
+"screenshot": "",
+"stars": null,
+"pushed_at": "",
+"builtin": false
 }
 ],
 "resources": [
