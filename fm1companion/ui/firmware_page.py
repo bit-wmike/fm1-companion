@@ -16,7 +16,8 @@ from PyQt6.QtWidgets import (QCheckBox, QComboBox, QDialog, QDialogButtonBox, QF
 
 from .. import backup, config, editor_host, firmware
 from ..i18n import _, pgettext
-from .common import JobDialog, call_in_gui, confirm, flow_row, heading, icon, init_gui_caller, run_job, show_error
+from .common import (JobDialog, call_in_gui, confirm, flow_row, heading, icon, init_gui_caller, more_button,
+                     run_job, show_error)
 from .responsive import adaptive_splitter, fit_height, wrap_height
 
 
@@ -279,7 +280,7 @@ class WrapCheck(QWidget):
 class PlanDialog(QDialog):
     """Preview of the installation plan: steps, warnings, what gets lost, confirmations, dry run."""
 
-    def __init__(self, parent, plan_fn, target_label: str, backup_default: bool, via_default: bool | None = None):
+    def __init__(self, parent, plan_fn, target_label: str, via_default: bool | None = None):
         super().__init__(parent)
         from ..flash import planner
         self.planner = planner
@@ -309,9 +310,7 @@ class PlanDialog(QDialog):
                                      "expect. Only for experts; the choice is not remembered."))
         lay.addWidget(self.v15_note)
         lay.addWidget(self.chk_direct)
-        self.chk_backup = WrapCheck(_("Make a backup first (recommended)"))
-        self.chk_backup.setChecked(backup_default)
-        lay.addWidget(self.chk_backup)
+        # (no "without backup" switch: whenever the running firmware allows it, the plan backs up first)
         self.backup_note = QLabel()
         self.backup_note.setWordWrap(True)
         lay.addWidget(self.backup_note)
@@ -337,7 +336,6 @@ class PlanDialog(QDialog):
         self.plan = None
         self.refresh()
         self.chk_direct.toggled.connect(self._direct_toggled)
-        self.chk_backup.toggled.connect(lambda _on: self.refresh())
         self.chk_dry.toggled.connect(lambda on: (self.ok_btn.setText(_("Start dry run") if on else _("Install")),
                                                  self._update_ok()))
 
@@ -347,7 +345,7 @@ class PlanDialog(QDialog):
 
     def _call_plan(self):
         try:
-            return self.plan_fn(self._via, self.chk_backup.isChecked())
+            return self.plan_fn(self._via, True)
         except TypeError:                          # older callers: plan_fn(via)
             return self.plan_fn(self._via)
 
@@ -368,16 +366,11 @@ class PlanDialog(QDialog):
                                                       "expect (see Notes).") + "</span>"
         self.v15_note.setText(note)
         can_backup = p.state.felucca and not p.resume
-        self.chk_backup.setVisible(can_backup)
-        self.chk_backup.setText(_("Make a backup first (mandatory when switching with V16)")
-                                if self.planner.layout_change(p.state, p.target) else
-                                _("Make a backup first (recommended)"))
         self.backup_note.setVisible(not p.resume)
         sloop3_runs = self.planner.fw_identity(getattr(p.state, "firmware_key", "") or "") == "sloop3"
         whole = getattr(p, "route", "") == "download-mode"
         self.backup_note.setText(
-            ("" if self.chk_backup.isChecked() else
-             _("Without backup: you have to confirm this explicitly below.")) if can_backup else
+            "" if can_backup else
             # (SLOOP 3 has its own backup in the app – page “Backups” – just not as a step of this plan; Pi run
             # 2026-11-21: the note said no backup was possible while the SLOOP 3 backup had just worked)
             (_("Backup: this plan does not back up SLOOP 3's project, sounds and banks as a step of its own – the app "
@@ -688,8 +681,7 @@ def install_flow(parent, ctx, spec: firmware.FirmwareSpec, rel: firmware.Release
         return planner.plan_install(state, tgt, via_v15=via, backup=backup, chain=chain, stock_cached=v15_here)
     dlg = PlanDialog(parent, make, _("{firmware} on {device}").format(
                          firmware=firmware.display_label(spec, target if rel or tag else ''),
-                         device=ctx.profile.name if ctx.profile else _("this FM-1")),
-                     bool(s.auto_backup_before_update) and ctx.connected)
+                         device=ctx.profile.name if ctx.profile else _("this FM-1")))
     if dlg.exec() != QDialog.DialogCode.Accepted:
         return False
     plan = dlg.plan
@@ -1127,7 +1119,6 @@ class FirmwarePage(QWidget):
         self.chk_rc = QCheckBox(_("Show release candidates"))
         self.chk_rc.setChecked(ctx.settings.channel == "rc")
         self.chk_rc.toggled.connect(self._fill)
-        rl.addWidget(fit_height(flow_row(self.b_install, self.b_dl, self.b_refresh, self.chk_rc)))     # wraps when narrow
         self.b_local = QPushButton(icon("document-open"), _("Install own .fwsc file …"))
         self.b_local.clicked.connect(self._install_local)
         # flashmodel.py (pinned, German) names this button „Schrift & Werkssounds nachschreiben“; flash/texts.py
@@ -1137,11 +1128,14 @@ class FirmwarePage(QWidget):
                                 "program) to the FM-1 afterwards – e.g. if the display stays empty after the update"))
         self.b_res.clicked.connect(self._resources)
         self.b_stock = QPushButton(icon("edit-undo", "go-previous"), _("Back to the original …"))
-        self.b_stock.setToolTip(_("Install M-VAVE's original firmware V15 or V16 (the checksum is always checked)"))
-        self.b_stock.clicked.connect(self.return_to_original)
+        self.b_stock.setToolTip(_("The way back with one dialog: a whole-flash backup, SLOOP 3, a Felucca-family "
+                                  "firmware or the original V15 – each with its route (the same as Device › Back to …)"))
+        self.b_stock.clicked.connect(self._way_back)
         self.b_v15_dl = QPushButton(icon("download", "go-down"), _("Download the original V15 for offline use"))
         self.b_v15_dl.clicked.connect(self.download_v15)
-        rl.addWidget(fit_height(flow_row(self.b_local, self.b_stock, self.b_res, self.b_v15_dl)))
+        # one row: install, the way back, the rest in “More” (refinement review: there were eight buttons)
+        self.b_more = more_button(self.b_dl, self.b_local, None, self.b_res, self.b_v15_dl, None, self.b_refresh)
+        rl.addWidget(fit_height(flow_row(self.b_install, self.b_stock, self.b_more, self.chk_rc)))     # wraps when narrow
         self._show_v15_cached()
         self.history = QLabel()
         self.history.setWordWrap(True)
@@ -1492,37 +1486,15 @@ class FirmwarePage(QWidget):
                                             file=pkg.fwsc.name))
 
     def return_to_original(self):
-        """Back to the original firmware – V15 (recommended) or V16"""
-        dlg = QDialog(self)
-        dlg.setWindowTitle(_("Back to the original"))
-        lay = QVBoxLayout(dlg)
-        from ..flash import tested
-        lab = QLabel(_("<b>V15</b> is the usual way back: the community's installers know it, and almost all community "
-                       "firmwares are installed from it. <b>V16</b> (October 2026) is M-VAVE's newest version with eight "
-                       "voices and 64-step patterns. M-VAVE occasionally replaces the V16 file on the server – "
-                       "if the checksum does not match, the app installs nothing.<br><br>Afterwards, on the FM-1, run "
-                       "<i>System &gt; Reset Patches</i> once if presets look garbled.")
-                     + "<br><br><b>" + tested.note(["to_stock"]) + "</b>")
-        lab.setWordWrap(True)
-        lay.addWidget(lab)
-        combo = QComboBox()
-        combo.addItem(_("Original firmware V15 (recommended)"), "stock-v15")
-        combo.addItem(_("Original firmware V16 (experimental – only with a backup)"), "stock-v16")
-        lay.addWidget(combo)
-        warn = QLabel(_("<b>Caution V16:</b> {warning}").format(warning=V16_WARNING_HTML))
-        warn.setWordWrap(True)
-        warn.setStyleSheet("QLabel { color: #da4453; }")
-        warn.setVisible(False)
-        combo.currentIndexChanged.connect(lambda _i: warn.setVisible(combo.currentData() == "stock-v16"))
-        lay.addWidget(warn)
-        bb = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
-        bb.accepted.connect(dlg.accept)
-        bb.rejected.connect(dlg.reject)
-        lay.addWidget(bb)
-        if dlg.exec() != QDialog.DialogCode.Accepted:
-            return False
-        sp = firmware.spec(combo.currentData())
+        """the original V15 – the route the “Back to …” dialog (flash_tools.way_back_flow) chooses when nothing else is
+        needed first. (V16 stays in the list on the left: experimental, only with a backup.) The installation plan
+        shows the steps, the questions and what has been run on a real FM-1."""
+        sp = firmware.spec("stock-v15")
         return install_flow(self, self.ctx, sp, firmware.fetch_releases(sp)[0])
+
+    def _way_back(self):
+        from .flash_tools import way_back_flow
+        way_back_flow(self.window() or self, self.ctx)
 
     def return_from_v16(self, key: str = "melodee", tag: str = ""):
         """guided way back V16 → V15 → target firmware (the plan enforces the intermediate step via V15)"""

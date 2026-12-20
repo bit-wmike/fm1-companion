@@ -224,10 +224,10 @@ def test_config_per_field_validation(env):
     config.CONFIG_DIR.mkdir(parents=True, exist_ok=True)
     config.CONFIG_FILE.write_text(json.dumps({"channel": 5, "keep_backups": "viele", "theme": "dark",
                                               "extra_firmwares": {"key": "x"}, "sample_roots": ["/a", 3],
-                                              "auto_backup_before_update": "ja", "modules": {"a": [], "b": {}}}))
+                                              "modules": {"a": [], "b": {}}}))
     s = config.load()
     assert s.theme == "dark" and s.channel == "stable" and s.keep_backups == 20
-    assert s.extra_firmwares == [] and s.sample_roots == ["/a"] and s.auto_backup_before_update is True
+    assert s.extra_firmwares == [] and s.sample_roots == ["/a"]
     assert s.modules == {"b": {}}
     assert "extra_firmwares" in config.problems_text()
     from fm1companion import firmware

@@ -20,7 +20,7 @@ from PyQt6.QtWidgets import QCheckBox, QDialog, QDialogButtonBox, QLabel, QPushB
 
 from .. import sloop3 as S3
 from ..i18n import _, ngettext
-from .common import confirm, flow_row, fmt_date, fmt_size, icon, show_error
+from .common import DETAIL, confirm, flow_row, fmt_date, fmt_size, icon, show_error
 
 MBOOT_RELEASES = S3.MBOOT_URL + "/releases/latest"
 
@@ -420,15 +420,15 @@ def install_plan_text(plan) -> str:
         _("Install SLOOP 3 {version} (public beta) on “{unit}” (unit ID {uid}, {revision})?").format(
             version=html.escape(plan.version), unit=html.escape(plan.unit_name), uid=FJ.mask(plan.unit_id),
             revision=html.escape(rev)),
-        _("m-bootloader {mb} answers in MIDI MODE. Firmware now (as the app knows it): {fw}.").format(
+        DETAIL + _("m-bootloader {mb} answers in MIDI MODE. Firmware now (as the app knows it): {fw}.").format(
             mb=html.escape(plan.mboot_version), fw=html.escape(plan.firmware or _("not known"))),
-        "<b>" + _("m-bootloader writes only from 0x04000 to 0x{end:05X}; the boot area 0x00000–0x03FFF – m-bootloader "
+        DETAIL + "<b>" + _("m-bootloader writes only from 0x04000 to 0x{end:05X}; the boot area 0x00000–0x03FFF – m-bootloader "
                   "itself – and everything after it are not written.").format(end=plan.size - 1) + "</b> " +
         ngettext("{n} sector of 4 KiB differs from what the FM-1 holds now.",
                  "{n} sectors of 4 KiB differ from what the FM-1 holds now.", plan.sectors).format(n=plan.sectors) +
         " " + _("The current firmware and what it keeps in that range are replaced."),
         "<b>" + data_loss_text(plan.firmware) + "</b>",
-        _("m-bootloader reads the whole package and checks it (checksums, this FM-1's chip key) before it erases "
+        DETAIL + _("m-bootloader reads the whole package and checks it (checksums, this FM-1's chip key) before it erases "
           "anything, writes the first sector last and reads every sector back. The app's package is byte for byte "
           "the one the author's installer page builds (bundled SLOOP 3 {version}, SHA-256 {sha}…).").format(
               version=html.escape(plan.version), sha=plan.area_sha256[:12]),
@@ -680,7 +680,7 @@ def wait_for_sloop3(parent, ctx, prof, title: str) -> bool:
 
 def verify_flow(parent, ctx, res=None, store=None):
     """the app's own check of SLOOP 3 in the flash – right after an install (`res`, kept with the unit) or later
-    (Recovery › Tools, Device menu: the kept check of this unit's last SLOOP 3 install by the app). A fresh
+    (Recovery › Tools or the command search: the kept check of this unit's last SLOOP 3 install by the app). A fresh
     whole-flash read in download mode (M-Flasher; the soft key to the running SLOOP 3), compared with what was meant to
     be written; nothing is written. It waits until the app has recognised SLOOP 3 on this unit. -> VerifyResult or
     None"""

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Overview: the active device, update status, last backup, quick actions."""
+"""Overview: the active device, update status, last backup."""
 from __future__ import annotations
 
 import html
@@ -11,24 +11,6 @@ from PyQt6.QtWidgets import (QColorDialog, QFormLayout, QGridLayout, QHBoxLayout
 
 from ..i18n import _, pgettext
 from .common import Card, fmt_date, fmt_size, heading, icon
-
-
-def known_firmware_text(prof, live: bool) -> str:
-    """the firmware a profile shows under “Known devices”: for the active device what runs now; for the others what
-    ran at the last contact, said as such and dated – it may have changed since (Pi run 2026-11-20: a unit shown with
-    Skiff ran SLOOP 3)"""
-    import time as _t
-    from .device import last_firmware_text
-    fw = last_firmware_text(prof)
-    if live:
-        return fw or _("firmware unknown")
-    if not fw:
-        return _("firmware unknown")
-    seen = float(getattr(prof, "last_seen", 0) or 0)
-    if seen:
-        return _("last seen: {firmware} ({date})").format(firmware=fw,
-                                                           date=_t.strftime("%d.%m.%Y", _t.localtime(seen)))
-    return _("last seen: {firmware}").format(firmware=fw)
 
 
 class OverviewPage(QWidget):
@@ -137,35 +119,6 @@ class OverviewPage(QWidget):
         right.addWidget(self.up_card)
         right.addStretch(1)
 
-        # Quick access: four real actions
-        q = Card(_("Quick access"), icon="zap")
-        qg = QGridLayout()
-        qg.setSpacing(8)
-        self.quick_buttons = {}
-        # keys of quick_buttons are identifiers (also used by the tests); the button texts are translated
-        for i, (key, txt, ic, slot, tip) in enumerate([
-                ("Backup jetzt", _("Back up now"), "document-save", self.backup_now.emit,  # i18n: ignore
-                 _("Make a complete backup of the active FM-1 (Ctrl+B)")),
-                ("Editor öffnen", _("Open editor"), "audio-midi", lambda: self.navigate.emit("editor"),  # i18n: ignore
-                 _("The web editor of the installed firmware")),
-                ("Firmware prüfen", _("Check firmware"), "view-refresh", self.check_updates.emit,  # i18n: ignore
-                 _("Look for new versions for this device")),
-                ("Presets sichern", _("Back up presets"), "bookmarks", self._save_presets,  # i18n: ignore
-                 _("Read and back up all user presets of the FM-1"))]):
-            bb = QPushButton(icon(ic, "applications-multimedia"), txt)
-            bb.setToolTip(tip)
-            bb.clicked.connect(lambda _c=False, f=slot: f())
-            qg.addWidget(bb, i // 2, i % 2)
-            self.quick_buttons[key] = bb
-        q.lay.addLayout(qg)
-        grid.addWidget(q, 1, 0, Qt.AlignmentFlag.AlignTop)
-
-        # Other devices
-        self.others = Card(_("Known devices"), icon="computer")
-        self.others_text = QLabel("–")
-        self.others_text.setWordWrap(True)
-        self.others.lay.addWidget(self.others_text)
-        grid.addWidget(self.others, 1, 1, Qt.AlignmentFlag.AlignTop)
         grid.setColumnStretch(0, 1)
         grid.setColumnStretch(1, 1)
         lay.addStretch(1)
@@ -192,15 +145,6 @@ class OverviewPage(QWidget):
                     nc.lay.addWidget(lab)
                 lay = self.findChild(QScrollArea).widget().layout()
                 lay.insertWidget(lay.count() - 1, nc)
-
-    def _save_presets(self):
-        """Quick access “Back up presets”: go to the presets page and back up all there (reads them first)."""
-        win = getattr(self, "window", None)
-        page = win.page("presets") if win is not None else None
-        self.navigate.emit("presets")
-        fn = getattr(page, "backup_all", None) or getattr(page, "_backup_all", None) or getattr(page, "save_all", None)
-        if callable(fn):
-            fn()
 
     def refresh(self):
         c = self.ctx
@@ -271,25 +215,13 @@ class OverviewPage(QWidget):
         why = (_(FM1OPEN_BACKUP_NOTE) if can_backup and fm1open_target(c) else
                _("Make a complete backup of the active FM-1 (Ctrl+B)") if can_backup else
                (no_backup_reason(c) if port else _("Connect an FM-1 first.")))
-        for b in (self.b_backup, self.quick_buttons.get("Backup jetzt")):  # i18n: ignore
-            if b is not None:
-                b.setEnabled(can_backup)
-                b.setToolTip(why)
+        self.b_backup.setEnabled(can_backup)
+        self.b_backup.setToolTip(why)
         self.notes.blockSignals(True)
         self.notes.setPlainText(p.notes if p else "")
         self.notes.blockSignals(False)
         self._backup_text()
         self._update_text()
-        lines = []
-        from .device import last_firmware_text
-        connected = {pr.id for pr in (c.profile_for_port(x) for x in c.ports) if pr}
-        for prof in sorted(c.store.profiles.values(), key=lambda x: x.name):
-            state = _("active") if p and prof.id == p.id else (_("plugged in") if prof.id in connected
-                                                               else _("not plugged in"))
-            what = known_firmware_text(prof, live=bool(p and prof.id == p.id))
-            lines.append(f"<b style='color:{prof.color}'>●</b> <b>{html.escape(prof.name)}</b> – "
-                         f"{html.escape(what)} · {state}")
-        self.others_text.setText("<br>".join(lines) or _("No devices yet. Connect an FM-1."))
 
     def _backup_text(self):
         c = self.ctx

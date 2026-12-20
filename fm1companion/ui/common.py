@@ -362,10 +362,31 @@ def init_gui_caller():
         _gui_caller = _GuiCaller()
 
 
+# a paragraph of a question (paragraphs separated by "<br><br>") that starts with this goes under “Show Details…”:
+# the technical background (addresses, versions, checksums). What is lost, the way back, “do not unplug” and what has
+# been tested on a real FM-1 stay in the question itself.
+DETAIL = "<!--details-->"
+
+
+def split_details(text: str) -> tuple[str, str]:
+    """-> (the question without the DETAIL paragraphs, those paragraphs as plain text)"""
+    import html as _html
+    import re as _re
+    if DETAIL not in text:
+        return text, ""
+    paras = text.split("<br><br>")
+    keep = [x for x in paras if not x.startswith(DETAIL)]
+    det = [_html.unescape(_re.sub(r"<[^>]+>", "", x)).strip() for x in paras if x.startswith(DETAIL)]
+    return "<br><br>".join(keep), "\n\n".join(det)
+
+
 def confirm(parent, title: str, text: str, ok: str | None = None, danger: bool = False) -> bool:
     ok = ok or _("Proceed")
+    text, details = split_details(text)
     box = QMessageBox(QMessageBox.Icon.Warning if danger else QMessageBox.Icon.Question, title, text,
                       parent=parent)
+    if details:
+        box.setDetailedText(details)
     yes = box.addButton(ok, QMessageBox.ButtonRole.AcceptRole)
     no = box.addButton(_("Cancel"), QMessageBox.ButtonRole.RejectRole)
     if danger:                                 # destructive action: red button, cancel is the default
@@ -1072,6 +1093,37 @@ def flow_row(*widgets, hspacing: int = 6) -> QWidget:
     sp.setHeightForWidth(True)
     w.setSizePolicy(sp)
     return w
+
+
+def more_button(*buttons, text: str = "") -> QPushButton:
+    """“More”: a button with a menu for the rarely used buttons of a row (None = separator). The buttons themselves
+    stay (hidden, in a hidden holder): the page keeps enabling, renaming and connecting them as before, and the menu
+    shows them as they are when it opens – a button the page hid on purpose is left out."""
+    from PyQt6.QtWidgets import QMenu
+    b = QPushButton(icon("overflow-menu", "application-menu"), text or _("More"))
+    holder = QWidget(b)
+    holder.hide()
+    for x in buttons:
+        if x is not None:
+            x.setParent(holder)
+    m = QMenu(b)
+    m.setToolTipsVisible(True)
+
+    def fill():
+        m.clear()
+        for x in buttons:
+            if x is None:
+                m.addSeparator()
+            elif not x.isHidden():
+                a = m.addAction(x.icon(), x.text())
+                a.setEnabled(x.isEnabled())
+                a.setToolTip(x.toolTip())
+                a.triggered.connect(lambda _c=False, x=x: x.click())
+    m.aboutToShow.connect(fill)
+    b.setMenu(m)
+    b.setToolTip(", ".join(x.text().replace("&&", "&").replace("…", "").strip() for x in buttons if x is not None))
+    b.more_buttons = [x for x in buttons if x is not None]
+    return b
 
 
 def make_scrollable(page: QWidget, horizontal: bool = False) -> QScrollArea:

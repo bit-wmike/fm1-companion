@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 
 from ..i18n import _, ngettext
-from .common import call_in_gui, confirm, fmt_size, init_gui_caller, show_error
+from .common import DETAIL, call_in_gui, confirm, fmt_size, init_gui_caller, show_error
 
 
 class _Cancel:
@@ -345,7 +345,7 @@ def plan_text(plan) -> str:
         _("Write the flash backup of {date} back onto “{unit}” (unit ID {uid}, {revision})?").format(
             date=html.escape(_date(plan.image_date)), unit=html.escape(plan.unit_name), uid=FJ.mask(plan.unit_id),
             revision=html.escape(rev)),
-        _("The image: {name}, made {date}; firmware then (as the app knew it): {fw}.").format(
+        DETAIL + _("The image: {name}, made {date}; firmware then (as the app knew it): {fw}.").format(
             name=html.escape(plan.image.name), date=html.escape(_date(plan.image_date)),
             fw=html.escape(plan.image_firmware or _("not known"))),
         "<b>" + _("This writes the whole flash back, the boot area (bootloader and its configuration, "
@@ -574,7 +574,7 @@ def boot_plan_text(plan) -> str:
                  "they are.")
         kind = "mf_bootloader_remove"
     parts = [head,
-             _("Boot area now (as M-Flasher reads it): {now}. Firmware (as the app knows it): {fw}.").format(
+             DETAIL + _("Boot area now (as M-Flasher reads it): {now}. Firmware (as the app knows it): {fw}.").format(
                  now=html.escape(plan.current or "?"), fw=html.escape(plan.firmware or _("not known"))),
              what,
              _("The whole flash was backed up just now (read twice): {name}. That is the way back.").format(
@@ -707,7 +707,7 @@ def firmware_plan_text(plan) -> str:
     parts = [
         _("Install {name} ({identity}) on {who} through download mode?").format(
             name=html.escape(plan.name), identity=html.escape(plan.identity), who=who),
-        _("Boot area now (as M-Flasher reads it): {now}. Firmware (as the app knows it): {fw}.").format(
+        DETAIL + _("Boot area now (as M-Flasher reads it): {now}. Firmware (as the app knows it): {fw}.").format(
             now=html.escape(plan.current or "?"), fw=html.escape(plan.firmware or _("not known"))),
         "<b>" + _("M-Flasher writes only from 0x04000 to the end of the package (0x{end:05X}); the boot area "
                   "0x00000–0x03FFF – m-bootloader – is not written.").format(end=plan.end - 1) + "</b> " +
@@ -988,7 +988,8 @@ def way_back_options(ctx) -> list[dict]:
                              "backup, your confirmation, only the boot area is written – then the original V15 the "
                              "usual way on Firmware+.") if cur.get("kind") in bootarea.NOT_ORIGINAL or mboot else
                            _("The original V15 the usual way on Firmware+ (the boot area is the original one or not "
-                             "known; the plan checks it)."))),
+                             "known; the plan checks it).")) + " " +
+                          _("Afterwards, on the FM-1, run System > Reset Patches once if presets look garbled.")),
                 "why": "" if v15_ok else v15_why or (
                     _("A newer unit (logo on the front): the app never writes V15's boot area there. The way back to "
                       "the factory state is a whole-flash backup of this unit from before m-bootloader.") + " " +
@@ -1020,6 +1021,13 @@ def way_back_flow(parent, ctx, store=None) -> str:
         cur = bootarea.current(getattr(ctx, "profile", None))
         if cur.get("kind") in bootarea.NOT_ORIGINAL or getattr(ctx, "mboot", None) is not None:
             if not remove_boot_flow(parent, ctx, store=store, then_v15=True):
+                return o["key"]
+        else:                                   # nothing to do first: the installation plan of the original V15 itself
+            w = parent.window() if hasattr(parent, "window") else None
+            page = getattr(w, "firmware", None)
+            if page is not None and hasattr(page, "return_to_original"):
+                _go_firmware(parent)
+                page.return_to_original()
                 return o["key"]
         from .common import show_done
         show_done(parent, _("Back to …"), _("Next: Firmware+ › Install & Versions › the original V15 – the plan "

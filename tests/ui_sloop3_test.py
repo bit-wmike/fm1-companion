@@ -148,10 +148,9 @@ def main():
     ov = w.overview
     check(ov.lbl["Firmware"].text() == "SLOOP 3" and c.sloop3.version in ov.lbl["Version"].text(),
           f"overview: {ov.lbl['Firmware'].text()} / {ov.lbl['Version'].text()} / {ov.lbl['Verbindung'].text()[:60]}")
-    quick = ov.quick_buttons.get("Backup jetzt")
-    check(ov.b_backup.isEnabled() and quick is not None and quick.isEnabled(),
-          f"overview: “Back up now” on the backup card and in the quick access works for SLOOP 3 (pi finding 29: "
-          f"{ov.b_backup.isEnabled()}, {quick is not None and quick.isEnabled()}, {ov.b_backup.toolTip()[:50]})")
+    check(ov.b_backup.isEnabled(),
+          f"overview: “Back up now” on the backup card works for SLOOP 3 (pi finding 29: "
+          f"{ov.b_backup.isEnabled()}, {ov.b_backup.toolTip()[:50]})")
     from fm1companion.ui import backups_page as _BP
     check(_BP.can_back_up(c), "… by the same rule as the page “Backups” (backups_page.can_back_up)")
     if not REAL:
@@ -334,10 +333,12 @@ def main():
     check(bp.flash_tree.topLevelItemCount() == 1 and "✓" in bp.flash_tree.topLevelItem(0).text(4),
           f"the flash backup is listed with its check ({bp.flash_tree.topLevelItem(0).text(4)[:50] if bp.flash_tree.topLevelItemCount() else '-'})")
     from PyQt6.QtWidgets import QPushButton
-    fbtns = [b.text() for b in bp.flash_box.findChildren(QPushButton)]
-    check(len(fbtns) == 6 and "Zurückschreiben …" in fbtns and "Flash komplett sichern" in fbtns and
-          "Flash-Sicherung importieren …" in fbtns,
-          f"… with “Back up the whole flash”, “Write back …” and “Import …” (through M-Flasher) beside it ({fbtns})")
+    fbtns = [b.text() for b in bp.flash_box.findChildren(QPushButton) if b.isVisibleTo(bp.flash_box)]
+    more = [b.text() for b in bp.flash_more.more_buttons]
+    check(fbtns == ["Flash komplett sichern", "Zurückschreiben …", "Mehr"] and "Flash-Sicherung importieren …" in more
+          and len(more) == 4,
+          f"… with “Back up the whole flash”, “Write back …” and “More” (Import …, folder, samples) beside it "
+          f"({fbtns}, {more})")
     bp.flash_tree.setCurrentItem(bp.flash_tree.topLevelItem(0))
     boxes.clear()
     n0 = len(seen())

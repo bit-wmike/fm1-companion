@@ -2872,41 +2872,17 @@ msgstr "Comprobar ahora"
 msgid "To the firmwares"
 msgstr "A los firmwares"
 
-#: fm1companion/ui/overview.py:115
-msgid "Quick access"
-msgstr "Acceso rápido"
 
 #: fm1companion/ui/overview.py:122 fm1companion/ui/overview.py:220
 msgid "Make a complete backup of the active FM-1 (Ctrl+B)"
 msgstr "Hacer una copia de seguridad completa del FM-1 activo (Ctrl+B)"
 
-#: fm1companion/ui/overview.py:123
-msgid "Open editor"
-msgstr "Abrir editor"
 
-#: fm1companion/ui/overview.py:124
-msgid "The web editor of the installed firmware"
-msgstr "El editor web del firmware instalado"
 
-#: fm1companion/ui/overview.py:125
-msgid "Check firmware"
-msgstr "Comprobar firmware"
 
-#: fm1companion/ui/overview.py:126
-msgid "Look for new versions for this device"
-msgstr "Buscar versiones nuevas para este dispositivo"
 
-#: fm1companion/ui/overview.py:127
-msgid "Back up presets"
-msgstr "Guardar presets"
 
-#: fm1companion/ui/overview.py:128
-msgid "Read and back up all user presets of the FM-1"
-msgstr "Leer y guardar todos los presets de usuario del FM-1"
 
-#: fm1companion/ui/overview.py:138
-msgid "Known devices"
-msgstr "Dispositivos conocidos"
 
 #: fm1companion/ui/overview.py:162
 msgid "New in the catalogue"
@@ -2943,9 +2919,6 @@ msgstr "Conecta primero un FM-1."
 msgid "firmware unknown"
 msgstr "firmware desconocido"
 
-#: fm1companion/ui/overview.py:242
-msgid "No devices yet. Connect an FM-1."
-msgstr "Aún no hay dispositivos. Conecta un FM-1."
 
 #: fm1companion/ui/overview.py:257
 msgid "No backup of this device yet. <b>Best make one now.</b>"

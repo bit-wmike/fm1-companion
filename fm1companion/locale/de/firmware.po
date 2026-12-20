@@ -18,9 +18,6 @@ msgstr "Installationsplan"
 msgid "Intermediate step: install original V15"
 msgstr "Zwischenschritt: Original-V15 aufspielen"
 
-#: fm1companion/ui/firmware_page.py:192 fm1companion/ui/firmware_page.py:257
-msgid "Make a backup first (recommended)"
-msgstr "Vorher ein Backup machen (empfohlen)"
 
 #: fm1companion/ui/firmware_page.py:200
 msgid "Dry run only: check everything, write nothing"
@@ -47,13 +44,7 @@ msgstr "Probelauf starten"
 msgid "Mandatory: according to the catalog, this firmware is only installed from the original V15."
 msgstr "Pflicht: Diese Firmware wird laut Katalog nur von der Original-V15 aus installiert."
 
-#: fm1companion/ui/firmware_page.py:255
-msgid "Make a backup first (mandatory when switching with V16)"
-msgstr "Vorher ein Backup machen (Pflicht beim Wechsel mit V16)"
 
-#: fm1companion/ui/firmware_page.py:261
-msgid "Without backup: you have to confirm this explicitly below."
-msgstr "Ohne Backup: Das musst du unten ausdrücklich bestätigen."
 
 #: fm1companion/ui/firmware_page.py:262
 msgid "Backup: the app cannot make a backup of the running firmware (no editor protocol). Back up important projects first with the firmware's own tool."
@@ -463,9 +454,6 @@ msgstr "Melodee ab 1.6: die Ressourcen-Datei (Schrift, Werkssounds, Bluetooth-Pr
 msgid "Back to the original …"
 msgstr "Zurück zum Original …"
 
-#: fm1companion/ui/firmware_page.py:831
-msgid "Install M-VAVE's original firmware V15 or V16 (the checksum is always checked)"
-msgstr "M-VAVEs Original-Firmware V15 oder V16 aufspielen (Prüfsumme wird immer kontrolliert)"
 
 #: fm1companion/ui/firmware_page.py:899
 #, python-brace-format
@@ -612,17 +600,8 @@ msgstr "Eigene Firmware-Datei"
 msgid "On to the plan"
 msgstr "Weiter zum Plan"
 
-#: fm1companion/ui/firmware_page.py:1116
-msgid "Back to the original"
-msgstr "Zurück zum Original"
 
-#: fm1companion/ui/firmware_page.py:1126
-msgid "Original firmware V15 (recommended)"
-msgstr "Original-Firmware V15 (empfohlen)"
 
-#: fm1companion/ui/firmware_page.py:1127
-msgid "Original firmware V16 (experimental – only with a backup)"
-msgstr "Original-Firmware V16 (experimentell – nur mit Backup)"
 
 #: fm1companion/ui/firmware_page.py:1147
 msgid "Way back from V16"
@@ -3149,8 +3128,6 @@ msgstr "Original-V15 herunterladen"
 msgid "The original V15 is on this computer now ({file}, checksum checked) – NOT installed. A firmware switch no longer needs internet for it."
 msgstr "Die Original-V15 liegt jetzt auf diesem Computer ({file}, Prüfsumme geprüft) – NICHT installiert. Ein Firmware-Wechsel braucht dafür kein Internet mehr."
 
-msgid "<b>V15</b> is the usual way back: the community's installers know it, and almost all community firmwares are installed from it. <b>V16</b> (October 2026) is M-VAVE's newest version with eight voices and 64-step patterns. M-VAVE occasionally replaces the V16 file on the server – if the checksum does not match, the app installs nothing.<br><br>Afterwards, on the FM-1, run <i>System &gt; Reset Patches</i> once if presets look garbled."
-msgstr "<b>V15</b> ist der übliche Rückweg: Die Installer der Community kennen sie, und fast alle Community-Firmwares werden von ihr aus installiert. <b>V16</b> (Oktober 2026) ist M-VAVEs neueste Version mit acht Stimmen und 64-Schritt-Patterns. M-VAVE tauscht die V16-Datei auf dem Server gelegentlich aus – stimmt die Prüfsumme nicht, installiert die App nichts.<br><br>Danach am FM-1 einmal <i>System &gt; Reset Patches</i> ausführen, falls Presets verstümmelt aussehen."
 
 msgid "before anything was sent"
 msgstr "bevor etwas gesendet wurde"
@@ -3394,6 +3371,9 @@ msgstr "alles andere auf einem neueren FM-1 (Logo auf der Vorderseite, Flash UC2
 
 msgid "This app has not installed this firmware on a newer FM-1 yet."
 msgstr "Diese App hat diese Firmware noch nicht auf einem neueren FM-1 installiert."
+
+msgid "The way back with one dialog: a whole-flash backup, SLOOP 3, a Felucca-family firmware or the original V15 – each with its route (the same as Device › Back to …)"
+msgstr "Der Rückweg in einem Dialog: eine Komplettsicherung des Flash, SLOOP 3, eine Firmware der Felucca-Familie oder die Original-V15 – jeweils mit seinem Weg (dasselbe wie Gerät › Zurück zu …)"
 
 msgid "SAMPLER kit {n}"
 msgstr "SAMPLER-Kit {n}"

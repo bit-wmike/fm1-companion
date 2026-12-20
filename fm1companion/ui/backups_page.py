@@ -17,7 +17,7 @@ from PyQt6.QtWidgets import (QCheckBox, QFileDialog, QFormLayout, QGroupBox, QHB
 
 from .. import autobackup as AB, backup, config, projects
 from ..i18n import N_, _, ngettext, pgettext
-from .common import confirm, fmt_date, fmt_size, fw_label, heading, icon, run_job, show_error
+from .common import confirm, fmt_date, fmt_size, fw_label, heading, icon, more_button, run_job, show_error
 from .responsive import reflow
 
 SORT = Qt.ItemDataRole.UserRole + 7
@@ -545,14 +545,12 @@ class BackupsPage(QWidget):
                   btn(("document-preview", "system-search"), _("View content …"), self._browse,
                       _("Opens the backup in the tab “Browse & Compare”: view projects, presets, settings, "
                       "compare with another state, restore single parts (also double-click)")),
-                  btn(("document-revert", "edit-undo"), _("Restore everything …"), self._restore),
-                  btn(("folder-music",), _("Extract projects"), self._extract)):
+                  btn(("document-revert", "edit-undo"), _("Restore everything …"), self._restore)):
             row.addWidget(b)
-        row.addStretch(1)
-        lay.addLayout(row)
-        reflow(row)                                      # button rows wrap at half the screen width
-        row2 = QHBoxLayout()
-        for b in (btn(("document-edit",), pgettext("backup", "Note"), self._note),
+        # the rarely used ones in “More” (refinement review: 11 buttons were in two rows)
+        more = []
+        for b in (btn(("folder-music",), _("Extract projects"), self._extract),
+                  btn(("document-edit",), pgettext("backup", "Note"), self._note),
                   btn(("tag", "bookmark-new"), _("Labels"), self._labels, _("e.g. “before firmware change”, “live set October”")),
                   btn(("pin", "window-pin", "emblem-favorite"), _("Pin"), self._pin,
                       _("Pinned backups are never deleted automatically")),
@@ -561,12 +559,14 @@ class BackupsPage(QWidget):
                         "backup")),
                   btn(("document-export", "document-save-as"), _("As .s3b …"), self._export_s3b,
                       _("Save a SLOOP 3 backup as the SLOOP 3 editor's own file (.s3b: the project and your sounds)")),
-                  btn(("edit-delete",), _("Delete"), self._delete)):
-            row2.addWidget(b)
-        row2.addStretch(1)
-        row2.addWidget(btn(("folder-open",), _("Open folder"), self._open_folder))
-        lay.addLayout(row2)
-        reflow(row2)
+                  btn(("folder-open",), _("Open folder"), self._open_folder)):
+            more.append(b)
+        self.b_delete = btn(("edit-delete",), _("Delete"), self._delete)
+        self.b_more = more_button(*more, None, self.b_delete)
+        row.addWidget(self.b_more)
+        row.addStretch(1)
+        lay.addLayout(row)
+        reflow(row)                                      # button rows wrap at half the screen width
         lay.addWidget(self._flash_box())
         lay.addWidget(self._auto_box())
         ctx.changed.connect(self.refresh)
@@ -1180,19 +1180,21 @@ class BackupsPage(QWidget):
         from .flash_tools import import_tip
         b.setToolTip(import_tip())
         b.clicked.connect(self._flash_import)
-        row.addWidget(b)
+        more = [b]
         b = QPushButton(icon("folder-open"), _("Show in folder"))
         b.clicked.connect(self._flash_show)
-        row.addWidget(b)
+        more.append(b)
         b = QPushButton(icon("audio-x-wav", "audio-x-generic"), _("Samples to the library"))
         b.setToolTip(_("Take SLOOP 3's samples USR1–USR4 out of the selected flash backup, as WAV files into the "
                        "sample library. Nothing is sent to an FM-1."))
         b.clicked.connect(self._flash_samples)
-        row.addWidget(b)
+        more.append(b)
         b = QPushButton(icon("document-open"), _("Samples from a file …"))
         b.setToolTip(_("The same from a flash copy M-Flasher saved (a .bin of the whole flash)"))
         b.clicked.connect(self._flash_samples_file)
-        row.addWidget(b)
+        more.append(b)
+        self.flash_more = more_button(*more)
+        row.addWidget(self.flash_more)
         row.addStretch(1)
         v.addLayout(row)
         reflow(row)

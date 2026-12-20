@@ -165,8 +165,8 @@ def flow():
     check(visible_in(ov.bk_card, scroll.viewport()), "\"Backup\" card visible at 1280×720 without scrolling")
     check(visible_in(ov.up_card, scroll.viewport()) and visible_in(ov.dev_card, scroll.viewport()),
           "\"Device\" and \"Firmware & Updates\" visible at 1280×720 without scrolling")
-    check(set(ov.quick_buttons) == {"Backup jetzt", "Editor öffnen", "Firmware prüfen", "Presets sichern"},
-          "quick access: four real actions")
+    check(not hasattr(ov, "quick_buttons") and not hasattr(ov, "others"),
+          "no quick-access or known-devices card: each action has one place (toolbar, cards, Devices page)")
     check(w.nav.verticalScrollBar().maximum() == 0, "sidebar fits at 720p without scrolling")
     check("voller Zugriff" in ov.lbl["Verbindung"].text(), f"Overview uses status_text ({ov.lbl['Verbindung'].text()})")
 
@@ -233,7 +233,7 @@ def flow():
                                 confirmations=["no_backup"])
         p.steps = [planner.Step("install", "Test aufspielen", "mittel", "schreibt", writes=True)]
         return p
-    d = PlanDialog(w, plan_fn, "Test", False, None)
+    d = PlanDialog(w, plan_fn, "Test", None)
     d.show()
     wait(200)
     check(d.minimumWidth() >= 820 and d.minimumHeight() >= 680, f"plan dialog ≥ 820×680 ({d.minimumWidth()}×{d.minimumHeight()})")

@@ -15,8 +15,8 @@ Whether there is an update for your FM-1 is also shown on the [Overview](app://p
 
 ## How to switch
 
-1. **Make a backup** (Ctrl+B). Before every update the app also makes one by itself (can be switched off in the
-   settings) and remembers which firmware it belongs to.
+1. **Make a backup** (Ctrl+B). Before every update the app also makes one by itself (always, it cannot be
+   switched off) and remembers which firmware it belongs to.
 2. In [Firmware+ › Install & Versions](app://page/firmware) choose the firmware and version, then *Install on active
    FM-1*.
 3. **Do not disconnect power or USB** until the app reports “done”. Close other programs that send MIDI.

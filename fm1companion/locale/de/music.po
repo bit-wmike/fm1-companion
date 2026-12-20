@@ -3066,9 +3066,6 @@ msgstr "Ausgleich:"
 msgid "Bar:"
 msgstr "Takt:"
 
-#: fm1companion/ui/recorder_page.py:130
-msgid "Duration:"
-msgstr "Dauer:"
 
 #: fm1companion/ui/recorder_page.py:133
 msgid "Level:"

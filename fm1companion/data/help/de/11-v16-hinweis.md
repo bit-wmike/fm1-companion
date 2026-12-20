@@ -29,7 +29,7 @@ Die App sagt bei jeder Aussage, woher sie kommt:
 
 ## So läuft es in der App
 
-* **Hin:** [Firmware+ › Installieren & Versionen](app://page/firmware) › „Zurück zum Original …“ › V16. Der Plan zeigt: Backup → Original-V15
+* **Hin:** [Firmware+ › Installieren & Versionen](app://page/firmware) › „Original-Firmware V16“ in der Liste › Installieren. Der Plan zeigt: Backup → Original-V15
   → V16 → Kennung prüfen. Während das FM-1 schreibt, steht dort rot **„Jetzt nicht abstecken“**, Abbrechen ist dann
   gesperrt. Am Ende sagt die App, was sie geprüft hat (Prüfsumme, Kennung `FM-1_016`) und was nicht (jedes Byte –
   das geht nur mit einem Dump).

@@ -20,10 +20,10 @@ Back to the [README](../README.md).
 
 ### Overview
 
-![Overview page: the connected FM-1 with name, firmware and version, a backup card, firmware updates and quick-access buttons](screenshots/overview.png)
+![Overview page: the connected FM-1 with name, firmware and version, a backup card and firmware updates](screenshots/overview.png)
 
 The first page after the start. It shows which FM-1 is connected, which firmware runs on it, whether there is a
-backup, and offers the things you need most often as buttons. The list on the left is the whole app: every section
+backup and whether there is a newer firmware. The list on the left is the whole app: every section
 is one click away.
 
 ### Devices
@@ -36,10 +36,11 @@ simulated FM-1 of demo mode.)
 
 ### The Device menu
 
-![The opened Device menu: back up now, reconnect, rename, download mode, install or remove m-bootloader, install SLOOP 3, Back to](screenshots/device-menu.png)
+![The opened Device menu: back up now, reconnect, rename, which FM-1 is this, FM-1 status, Back to](screenshots/device-menu.png)
 
-Everything that concerns the connected FM-1 is also in the **Device** menu: a backup with Ctrl+B, reconnecting, and
-– new in 2.7.0 – the actions of the bundled tools (download mode, m-bootloader, SLOOP 3, "Back to …").
+Everything that concerns the connected FM-1 is also in the **Device** menu: a backup with Ctrl+B, reconnecting,
+renaming and "Back to …". The expert actions of the bundled tools (download mode, m-bootloader, SLOOP 3) are on
+Recovery › Tools, and the command search (Ctrl+K) finds them too.
 
 ### Command search (Ctrl+K)
 
@@ -118,7 +119,7 @@ in Audacity or taken into the sample library. The signal in the picture is demo 
 
 ### Backups › List
 
-![Backups page: a list of three backups with date, firmware and content, buttons for restore and export, and below it the list of whole-flash backups](screenshots/backups.png)
+![Backups page: a list of three backups with date, firmware and content, buttons for backing up, viewing and restoring, a More menu, and below it the list of whole-flash backups](screenshots/backups.png)
 
 Every backup of the active FM-1 with date, firmware and content; "Back up now" makes a new one, and the app can make
 one automatically when you plug the FM-1 in. Below: **flash backups**, copies of the FM-1's whole memory chip made
@@ -161,7 +162,8 @@ do with it – install, back up, edit, simulate.
 ![Install and Versions: a list of built-in firmwares on the left, the versions of Melodee with the installed one marked, and install buttons](screenshots/firmware-install.png)
 
 Choose a firmware and a version, then "Install on active FM-1". The installed version is marked. From here you
-also go back to M-VAVE's original firmware. (The version list in the picture is demo mode's.)
+also go back ("Back to the original …", the same dialog as Device › Back to …); the rarer actions are under
+"More". (The version list in the picture is demo mode's.)
 
 ### The installation plan
 

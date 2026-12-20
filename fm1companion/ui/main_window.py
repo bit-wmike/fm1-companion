@@ -537,23 +537,28 @@ class MainWindow(QMainWindow):
                     "swapping units at the same USB port)"))
         self._act(g, _("FM-1 status"), lambda: self.go("fm1"), None, ("audio-card",))
         g.addSeparator()
-        self._act(g, _("Into download mode"), self._download_mode, None, ("go-down",),
-                  _("USB download mode through M-Flasher (writes nothing); the app sends the FM-1 there only when it "
-                    "recognised it, otherwise it tells you how"))
-        self._act(g, _("Restart the FM-1 (leave download mode)"), self._leave_download_mode, None,
-                  ("view-refresh", "system-reboot"), _("M-Flasher starts the FM-1's firmware again (writes nothing)"))
-        self._act(g, _("Install m-bootloader …"), self._install_mboot, None, ("system-software-install",),
-                  _("Writes the bundled m-bootloader into the boot area – after a whole-flash backup and your "
-                    "confirmation (the same as on Recovery › Tools)"))
-        self._act(g, _("Remove m-bootloader …"), self._remove_mboot, None, ("edit-undo",),
-                  _("Puts back V15's boot area on an earlier unit – after a whole-flash backup and your confirmation "
-                    "(the same as on Recovery › Tools)"))
-        self._act(g, _("Install SLOOP 3 (MIDI MODE) …"), self._install_sloop3, None, ("system-software-install",),
-                  _("Writes the bundled SLOOP 3 through m-bootloader's MIDI MODE – after a whole-flash backup and "
-                    "your confirmation (the same as on Recovery › Tools)"))
-        self._act(g, _("Check SLOOP 3 in the flash …"), self._check_sloop3, None, ("view-refresh",),
-                  _("Compares the flash with what the app's last SLOOP 3 install on this FM-1 wrote – nothing is "
-                    "written (the same as on Recovery › Tools)"))
+        # the expert tools (download mode, m-bootloader, SLOOP 3 install) live on Recovery › Tools; they stay
+        # findable in the command search (Ctrl+K) but no longer crowd the Device menu
+        for title, slot, ic, tip in (
+                (_("Into download mode"), self._download_mode, "go-down",
+                 _("USB download mode through M-Flasher (writes nothing); the app sends the FM-1 there only when it "
+                   "recognised it, otherwise it tells you how")),
+                (_("Restart the FM-1 (leave download mode)"), self._leave_download_mode, "view-refresh",
+                 _("M-Flasher starts the FM-1's firmware again (writes nothing)")),
+                (_("Install m-bootloader …"), self._install_mboot, "system-software-install",
+                 _("Writes the bundled m-bootloader into the boot area – after a whole-flash backup and your "
+                   "confirmation (the same as on Recovery › Tools)")),
+                (_("Remove m-bootloader …"), self._remove_mboot, "edit-undo",
+                 _("Puts back V15's boot area on an earlier unit – after a whole-flash backup and your confirmation "
+                   "(the same as on Recovery › Tools)")),
+                (_("Install SLOOP 3 (MIDI MODE) …"), self._install_sloop3, "system-software-install",
+                 _("Writes the bundled SLOOP 3 through m-bootloader's MIDI MODE – after a whole-flash backup and "
+                   "your confirmation (the same as on Recovery › Tools)")),
+                (_("Check SLOOP 3 in the flash …"), self._check_sloop3, "view-refresh",
+                 _("Compares the flash with what the app's last SLOOP 3 install on this FM-1 wrote – nothing is "
+                   "written (the same as on Recovery › Tools)"))):
+            self.register_command(title.replace("…", "").strip(), slot, subtitle=_("Recovery › Tools") + " · " + tip,
+                                  icon_name=ic)
         self._act(g, _("Back to …"), self._way_back, None, ("edit-undo",),
                   _("The way back with one button: a whole-flash backup, SLOOP 3, a Felucca-family firmware or the "
                     "original V15 – each with its route and its own questions"))

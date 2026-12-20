@@ -2942,9 +2942,6 @@ msgstr "Compensación:"
 msgid "Bar:"
 msgstr "Compás:"
 
-#: fm1companion/ui/recorder_page.py:130
-msgid "Duration:"
-msgstr "Duración:"
 
 #: fm1companion/ui/recorder_page.py:133 fm1companion/ui/sample_recorder.py:80
 msgid "Level:"

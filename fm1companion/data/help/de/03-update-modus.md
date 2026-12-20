@@ -90,7 +90,7 @@ gesucht hat.
   dann wird das FM-1 neu gestartet. Hat das Schreiben begonnen, lässt es sich nicht mehr abbrechen – dann das FM-1
   nicht abstecken; auch wenn die App geschlossen wird oder abstürzt, schreibt M-Flasher zu Ende, und beim nächsten Start sagt die App, was passiert ist, und fragt, was geschehen soll. Eine Kopie mit anderen Werksdaten (Kalibrierung, Bluetooth-Adresse) als das Gerät wird abgelehnt. Geht etwas schief, bleibt das FM-1 im Download-Modus, und die eben gemachte Sicherung geht auf
   demselben Weg zurück.
-* **In den Download-Modus / FM-1 neu starten** (Rettung › Werkzeuge und das Menü Gerät): dasselbe Umschalten für
+* **In den Download-Modus / FM-1 neu starten** (Rettung › Werkzeuge, oder Strg+K): dasselbe Umschalten für
   sich allein, ohne etwas zu lesen – von der App nur an ein FM-1, das sie selbst an seinem USB-Anschluss erkannt hat,
   sonst sagt sie dir, wie. „FM-1 neu starten“ startet die Firmware aus dem Download-Modus wieder. Beides schreibt
   nichts.
@@ -118,7 +118,7 @@ gesucht hat.
   der App – gegen ihre `.json` geprüft, abgelegt beim Gerät, dessen Unit-ID die `.json` nennt (das Abbild selbst
   enthält sie nicht; ist kein Profil als dieses Gerät bekannt, wählst du eines, geraten wird nichts). Eine
   importierte Kopie mit intaktem Boot-Bereich von vor m-bootloader ist der Rückweg, den die App auf einem neueren Gerät
-  anbietet. m-bootloader installieren und entfernen stehen auch im Menü **Gerät**.
+  anbietet. m-bootloader installieren und entfernen findet auch die Befehlssuche (Strg+K).
 * **Warum der Original-Boot-Bereich wichtig ist:** Viele Firmwares der Felucca-Familie lehnen die Original-V15 ab,
   wenn der Boot-Bereich nicht der der V15 ist („FAILED -5“ auf dem FM-1, CHECK HEAD). Weiß die App, dass dein FM-1
   m-bootloader oder den Boot-Bereich von FM1 Open hat (aus einer Flash-Sicherung, von M-Flasher, von m-bootloader
@@ -150,7 +150,7 @@ gesucht hat.
   Klänge und Einstellungen dieser Firmware; der Rückweg ist die eben gemachte Sicherung). Für die Original-V15, den
   Boot-Bereich von FM1 Open und ein Update derselben Firmware gelten die üblichen Regeln; auf einem neueren Gerät muss
   das Ziel eines sein, das die Hardware-Regel durchlässt.
-* **SLOOP 3 installieren (MIDI MODE)** (Rettung › Werkzeuge, Menü Gerät, Firmware+ › SLOOP 3): Die App schreibt das
+* **SLOOP 3 installieren (MIDI MODE)** (Rettung › Werkzeuge, Firmware+ › SLOOP 3, oder Strg+K): Die App schreibt das
   mitgebrachte SLOOP 3 3.4.0 über den MIDI MODE von m-bootloader – offline, das Paket genau so gebaut, wie es die
   Installer-Seite des Autors baut. Nur wenn m-bootloader im MIDI MODE mit der Unit-ID dieses Geräts antwortet; zuerst
   wird dort der ganze Flash zweimal gelesen (jedes Lesen mit der eigenen Prüfsumme des Chips geprüft), dann die

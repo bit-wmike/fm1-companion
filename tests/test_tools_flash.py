@@ -1210,13 +1210,3 @@ def test_hw10_download_mode_on_purpose_is_not_the_emergency(env, monkeypatch):
     assert FJ.intended_download_mode("9-9") == "guide"
     FJ.INTENDED.clear()
     FJ.GUIDE_SHOWN.clear()
-
-
-def test_hw11_known_devices_say_last_seen_with_a_date():
-    from types import SimpleNamespace as NS
-    from fm1companion.ui.overview import known_firmware_text
-    from fm1companion.ui.device import last_firmware_text
-    import time as _t
-    p = NS(firmware="skiff", firmware_version="v2.7", last_seen=_t.mktime((2026, 11, 19, 12, 0, 0, 0, 0, -1)))
-    live, other = known_firmware_text(p, live=True), known_firmware_text(p, live=False)
-    assert live == last_firmware_text(p) and other != live and last_firmware_text(p) in other and "19.11.2026" in other

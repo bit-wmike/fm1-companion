@@ -8,7 +8,7 @@
 * Settings: the tool check choice (daily / weekly / only at start / never), saved in config.json, disabled while
   the firmware check switch is off;
 * "Into download mode", "Restart the FM-1", "Install m-bootloader", "Remove m-bootloader (original boot area)"
-  (Recovery › Tools, the first two also in the Device menu) with the fake M-Flasher;
+  (Recovery › Tools, all four also in the command search) with the fake M-Flasher;
 * "Back up the whole flash" (Recovery › Tools) and "Write back …" (Backups › Flash backups) with the fake
   M-Flasher (tests/fake_mflasher.py, synthetic ids): the copy is listed, the write-back asks the danger question,
   answers M-Flasher's "yes" only on a match, and an image of another unit is refused with nothing written.
@@ -318,12 +318,14 @@ def boot_flow(card, state, uid, asked):
           "the download-mode and m-bootloader buttons are there")
     names = [a.text().replace("&", "") for m in w.menuBar().findChildren(type(w.menuBar().actions()[0].menu()))
              for a in m.actions()]
-    check("m-bootloader installieren …" in names and "m-bootloader entfernen …" in names,
-          "Device menu: install and remove m-bootloader (hardware run 2026-11-21)")
+    cmds = [c["title"] for c in w.commands]
+    check("m-bootloader installieren …" not in names and "m-bootloader installieren" in cmds
+          and "m-bootloader entfernen" in cmds,
+          "install and remove m-bootloader: in the command search, no longer in the Device menu (refinement review)")
     check(hasattr(card, "b_import") and hasattr(w.backups, "flash_import_btn"),
           "Import a flash backup: on the Tools card and on Backups › Flash backups")
-    check("In den Download-Modus" in names and any(n.startswith("FM-1 neu starten") for n in names),
-          f"Device menu: into download mode and restart ({[n for n in names if 'Download' in n or 'neu' in n]})")
+    check("In den Download-Modus" in cmds and any(n.startswith("FM-1 neu starten") for n in cmds),
+          f"command search: into download mode and restart ({[n for n in cmds if 'Download' in n or 'neu' in n]})")
     card.b_dl.click()
     st_ = json.loads(state.read_text())
     check(st_["mode"] == "download" and "/dev/sg1" in card.note.text(), "Into download mode: the unit is there")
@@ -372,7 +374,8 @@ def step4_flow(card, state, uid, asked):
     names = [a.text().replace("&", "") for m in w.menuBar().findChildren(type(w.menuBar().actions()[0].menu()))
              for a in m.actions()]
     check(card.b_sloop3.isEnabled() and card.b_back.isEnabled() and "Zurück zu …" in names and
-          "SLOOP 3 installieren (MIDI MODE) …" in names, "Tools card and Device menu: Install SLOOP 3, Back to …")
+          "SLOOP 3 installieren (MIDI MODE)" in [c["title"] for c in w.commands],
+          "Tools card: Install SLOOP 3; Device menu: Back to …; command search: Install SLOOP 3")
     asked.clear()
     card.b_mboot.click()                                       # (m-bootloader again)
     check(prof.boot_area.get("kind") == bootarea.MBOOT, "m-bootloader is on the unit again")

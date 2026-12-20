@@ -412,11 +412,7 @@ msgstr "— bitte auswählen —"
 msgid "Everything on the FM-1 since that day – firmware, bootloader, projects, sounds, settings – goes back to the state of the image."
 msgstr "Alles auf dem FM-1 seit jenem Tag – Firmware, Bootloader, Projekte, Sounds, Einstellungen – geht auf den Stand des Abbilds zurück."
 
-msgid "last seen: {firmware} ({date})"
-msgstr "zuletzt gesehen: {firmware} ({date})"
 
-msgid "last seen: {firmware}"
-msgstr "zuletzt gesehen: {firmware}"
 
 msgid "the app asked you to put it there (with the keys or m-bootloader's menu)"
 msgstr "die App hat dich gebeten, es dorthin zu bringen (mit den Tasten oder dem Menü von m-bootloader)"
@@ -1348,3 +1344,6 @@ msgstr "Nicht geprüft – an das FM-1 wurde nichts geschickt. Die Prüfung läs
 
 msgid "Compares the flash with what the app's last SLOOP 3 install on this FM-1 wrote: one read in download mode once SLOOP 3 runs – nothing is written."
 msgstr "Vergleicht den Flash mit dem, was die letzte SLOOP-3-Installation der App auf diesem FM-1 geschrieben hat: ein Lesen im Download-Modus, sobald SLOOP 3 läuft – es wird nichts geschrieben."
+
+msgid "Afterwards, on the FM-1, run System > Reset Patches once if presets look garbled."
+msgstr "Danach am FM-1 einmal System > Reset Patches ausführen, falls Presets verstümmelt aussehen."

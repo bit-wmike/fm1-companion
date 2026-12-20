@@ -89,8 +89,6 @@ class SettingsDialog(QDialog):
                                       "version is only shown – the app never installs it by itself."))
         self.check.toggled.connect(self.tools_check.setEnabled)
         self.tools_check.setEnabled(s.check_on_start)
-        self.autobk = QCheckBox(_("back up automatically before every update"))
-        self.autobk.setChecked(s.auto_backup_before_update)
         self.keep = QSpinBox()
         self.keep.setRange(0, 500)
         self.keep.setSpecialValueText(_("keep all"))
@@ -99,7 +97,6 @@ class SettingsDialog(QDialog):
         f.addRow(_("Update channel:"), self.channel)
         f.addRow("", self.check)
         f.addRow(_("Look for new versions of the bundled tools:"), self.tools_check)
-        f.addRow("", self.autobk)
         f.addRow(_("Keep automatic backups:"), self.keep)
         self.careful = QComboBox()
         self.careful.addItem(_("automatic (when the FM-1 is connected through a USB hub)"), "auto")
@@ -276,7 +273,6 @@ class SettingsDialog(QDialog):
         self.channel.setCurrentIndex(max(0, self.channel.findData(d.channel)))
         self.check.setChecked(d.check_on_start)
         self.tools_check.setCurrentIndex(max(0, self.tools_check.findData(d.tools_check)))
-        self.autobk.setChecked(d.auto_backup_before_update)
         self.keep.setValue(d.keep_backups)
         self.careful.setCurrentIndex(max(0, self.careful.findData(d.careful_usb)))
         self.language.setCurrentIndex(max(0, self.language.findData(i18n.SYSTEM)))
@@ -463,7 +459,6 @@ class SettingsDialog(QDialog):
         s.channel = self.channel.currentData()
         s.check_on_start = self.check.isChecked()
         s.tools_check = self.tools_check.currentData() or "daily"
-        s.auto_backup_before_update = self.autobk.isChecked()
         s.keep_backups = self.keep.value()
         s.careful_usb = self.careful.currentData() or "auto"
         s.theme = self.theme.currentData()

@@ -29,7 +29,7 @@ For every statement, the app says where it comes from:
 
 ## How it works in the app
 
-* **There:** [Firmware+ › Install & Versions](app://page/firmware) › “Back to the original …” › V16. The plan shows: backup → original V15
+* **There:** [Firmware+ › Install & Versions](app://page/firmware) › “Original firmware V16” in the list › Install. The plan shows: backup → original V15
   → V16 → check identity. While the FM-1 is writing, it shows in red **“Do not unplug and do not switch off now.”**, and cancelling is then
   locked. At the end the app says what it has checked (checksum, identity `FM-1_016`) and what it has not (every byte –
   that is only possible with a dump).
