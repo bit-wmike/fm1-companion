@@ -262,14 +262,8 @@ class CardDelegate(QStyledItemDelegate):
         p.drawText(QRect(x, y, maxx - x, sm.height()), Qt.AlignmentFlag.AlignLeft,
                    sm.elidedText(by, Qt.TextElideMode.ElideRight, maxx - x))
         y += sm.height() + 3
-        if e.section != "own" and e.description and not catmod.is_app_description(e):
-            ital = QFont(small)
-            ital.setItalic(True)
-            p.setFont(ital)
-            p.drawText(QRect(x, y, maxx - x, sm.height()), Qt.AlignmentFlag.AlignLeft,
-                       QFontMetrics(ital).elidedText(_(EN_LABEL) + ":", Qt.TextElideMode.ElideRight, maxx - x))
-            p.setFont(small)
-            y += sm.height() + 1
+        # (no “Author's description:” line on the cards any more – the tooltip and the detail view still say it;
+        # refinement review)
         p.setPen(pal.color(QPalette.ColorRole.Text))
         desc_rect = QRect(x, y, maxx - x, sm.height() * 2 + 2)
         lines = _two_lines(catmod.description_text(e), sm, maxx - x)
@@ -392,13 +386,18 @@ class DetailView(QWidget):
                                 _("runs on the computer – nothing is written to the FM-1")))
         if e.editor_url:
             acts.addWidget(_btn(_("Open online editor"), ("document-edit", "audio-midi"), self.page.editor))
+        # one of the two, never both (refinement review): a firmware the app can install is added to “my
+        # firmwares” (and followed in the News); one it cannot (built in, author's installer) can be remembered
+        addable = not (e.builtin or catmod.author_installer(e))
         self.b_add = _btn(_("Add to my firmwares"), ("list-add",), self.page.add_own,
-                          _("then also appears in the tab “Install & versions”"))
+                          _("then also appears in the tab “Install & versions”, and its news in the tab “News”"))
+        self.b_add.setVisible(addable)
         acts.addWidget(self.b_add)
         self.b_wish = QPushButton(icon("bookmark-new", "starred", "emblem-favorite"), _("Remember"))
         self.b_wish.setCheckable(True)
         self.b_wish.setChecked(e.key in self.page.model.wish)
         self.b_wish.toggled.connect(self.page.toggle_wish)
+        self.b_wish.setVisible(not addable)
         acts.addWidget(self.b_wish)
         more = QToolButton()
         more.setText(_("Links"))
@@ -673,6 +672,8 @@ class DiscoverPage(QWidget):
         lay.addLayout(top)
 
         self.tabs = QTabWidget()
+        self.tabs.setObjectName("PageTabs")     # page-level tabs: one look everywhere (tabbed.py; refinement review)
+        self.tabs.setDocumentMode(True)
         lay.addWidget(self.tabs, 1)
         # ---- Store
         store = QWidget()
@@ -704,32 +705,35 @@ class DiscoverPage(QWidget):
         value_names = {"offen": pgettext("license", "open"),  # i18n: ignore
                        "geschlossen": pgettext("license", "closed"),  # i18n: ignore
                        "stabil": _("stable"), "Beta": _("Beta")}  # i18n: ignore
+        # one “Filter” menu instead of nine controls (refinement review): the quick filters on top, the lists below
+        self.b_filter = QToolButton()
+        self.b_filter.setIcon(icon("view-filter", "filter"))
+        self.b_filter.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
+        self.b_filter.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+        fm = QMenu(self.b_filter)
+        fm.setToolTipsVisible(True)
+        self.chips = {}
+        for key, text, tip in CHIPS:
+            c = fm.addAction(text)
+            c.setCheckable(True)
+            c.setToolTip(tip)
+            c.toggled.connect(self.apply_filter)
+            self.chips[key] = c
+        fm.addSeparator()
         for key, title, values in (("cat", _("Category"), catmod.CATEGORIES), ("lin", _("Based on"), catmod.LINEAGES),
                                    ("lic", _("License"), ["offen", "geschlossen"]),  # i18n: ignore
                                    ("status", pgettext("release state", "Status"), ["stabil", "Beta"])):  # i18n: ignore
-            b = QToolButton()
-            b.setText(title)
-            b.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
-            mm = QMenu(b)
+            mm = fm.addMenu(title)
             self.menus[key] = set()
             for v in values:
                 a = QAction(value_names.get(v) or catmod.category_name(catmod.lineage_name(v)), mm)
                 a.setCheckable(True)
                 a.toggled.connect(lambda on, k=key, val=v: self._menu_toggled(k, val, on))
                 mm.addAction(a)
-            b.setMenu(mm)
-            self.menu_buttons[key] = (b, title)
-            frow.addWidget(b)
-        self.chips = {}
-        for key, text, tip in CHIPS:
-            c = QPushButton(text)
-            c.setCheckable(True)
-            c.setToolTip(tip)
-            c.setStyleSheet("QPushButton{border-radius:11px;padding:3px 10px;}"
-                            "QPushButton:checked{background:palette(highlight);color:palette(highlighted-text);}")
-            c.toggled.connect(self.apply_filter)
-            self.chips[key] = c
-            frow.addWidget(c)
+            self.menu_buttons[key] = (mm, title)
+        self.b_filter.setMenu(fm)
+        frow.addWidget(self.b_filter)
+        self._filter_text()
         ic = icon("edit-clear-all", "edit-clear")
         b_reset = QPushButton(ic, "" if not ic.isNull() else _("Reset"))
         b_reset.setToolTip(_("Reset all filters"))
@@ -948,13 +952,18 @@ class DiscoverPage(QWidget):
     # ------------------------------------------------------------ Filter
     def _menu_toggled(self, key, val, on):
         (self.menus[key].add if on else self.menus[key].discard)(val)
-        b, title = self.menu_buttons[key]
-        b.setText(title + (f" ({len(self.menus[key])})" if self.menus[key] else ""))
+        mm, title = self.menu_buttons[key]
+        mm.setTitle(title + (f" ({len(self.menus[key])})" if self.menus[key] else ""))
         self.apply_filter()
 
+    def _filter_text(self):
+        """“Filter” or “Filter (3)” – how many filters are on"""
+        n = sum(len(v) for v in self.menus.values()) + sum(c.isChecked() for c in self.chips.values())
+        self.b_filter.setText(_("Filter") + (f" ({n})" if n else ""))
+
     def reset_filters(self):
-        for key, (b, _t) in self.menu_buttons.items():
-            for a in b.menu().actions():
+        for key, (mm, _t) in self.menu_buttons.items():
+            for a in mm.actions():
                 a.setChecked(False)
         for c in self.chips.values():
             c.setChecked(False)
@@ -1046,6 +1055,8 @@ class DiscoverPage(QWidget):
         return items
 
     def apply_filter(self):
+        if hasattr(self, "b_filter"):
+            self._filter_text()
         items = self.filtered()
         self.model.set_items(items)
         n = len(self.cat.entries)
@@ -1226,6 +1237,11 @@ class DiscoverPage(QWidget):
         L._from_entry(d, e)
         d.key = e.key if not any(s.key == e.key and s.builtin for s in firmware.catalog()) else L.unique_key(e.key)
         L.save(d, editing_key=e.key)
+        if e.key not in self.model.wish:                # followed in the News as well (one button, refinement review)
+            self.model.wish.add(e.key)
+            settings()["wishlist"] = sorted(self.model.wish)
+            config.save()
+            self.fill_news()
         self.detail.b_add.setText(_("In my firmwares ✓"))
         self._note(_("{name} is now in the tab “Install & versions”.").format(name=e.name))
 

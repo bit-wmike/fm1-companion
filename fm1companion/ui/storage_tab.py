@@ -8,7 +8,7 @@ from pathlib import Path
 from PyQt6.QtCore import Qt, QUrl
 from PyQt6.QtGui import QDesktopServices
 from PyQt6.QtWidgets import (QCheckBox, QDialog, QFormLayout, QGroupBox, QHBoxLayout, QInputDialog, QListWidget,
-                             QListWidgetItem, QPushButton, QSpinBox, QTreeWidget, QTreeWidgetItem, QVBoxLayout,
+                             QListWidgetItem, QPushButton, QTreeWidget, QTreeWidgetItem, QVBoxLayout,
                              QWidget)
 
 from .. import storage
@@ -59,27 +59,13 @@ class StorageTab(QWidget):
         self.auto.setChecked(bool(cfg.get("auto", True)))
         f.addRow(self.auto)
 
-        def spin(key, lo, hi, suffix, off_text):
-            s = QSpinBox()
-            s.setRange(lo, hi)
-            s.setSuffix(suffix)
-            s.setSpecialValueText(off_text)
-            s.setValue(int(cfg.get(key, storage.DEFAULTS[key])))
-            return s
-        never = _("never")
-        keep_all = _("keep all")
-        self.log_days = spin("log_days", 0, 3650, _(" days"), never)
-        self.cache_days = spin("cache_days", 0, 3650, _(" days"), never)
-        self.fw_keep = spin("firmware_keep", 0, 50, "", keep_all)
-        self.pk_keep = spin("packages_keep", 0, 50, "", keep_all)
-        self.ed_keep = spin("editor_keep", 0, 50, "", keep_all)
-        f.addRow(_("Delete older log parts after:"), self.log_days)
-        f.addRow(_("Delete catalog images, sample pack downloads and temporary files after:"), self.cache_days)
-        f.addRow(_("Downloaded versions to keep per firmware:"), self.fw_keep)
-        self.fw_keep.setToolTip(_("The newest versions stay, as well as the versions on your devices and the "
-                                  "package of an interrupted installation."))
-        f.addRow(_("Copies of installed packages to keep:"), self.pk_keep)
-        f.addRow(_("Editor versions to keep per firmware:"), self.ed_keep)
+        r = storage.RULES
+        self.rules = label(_("Removes log parts and temporary files (catalog images, sample pack downloads) older "
+                             "than {days} days, keeps the {packages} newest copies of installed packages and the "
+                             "{editors} newest editor versions per firmware. Downloaded firmware versions, "
+                             "your data and backups are never removed automatically.").format(
+                                 days=r["log_days"], packages=r["packages_keep"], editors=r["editor_keep"]), "muted")
+        f.addRow(self.rules)
         self.b_now = QPushButton(icon("edit-clear-all", "edit-clear"), _("Clean up now"))
         self.b_now.setToolTip(_("Applies the rules above right away."))
         self.b_now.clicked.connect(self.clean_now)
@@ -283,9 +269,7 @@ class StorageTab(QWidget):
         return d.deleted > 0
 
     def values(self) -> dict:
-        return {"auto": self.auto.isChecked(), "log_days": self.log_days.value(),
-                "cache_days": self.cache_days.value(), "firmware_keep": self.fw_keep.value(),
-                "packages_keep": self.pk_keep.value(), "editor_keep": self.ed_keep.value()}
+        return {"auto": self.auto.isChecked(), **storage.RULES}
 
     def apply(self):
         storage.settings().update(self.values())
@@ -294,9 +278,6 @@ class StorageTab(QWidget):
         """show the saved cleanup settings again (after “Reset settings of …”)"""
         cfg = {**storage.DEFAULTS, **storage.settings()}
         self.auto.setChecked(bool(cfg["auto"]))
-        for w, key in ((self.log_days, "log_days"), (self.cache_days, "cache_days"), (self.fw_keep, "firmware_keep"),
-                       (self.pk_keep, "packages_keep"), (self.ed_keep, "editor_keep")):
-            w.setValue(int(cfg[key]))
 
     def clean_now(self) -> bool:
         if storage.install_running():

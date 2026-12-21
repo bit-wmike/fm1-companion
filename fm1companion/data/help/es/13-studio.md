@@ -27,7 +27,7 @@ más abajo, en “Límites”.
    de la copia) o
    **Abrir el último estado del Studio**.
 2. **Tocar y pulir:** el FM-1 de la pantalla responde al ratón, al teclado del ordenador (fila inferior
-   Z S X D C …, fila superior Q 2 W 3 E …), a un teclado MIDI (opción “Entrada MIDI”) y, si quieres, a las teclas del
+   Y/Z S X D C …, fila superior Q 2 W 3 E …), a un teclado MIDI (opción “Entrada MIDI”) y, si quieres, a las teclas del
    FM-1 real. Controles: arrastrar, rueda del ratón o teclas de flecha. **Espacio** inicia/detiene. Cargas los proyectos (Melodee 1–32,
    Skiff A–D, JIANT FM: las secciones A–D de la canción actual, SLOOP: sus secciones A–D, KARMA: las partes A–D de la
    canción, FM1 Open 1–16) desde la lista de la derecha.

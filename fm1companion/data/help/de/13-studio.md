@@ -27,7 +27,7 @@ unten unter „Grenzen“.
    startet der Zwilling der Firmware des Backups; SLOOP- und KARMA-Backups auch im Format von SLOOPs Web-Editor) oder
    **Letzten Studio-Stand öffnen**.
 2. **Spielen und verfeinern:** Das FM-1 auf dem Bildschirm reagiert auf Maus, Rechner-Tastatur (untere Reihe
-   Z S X D C …, obere Q 2 W 3 E …), ein MIDI-Keyboard (Auswahl „MIDI-Eingang“) und auf Wunsch die Tasten des
+   Y/Z S X D C …, obere Q 2 W 3 E …), ein MIDI-Keyboard (Auswahl „MIDI-Eingang“) und auf Wunsch die Tasten des
    echten FM-1. Regler: ziehen, Mausrad oder Pfeiltasten. **Leertaste** startet/stoppt. Projekte (Melodee 1–32,
    Skiff A–D, JIANT FM: die Sections A–D des aktuellen Songs, SLOOP: seine Sections A–D, KARMA: die Teile A–D des
    Songs, FM1 Open 1–16) lädst du rechts in der

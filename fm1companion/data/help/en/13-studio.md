@@ -25,7 +25,7 @@ well; what differs for them (loop slots, a backup taken whole, no backup over US
    the twin of the backup's firmware starts; SLOOP and KARMA backups in the format of SLOOP's web editor too) or
    **Open last studio state**.
 2. **Play and refine:** the FM-1 on the screen responds to the mouse, the computer keyboard (bottom row
-   Z S X D C …, top row Q 2 W 3 E …), a MIDI keyboard (choice “MIDI input”) and, if you like, the keys of the
+   Y/Z S X D C …, top row Q 2 W 3 E …), a MIDI keyboard (choice “MIDI input”) and, if you like, the keys of the
    real FM-1. Controls: drag, mouse wheel or arrow keys. **Space** starts/stops. You load projects (Melodee 1–32,
    Skiff A–D, JIANT FM: the current song's sections A–D, SLOOP: its sections A–D, KARMA: the song's parts A–D, FM1 Open
    1–16) from the list on the right.

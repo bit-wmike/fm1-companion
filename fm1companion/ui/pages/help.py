@@ -9,7 +9,7 @@ from pathlib import Path
 from PyQt6.QtCore import Qt, QUrl
 from PyQt6.QtGui import QDesktopServices, QFont, QTextBlockFormat, QTextCharFormat, QTextCursor, QTextDocument
 from PyQt6.QtWidgets import (QHBoxLayout, QLabel, QLineEdit, QListWidget, QListWidgetItem, QPlainTextEdit,
-                             QPushButton, QSplitter, QTabWidget, QTextBrowser, QVBoxLayout, QWidget)
+                             QPushButton, QSplitter, QTextBrowser, QVBoxLayout, QWidget)
 
 from . import PageSpec, load_errors
 from ... import applog, diag
@@ -21,8 +21,10 @@ from ...i18n import _, ngettext
 HELP_ROOT = Path(__file__).resolve().parents[2] / "data" / "help"   # one folder per language: help/<lang>/
 HELP_FALLBACK = "en"                     # the source language: the complete set; translations may have fewer
 HELP_DIR = HELP_ROOT / HELP_FALLBACK     # (kept for code that expects the old name)
+# notes on single firmwares (versions, quirks): their own group at the end of the list
+FIRMWARE_NOTES = ("11-v16-hinweis", "14-melodee-1-6-0", "15-sloop3", "17-melodee-2")
 ACTIONS = {"syscheck": "open_syscheck", "shortcuts": "show_shortcuts", "wizard": "open_wizard",
-           "whatsnew": "open_whats_new", "report": "save_report", "palette": "open_palette", "about": "_about"}
+           "report": "save_report", "palette": "open_palette", "about": "_about"}
 
 
 def help_files(lang: str | None = None) -> list[Path]:
@@ -71,13 +73,9 @@ class HelpPage(QWidget):
         super().__init__()
         self.ctx, self.window = ctx, window
         lay = QVBoxLayout(self)
-        lay.addWidget(heading(_("Help"), _("Guides, answers and diagnostics – also offline.")))
-        self.tabs = QTabWidget()
-        lay.addWidget(self.tabs, 1)
-
-        # ---- Guides
-        g = QWidget()
-        gl = QHBoxLayout(g)
+        lay.addWidget(heading(_("Help"), _("Guides and answers – also offline.")))
+        gl = QHBoxLayout()
+        lay.addLayout(gl, 1)
         left = QVBoxLayout()
         self.search = QLineEdit()
         self.search.setPlaceholderText(_("Search the help …"))
@@ -86,6 +84,7 @@ class HelpPage(QWidget):
         left.addWidget(self.search)
         self.list = QListWidget()
         self.list.setMaximumWidth(260)
+        self.notes_header = None
         self.list.currentItemChanged.connect(lambda it, _p: self._show(it))
         left.addWidget(self.list, 1)
         self.hits = QLabel("")
@@ -96,34 +95,33 @@ class HelpPage(QWidget):
         self.browser.setOpenLinks(False)
         self.browser.anchorClicked.connect(self.link)
         gl.addWidget(self.browser, 1)
-        self.tabs.addTab(g, icon("help-contents"), _("Guides"))
-        self.topics = topics()
+        # the general guides first, then the notes on single firmwares under their own heading (refinement review)
+        allt = topics()
+        self.topics = [t for t in allt if t[0] not in FIRMWARE_NOTES] + [t for t in allt if t[0] in FIRMWARE_NOTES]
         for key, title, _md in self.topics:
-            it = QListWidgetItem(title)
+            if key in FIRMWARE_NOTES and self.notes_header is None:
+                self.notes_header = QListWidgetItem(_("Firmware notes"))
+                self.notes_header.setFlags(Qt.ItemFlag.NoItemFlags)
+                f = self.notes_header.font()
+                f.setBold(True)
+                self.notes_header.setFont(f)
+                self.list.addItem(self.notes_header)
+            it = QListWidgetItem(("    " if key in FIRMWARE_NOTES else "") + title)
             it.setData(Qt.ItemDataRole.UserRole, key)
             self.list.addItem(it)
-
-        # ---- Diagnostics
-        self.diag = DiagnoseView(window)
-        self.tabs.addTab(self.diag, icon("hwinfo"), _("Diagnostics"))
+        # (diagnostics: their own window together with the system check and the bug report – Help › Diagnostics)
         self.list.setCurrentRow(0)
 
     # ------------------------------------------------------------
     def open_with(self, topic: str = "", **kw):
         if topic == "diagnose":
-            self.tabs.setCurrentWidget(self.diag)
-            self.diag.refresh()
+            self.window.open_syscheck("app")
         elif topic:
             self.show_topic(topic)
-
-    def activate(self):
-        if self.tabs.currentWidget() is self.diag:
-            self.diag.refresh()
 
     def show_topic(self, key: str) -> bool:
         for i in range(self.list.count()):
             if self.list.item(i).data(Qt.ItemDataRole.UserRole) == key:
-                self.tabs.setCurrentIndex(0)
                 self.list.item(i).setHidden(False)
                 self.list.setCurrentRow(i)
                 return True
@@ -133,6 +131,8 @@ class HelpPage(QWidget):
         if it is None:
             return
         key = it.data(Qt.ItemDataRole.UserRole)
+        if key is None:                                  # the group heading
+            return
         text = next((md for k, _t, md in self.topics if k == key), "")
         self.browser.document().setMarkdown(text)
         style_document(self.browser.document())
@@ -148,13 +148,18 @@ class HelpPage(QWidget):
     def _filter(self, q: str):
         q = q.strip().lower()
         n = 0
+        by_key = {k: (title, md.lower()) for k, title, md in self.topics}
         for i in range(self.list.count()):
             it = self.list.item(i)
-            md = self.topics[i][2].lower()
+            key = it.data(Qt.ItemDataRole.UserRole)
+            if key is None:                              # the “Firmware notes” heading: only without a search
+                it.setHidden(bool(q))
+                continue
+            title, md = by_key[key]
             hit = not q or q in md
             it.setHidden(not hit)
             cnt = md.count(q) if q else 0
-            it.setText(self.topics[i][1] + (f"  ({cnt})" if q and cnt else ""))
+            it.setText(("    " if key in FIRMWARE_NOTES else "") + title + (f"  ({cnt})" if q and cnt else ""))
             n += hit
         self.hits.setText(ngettext("{n} match", "{n} matches", n).format(n=n) if q else "")
         cur = self.list.currentItem()
@@ -186,6 +191,7 @@ class HelpPage(QWidget):
 
 
 class DiagnoseView(QWidget):
+    """the “App & log” tab of the Diagnostics window (main_window.open_syscheck)"""
     def __init__(self, window):
         super().__init__()
         self.window = window
@@ -193,13 +199,9 @@ class DiagnoseView(QWidget):
         row = QHBoxLayout()
         b = QPushButton(icon("view-refresh"), _("Refresh"))
         b.clicked.connect(self.refresh)
-        b2 = QPushButton(icon("utilities-system-monitor"), _("System check …"))
-        b2.clicked.connect(lambda: window.open_syscheck())
-        b3 = QPushButton(icon("tools-report-bug"), _("Save bug report …"))
-        b3.clicked.connect(lambda: window.save_report())
         b4 = QPushButton(icon("folder-open"), _("Log folder"))
         b4.clicked.connect(lambda: QDesktopServices.openUrl(QUrl.fromLocalFile(str(applog.log_dir()))))
-        for x in (b, b2, b3, b4):
+        for x in (b, b4):
             row.addWidget(x)
         row.addStretch(1)
         lay.addLayout(row)

@@ -36,10 +36,7 @@ class WorkshopPage(QWidget):
         self.report = MI.LossReport()
         lay = QVBoxLayout(self)
         lay.addWidget(heading(_("From MIDI file: MIDI → pattern"),
-                              _("Write melodies, bass lines and beats on the computer (DAW, MuseScore, LMMS …), save "
-                                "them as a MIDI file and play them here into patterns of an FM-1 track. Up to 64 steps "
-                                "per pattern, up to 4 notes per step, held notes become TIE, drums become the drum "
-                                "grid. Longer pieces are spread over several patterns.")))
+                              _("Play MIDI files from your computer into patterns of an FM-1 track.")))
         top = QHBoxLayout()
         self.b_open = b_open = QPushButton(icon("document-open"), _("Open MIDI file …"))
         b_open.setProperty("variant", "primary")

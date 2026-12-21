@@ -3,6 +3,7 @@
 or build a kit directly."""
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import numpy as np
@@ -129,7 +130,8 @@ class SlicerDialog(QDialog):
         self.base.setSuffix(f"  ({S.note_name(36)})")
         self.kitname = QComboBox()
         self.kitname.setEditable(True)
-        self.kitname.setEditText(Path(path).stem.upper()[:8])
+        # the FM-1 shows 8 characters: “drum loop 120 bpm” → “DRUMLOOP”, not “DRUM LOO” (refinement review)
+        self.kitname.setEditText(re.sub(r"[^A-Z0-9]+", "", Path(path).stem.upper())[:8] or "KIT")
         self.kitname.lineEdit().setMaxLength(8)
         f.addRow(_("Kit name:"), self.kitname)
         f.addRow(_("First key:"), self.base)

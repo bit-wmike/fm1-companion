@@ -30,7 +30,7 @@ class OverviewPage(QWidget):
         body = QWidget()
         scroll.setWidget(body)
         lay = QVBoxLayout(body)
-        lay.addWidget(heading(_("Overview"), _("Your FM-1 at a glance. Several devices? Switch at the top left.")))
+        lay.addWidget(heading(_("Overview"), _("Your FM-1 at a glance.")))
 
         grid = QGridLayout()
         grid.setHorizontalSpacing(12)

@@ -148,10 +148,6 @@ msgstr "Puede que los datos del gemelo no encajen con esta versión; sin la marc
 msgid "Make safety backup and write back"
 msgstr "Hacer copia de seguridad previa y volver a escribir"
 
-#: fm1companion/ui/pages/studio.py:267
-msgid "The digital twin of your FM-1: the same firmware, the same sound – refine here, output as WAV and write back to the FM-1."
-msgstr "El gemelo digital de tu FM-1: el mismo firmware, el mismo sonido. Perfecciona aquí, exporta como WAV y vuelve a escribir en el FM-1."
-
 #: fm1companion/ui/pages/studio.py:270 fm1companion/ui/pages/studio.py:513
 #: fm1companion/ui/pages/studio.py:749 fm1companion/ui/pages/studio.py:754
 msgid "Fetch from FM-1"
@@ -185,10 +181,6 @@ msgstr "Elegir el gemelo arriba como dispositivo (virtual): proyectos, componer,
 #, python-brace-format
 msgid "The studio needs Qt WebEngine: {command}"
 msgstr "El Studio necesita Qt WebEngine: {command}"
-
-#: fm1companion/ui/pages/studio.py:308
-msgid "Play: mouse, computer keyboard (Z S X D C … and Q 2 W 3 E …), MIDI keyboard. Space: start/stop. Knobs: drag or mouse wheel."
-msgstr "Tocar: ratón, teclado del ordenador (Z S X D C … y Q 2 W 3 E …), teclado MIDI. Espacio: iniciar/detener. Perillas: arrastrar o rueda del ratón."
 
 #: fm1companion/ui/pages/studio.py:318
 msgid "Playback and projects"
@@ -871,10 +863,6 @@ msgstr "El Studio no responde ({operation})"
 msgid "Error in the studio"
 msgstr "Error en el Studio"
 
-#: fm1companion/ui/projects_page.py:27
-msgid "Fetch projects from the active FM-1 to the computer, view and listen to them, name them, collect them and play them back into any slot – also onto another FM-1 with the same firmware."
-msgstr "Trae proyectos del FM-1 activo al ordenador, míralos y escúchalos, ponles nombre, colecciónalos y vuelve a cargarlos en cualquier espacio, también en otro FM-1 con el mismo firmware."
-
 #: fm1companion/ui/projects_page.py:30
 msgid "On the left you see the slots of"
 msgstr "A la izquierda ves los espacios de"
@@ -1354,10 +1342,6 @@ msgid "{n} project added to the library."
 msgid_plural "{n} projects added to the library."
 msgstr[0] "{n} proyecto añadido a la biblioteca."
 msgstr[1] "{n} proyectos añadidos a la biblioteca."
-
-#: fm1companion/ui/pages/compose.py:44
-msgid "Generate ideas instead of typing steps: Euclidean rhythms, chord progressions, bass, arpeggios and melodies. Preview – directly on the FM-1 with the sound of the target track –, adjust in the piano roll (Ctrl+Z / Ctrl+Shift+Z), then write into a pattern on the FM-1 – it is read first so you can undo it."
-msgstr "Genera ideas en lugar de teclear pasos: ritmos euclidianos, progresiones de acordes, bajo, arpegios y melodías. Escucha previa directamente en el FM-1 con el sonido de la pista de destino, ajusta en el piano roll (Ctrl+Z / Ctrl+Shift+Z) y después escribe en un patrón del FM-1; antes se lee, para que puedas deshacerlo."
 
 #: fm1companion/ui/pages/compose.py:72
 msgid "To the FM-1 (none connected)"
@@ -2475,10 +2459,6 @@ msgstr "No se pudo escribir “{name}”: ¿carpeta protegida contra escritura?"
 msgid "From MIDI file: MIDI → pattern"
 msgstr "Desde archivo MIDI: MIDI → patrón"
 
-#: fm1companion/ui/workshop_page.py:34
-msgid "Write melodies, bass lines and beats on the computer (DAW, MuseScore, LMMS …), save them as a MIDI file and play them here into patterns of an FM-1 track. Up to 64 steps per pattern, up to 4 notes per step, held notes become TIE, drums become the drum grid. Longer pieces are spread over several patterns."
-msgstr "Escribe melodías, líneas de bajo y ritmos en el ordenador (DAW, MuseScore, LMMS …), guárdalos como archivo MIDI y cárgalos aquí en patrones de una pista del FM-1. Hasta 64 pasos por patrón, hasta 4 notas por paso; las notas mantenidas se convierten en TIE y la batería en la rejilla de batería. Las piezas más largas se reparten en varios patrones."
-
 #: fm1companion/ui/workshop_page.py:39
 msgid "Open MIDI file …"
 msgstr "Abrir archivo MIDI …"
@@ -2852,10 +2832,6 @@ msgstr[1] "{n} patrones de la pista {track} vuelven a tener el estado anterior."
 #, python-brace-format
 msgid "Not completely brought back: {error}. The rest can still be undone."
 msgstr "No se recuperó por completo: {error}. El resto aún se puede deshacer."
-
-#: fm1companion/ui/recorder_page.py:46
-msgid "Records the FM-1 via USB audio (or any other source). With Melodee you can choose stereo or four separate tracks on the device – the app splits them. Bar-accurate: start with the FM-1 and stop after N bars."
-msgstr "Graba el FM-1 por audio USB (o cualquier otra fuente). Con Melodee puedes elegir en el dispositivo estéreo o cuatro pistas separadas; la app las separa. Ajustado al compás: empieza con el FM-1 y se detiene tras N compases."
 
 #: fm1companion/ui/pages/simulator.py:234
 #: fm1companion/ui/pages/simulator.py:713 fm1companion/ui/recorder_page.py:59
@@ -3308,11 +3284,6 @@ msgstr "Una y otra vez desde el inicio, hasta “Detener”"
 #: fm1companion/ui/playback_bar.py:179
 msgid "in the studio twin – active device (identical sound)"
 msgstr "en el gemelo del Studio: dispositivo activo (sonido idéntico)"
-
-#: fm1companion/ui/playback_bar.py:181
-#, python-brace-format
-msgid "on the FM-1 “{name}” (its sounds)"
-msgstr "en el FM-1 “{name}” (sus sonidos)"
 
 #: fm1companion/ui/playback_bar.py:183
 msgid "on the FM-1 (none connected)"
@@ -4555,9 +4526,6 @@ msgstr "Este firmware no admite elegir un patrón desde la app (solo Melodee)."
 msgid "This firmware does not support the song chain from the app (only Melodee does)."
 msgstr "Este firmware no admite la cadena de canción desde la app (solo Melodee)."
 
-msgid "View and listen to Melodee, SLOOP and SLOOP 3 projects (on the FM-1 with its own sounds or on the computer) and export them as a MIDI file for Audacity, LMMS, Ardour or MuseScore."
-msgstr "Ver y escuchar proyectos de Melodee, SLOOP y SLOOP 3 (en el FM-1 con sus propios sonidos o en el ordenador) y exportarlos como archivo MIDI para Audacity, LMMS, Ardour o MuseScore."
-
 msgid "Open a project file: .fm1proj from the project library, or a SLOOP 3 project (.s3p) or editor backup (.s3b)"
 msgstr "Abrir un archivo de proyecto: .fm1proj de la biblioteca de proyectos, o un proyecto SLOOP 3 (.s3p) o copia del editor (.s3b)"
 
@@ -4650,3 +4618,6 @@ msgstr "Preparando las notas …"
 
 msgid "This firmware cannot choose a pattern from the app, so only the current pattern can be written – split into 1 pattern or shorten the part."
 msgstr "Este firmware no puede elegir un patrón desde la app, así que solo se puede escribir el patrón actual: divide en 1 patrón o acorta la parte."
+
+msgid "Play: mouse, computer keyboard (Y/Z S X D C … and Q 2 W 3 E …), MIDI keyboard. Space: start/stop. Knobs: drag or mouse wheel."
+msgstr "Tocar: ratón, teclado del ordenador (Y/Z S X D C … y Q 2 W 3 E …), teclado MIDI. Espacio: iniciar/detener. Perillas: arrastrar o rueda del ratón."

@@ -222,10 +222,10 @@ def dialogs():
     from fm1companion.ui.notify import HistoryDialog
     from fm1companion.ui.settings_dialog import SettingsDialog
     from fm1companion.ui.statusbar import SystemCheckDialog
-    from fm1companion.ui.wizard import FirstRunWizard, WhatsNewDialog
+    from fm1companion.ui.wizard import FirstRunWizard
     return [("settings", lambda: SettingsDialog(w.ctx, w)), ("about", lambda: AboutDialog(w)),
             ("shortcuts", lambda: ShortcutsDialog(w)), ("wizard", lambda: FirstRunWizard(w.ctx, w)),
-            ("whatsnew", lambda: WhatsNewDialog(w)), ("systemcheck", lambda: SystemCheckDialog(w.ctx, w)),
+            ("systemcheck", lambda: SystemCheckDialog(w.ctx, w)),
             ("notifications", lambda: HistoryDialog(w.notifications, w))]
 
 

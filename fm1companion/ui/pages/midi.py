@@ -15,7 +15,7 @@ import threading
 from pathlib import Path
 
 from PyQt6.QtCore import QRect, QSize, QTimer, Qt, pyqtSignal
-from PyQt6.QtGui import QColor, QKeySequence, QPainter, QShortcut
+from PyQt6.QtGui import QColor, QGuiApplication, QKeySequence, QPainter, QShortcut
 from PyQt6.QtWidgets import (QAbstractItemView, QCheckBox, QComboBox, QDoubleSpinBox, QFileDialog, QGridLayout,
                              QHBoxLayout, QHeaderView, QInputDialog, QLabel, QLineEdit, QPushButton,
                              QScrollArea, QSlider, QSpinBox, QTableWidget, QTableWidgetItem, QTabWidget,
@@ -143,8 +143,11 @@ class MonitorTab(QWidget):
         self.table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.table.setWordWrap(False)
         hh = self.table.horizontalHeader()
-        for i, w in enumerate((80, 100, 110, 110, 50, 200)):
-            self.table.setColumnWidth(i, w)
+        fm = self.table.fontMetrics()
+        dirs = max((fm.horizontalAdvance(_(t)) for t in M.DIR_TEXT.values()), default=0)
+        for i, w in enumerate((80, 100, 110, 110, 50, 200)):    # never narrower than the header (“Channel”) or a
+            head = fm.horizontalAdvance(self.table.horizontalHeaderItem(i).text()) + 30     # direction (“→ to …”)
+            self.table.setColumnWidth(i, max(w, head, dirs + 24 if i == 1 else 0))
         hh.setStretchLastSection(True)
         lay.addWidget(self.table, 1)
         self.empty = empty_state("activity", _("Play something on the FM-1 – the messages appear here"),
@@ -337,13 +340,28 @@ class MonitorTab(QWidget):
 
 
 # ============================================================= Keyboard ===
-# German keyboard (QWERTZ), like in trackers: bottom row from Y = C, top row from Q = C one octave higher
+# Like in trackers: bottom letter row from its first key = C, top row from Q = C one octave higher. By the key's
+# position (as the studio and the simulators do with KeyboardEvent.code), so QWERTZ (Y) and QWERTY (Z) play the same:
+# X11/Wayland key codes (evdev + 8). Without a scan code (other platforms, tests): by the letter, German layout.
+SCANMAP = {c: i for i, c in enumerate((52, 39, 53, 40, 54, 55, 42, 56, 43, 57, 44, 58, 59))}
+SCANMAP.update({c: 12 + i for i, c in enumerate((24, 11, 25, 12, 26, 27, 14, 28, 15, 29, 16, 30, 31))})
 KEYMAP = {}
 for i, ch in enumerate("YSXDCVGBHNJM"):
     KEYMAP[ord(ch)] = i
 KEYMAP[ord(",")] = 12
 for i, ch in enumerate("Q2W3ER5T6Z7UI"):
     KEYMAP[ord(ch)] = 12 + i
+
+
+def key_index(e) -> int | None:
+    """semitone above the keyboard's base note for a key event, or None"""
+    try:
+        sc = e.nativeScanCode()
+    except Exception:  # noqa: BLE001
+        sc = 0
+    if sc and QGuiApplication.platformName() in ("xcb", "wayland"):
+        return SCANMAP.get(sc)
+    return KEYMAP.get(e.key())
 BLACK = {1, 3, 6, 8, 10}
 
 
@@ -361,7 +379,7 @@ class Piano(QWidget):
         self.setMinimumHeight(140)
         self.setMinimumWidth(500)
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
-        self.setToolTip(_("Play with the mouse or with the keyboard: bottom row Y S X D C V … = C to B, "
+        self.setToolTip(_("Play with the mouse or with the keyboard: bottom row Y/Z S X D C V … = C to B, "
                           "top row Q 2 W 3 E … one octave higher."))
 
     def sizeHint(self):
@@ -423,26 +441,24 @@ class Piano(QWidget):
             self.mouse_note = None
 
     def keyPressEvent(self, e):
-        k = KEYMAP.get(e.key())
+        k = key_index(e)
         if k is None or e.isAutoRepeat():
             return super().keyPressEvent(e)
-        self.key_down.add(e.key())
+        self.key_down.add(k)
         self.note_on.emit(self.base + k)
 
     def keyReleaseEvent(self, e):
-        k = KEYMAP.get(e.key())
+        k = key_index(e)
         if k is None or e.isAutoRepeat():
             return super().keyReleaseEvent(e)
-        self.key_down.discard(e.key())
+        self.key_down.discard(k)
         self.note_off.emit(self.base + k)
 
     def release_all_keys(self):
         """Note-off for everything pressed via keyboard or mouse – focus loss and page changes
         otherwise never deliver a keyRelease, and the note would hang on the FM-1."""
-        for key in list(self.key_down):
-            k = KEYMAP.get(key)
-            if k is not None:
-                self.note_off.emit(self.base + k)
+        for k in list(self.key_down):
+            self.note_off.emit(self.base + k)
         self.key_down.clear()
         if self.mouse_note is not None:
             self.note_off.emit(self.mouse_note)
@@ -528,7 +544,7 @@ class KeyboardTab(QWidget):
         self.info = label("", "muted")
         opts.addWidget(self.info)
         lay.addLayout(opts)
-        lay.addWidget(label(_("Tip: click into the keyboard, then play with Y S X D C … and Q 2 W 3 E … "
+        lay.addWidget(label(_("Tip: click into the keyboard, then play with Y/Z S X D C … and Q 2 W 3 E … "
                               "For Melodee tracks 5–8 (MIDI tracks) choose the track's channel and “FM-1 "
                               "sound generator” as target – or the FM-1 directly on channel 1–4."), "muted"))
         lay.addStretch(1)
@@ -1324,10 +1340,10 @@ class MidiPage(QWidget):
         self.outputs = Outputs()
         self.listening = None
         lay = QVBoxLayout(self)
-        lay.addWidget(heading("MIDI", _("Everything that runs between the app, the FM-1 and other MIDI "
-                                        "devices: monitor, play, set the tempo, adjust parameters and "
-                                        "connect ports.")))
+        lay.addWidget(heading("MIDI", _("Everything between the app, the FM-1 and other MIDI devices: monitor, play, clock, controls, ports.")))
         self.tabs = QTabWidget()
+        self.tabs.setObjectName("PageTabs")     # page-level tabs: one look everywhere (tabbed.py; refinement review)
+        self.tabs.setDocumentMode(True)
         self.monitor = MonitorTab(self)
         self.keyboard = KeyboardTab(self)
         self.clock = ClockTab(self)

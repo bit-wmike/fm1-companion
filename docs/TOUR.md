@@ -145,10 +145,10 @@ came from. (Opened for the picture with a made-up unit; nothing was written.)
 
 ### Firmware+ – the catalog
 
-![Firmware+ catalog: cards of community firmwares with name, author, short description and labels, with search and filters above](screenshots/firmware-catalog.png)
+![Firmware+ catalog: cards of community firmwares with name, author, short description and labels, with search, sorting and one Filter menu above](screenshots/firmware-catalog.png)
 
-More than 250 community firmwares for the FM-1 in one place, with search and filters ("directly installable", "with
-simulator", …). The catalog data is bundled with the app, so it also opens offline.
+More than 250 community firmwares for the FM-1 in one place, with search and one *Filter* menu ("directly
+installable", "with simulator", category, license …). The catalog data is bundled with the app, so it also opens offline.
 
 ### A firmware's page
 
@@ -313,21 +313,22 @@ A handful of settings in six tabs: updates and automatic backups, appearance, fo
 
 ### Settings › Storage
 
-![Settings, Storage tab: what the app keeps on the computer by category with sizes, and automatic cleanup options](screenshots/storage.png)
+![Settings, Storage tab: what the app keeps on the computer by category with sizes, and the automatic cleanup with its fixed rules](screenshots/storage.png)
 
 What the app itself keeps on your computer – logs, downloaded firmware, caches – with sizes, a delete button per
-category and an automatic cleanup. Your own backups, projects, samples and recordings are never deleted from here.
+category and an automatic cleanup with fixed, explained rules. Your own backups, projects, samples and recordings are never deleted from here.
 
 ### Help
 
 ![Help page: a list of guides on the left and the Getting started guide on the right](screenshots/help.png)
 
 The built-in help works offline: getting started, switching firmware, recovery, backups, samples, MIDI, a glossary
-and frequently asked questions.
+and frequently asked questions; notes on single firmwares are grouped at the end.
 
-### System check
+### Diagnostics and bug report
 
-![System check dialog: a list of findings with warnings, notes and OK entries, each with a suggested solution](screenshots/system-check.png)
+![Diagnostics window, System check tab: a list of findings with warnings, notes and OK entries, each with a suggested solution](screenshots/system-check.png)
 
-Looks at the computer for things that can disturb the FM-1 – USB trouble, too little power, missing audio parts –
-and says how to fix each. (Taken on a test machine without sound and MIDI, hence the two warnings.)
+One window (Help › Diagnostics and bug report): the system check looks at the computer for things that can disturb
+the FM-1 – USB trouble, too little power, missing audio parts – and says how to fix each. The “App & log” tab shows
+versions, dependencies, MIDI ports and the log, and “Save bug report …” writes the ZIP file for a GitHub issue. (Taken on a test machine without sound and MIDI, hence the two warnings.)

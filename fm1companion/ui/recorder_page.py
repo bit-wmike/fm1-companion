@@ -44,10 +44,7 @@ class RecorderPage(QWidget):
         self.spp_in.connect(self.sync.feed_spp)
 
         outer = QVBoxLayout(self)
-        outer.addWidget(heading(_("Recording"), _("Records the FM-1 via USB audio (or any other source). With Melodee "
-                                                  "you can choose stereo or four separate tracks on the device – the "
-                                                  "app splits them. Bar-accurate: start with the FM-1 and stop after "
-                                                  "N bars.")))
+        outer.addWidget(heading(_("Recording"), _("Records the FM-1 via USB audio – stereo or, with Melodee, four separate tracks.")))
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QScrollArea.Shape.NoFrame)

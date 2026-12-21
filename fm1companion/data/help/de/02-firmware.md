@@ -145,5 +145,5 @@ Wenn es trotzdem nicht klappt:
    `sudo install -m 0644 packaging/udev/60-fm1-companion.rules /etc/udev/rules.d/` und
    `sudo udevadm control --reload-rules`. Das Debian-Paket liefert sie in `/usr/share/fm1-companion/udev/` mit.
 3. Jede Installation schreibt ein **Flash-Protokoll** (jede Anfrage des FM-1, wiederholte Anfragen, Abbrüche,
-   Kernel-Meldungen aus dieser Zeit). Es ist Teil des Fehlerberichts ([Hilfe › Fehlerbericht erstellen](app://action/report)) – bitte
+   Kernel-Meldungen aus dieser Zeit). Es ist Teil des Fehlerberichts ([Hilfe › Diagnose und Fehlerbericht](app://action/syscheck)) – bitte
    anhängen, wenn du ein Problem meldest.

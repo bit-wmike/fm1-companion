@@ -323,55 +323,12 @@ msgstr "Comprobación de {label} (simulacro)"
 msgid "{label} install"
 msgstr "Instalación de {label}"
 
-#: fm1companion/ui/firmware_page.py:690
-msgid "Add firmware"
-msgstr "Añadir firmware"
-
-#: fm1companion/ui/firmware_page.py:694
-msgid "owner/repo on GitHub, e.g. charlesvestal/fm1-x0x"
-msgstr "propietario/repositorio en GitHub, p. ej. charlesvestal/fm1-x0x"
-
-#. Translators: {ver} is typed literally by the user – keep it
-#: fm1companion/ui/firmware_page.py:697
-#, python-brace-format
-msgid "Package name in the release, {{ver}} = version, e.g. x0x-{{ver}}.fwsc"
-msgstr "Nombre del paquete en la publicación, {{ver}} = versión, p. ej. x0x-{{ver}}.fwsc"
-
-#: fm1companion/ui/firmware_page.py:699
-#, python-brace-format
-msgid "optional: resource file, e.g. name-{{ver}}-res.bin"
-msgstr "opcional: archivo de recursos, p. ej. name-{{ver}}-res.bin"
-
-#: fm1companion/ui/firmware_page.py:702
-msgid "GitHub repo:"
-msgstr "Repositorio de GitHub:"
-
-#: fm1companion/ui/firmware_page.py:703
-msgid "Package:"
-msgstr "Paquete:"
-
-#: fm1companion/ui/firmware_page.py:704
-msgid "Resources:"
-msgstr "Recursos:"
-
-#: fm1companion/ui/firmware_page.py:705
-msgid "Description:"
-msgstr "Descripción:"
-
-#: fm1companion/ui/firmware_page.py:706
-msgid "Every FM-1 firmware can be installed: the app uses the built-in installer and checks the package identity and update loader. Backups, projects and editor are only available for firmwares of the Felucca family with an editor protocol."
-msgstr "Se puede instalar cualquier firmware del FM-1: la app usa el instalador integrado y comprueba la identidad del paquete y el cargador de actualización. Las copias de seguridad, los proyectos y el editor solo están disponibles para firmwares de la familia Felucca con protocolo de editor."
-
 #. Translators: strftime format of a date (day.month.year in German)
 #: fm1companion/ui/firmware_page.py:727
 #, python-format
 msgctxt "date format"
 msgid "%Y-%m-%d"
 msgstr "%d/%m/%Y"
-
-#: fm1companion/ui/firmware_page.py:752
-msgid "Check versions, update or switch to another firmware. Every FM-1 firmware: with installation plan, checksum, dry run and the matching update loader."
-msgstr "Comprueba versiones, actualiza o cambia a otro firmware. Cualquier firmware del FM-1: con plan de instalación, suma de comprobación, simulacro y el cargador de actualización adecuado."
 
 #: fm1companion/ui/firmware_page.py:764
 msgid "Add firmware …"
@@ -697,20 +654,6 @@ msgstr "Ejecutar"
 msgid "Firmware added – it is now in the list (nothing installed yet)."
 msgstr "Firmware añadido: ya está en la lista (aún no se ha instalado nada)."
 
-#: fm1companion/ui/firmware_page.py:1335
-msgid "Incomplete"
-msgstr "Incompleto"
-
-#: fm1companion/ui/firmware_page.py:1335
-#, python-brace-format
-msgid "Please enter name, repo (owner/name) and package name with {{ver}}."
-msgstr "Introduce nombre, repositorio (propietario/nombre) y nombre del paquete con {{ver}}."
-
-#: fm1companion/ui/firmware_page.py:1342
-#, python-brace-format
-msgid "Firmware “{name}” added – nothing downloaded or installed yet."
-msgstr "Firmware “{name}” añadido: aún no se ha descargado ni instalado nada."
-
 #: fm1companion/ui/firmware_page.py:1347
 msgid "The built-in firmwares cannot be removed."
 msgstr "Los firmwares integrados no se pueden quitar."
@@ -772,10 +715,6 @@ msgstr "<b>Cableado (probado, TRANSPORTER-GUIDE):</b> XIAO <b>D6 (GP0) → D+ (v
 #: fm1companion/ui/pages/recovery.py:114
 msgid "<b>… an installation is aborted?</b> Do not unplug anything, check the cable, then “Finish installation” here – the app knows the interrupted package from its journal.<br><b>… the FM-1 shows “FAILED -5”?</b> The running firmware refused the original firmware (CHECK HEAD). Nothing was written; the FM-1 keeps running. Report the problem to the firmware author.<br><b>… presets are garbled after returning to the original firmware?</b> System &gt; Reset Patches.<br><b>Prevention:</b> battery full, keep a backup after every successful flash. The detour via the original V15 before third-party firmware is preset, but is itself a write operation: two installations instead of one, so twice a period in which battery and cable must hold. It is mandatory only for V16 and for firmwares that only work from V15."
 msgstr "<b>… ¿se interrumpe una instalación?</b> No desconectes nada, revisa el cable y luego “Terminar instalación” aquí: la app conoce el paquete interrumpido por su diario.<br><b>… ¿el FM-1 muestra “FAILED -5”?</b> El firmware en ejecución rechazó el firmware original (CHECK HEAD). No se ha escrito nada; el FM-1 sigue funcionando. Informa del problema al autor del firmware.<br><b>… ¿los presets se ven alterados tras volver al firmware original?</b> System &gt; Reset Patches.<br><b>Prevención:</b> batería llena, guarda una copia de seguridad tras cada flasheo correcto. El desvío por la V15 original antes de un firmware de terceros viene preseleccionado, pero es en sí una operación de escritura: dos instalaciones en lugar de una, es decir, dos veces un periodo en el que batería y cable deben aguantar. Solo es obligatorio para V16 y para firmwares que solo funcionan desde V15."
-
-#: fm1companion/ui/pages/recovery.py:131
-msgid "FM-1 does not start, is stuck in update mode, or an installation was interrupted? Step by step back to a working device."
-msgstr "¿El FM-1 no arranca, está atascado en modo de actualización o se interrumpió una instalación? Paso a paso hasta un dispositivo que funcione."
 
 #: fm1companion/ui/pages/recovery.py:143
 msgid "Details: basics"

@@ -83,7 +83,7 @@ SIM_TEXTS = (
        "one and may be too slow for it – on a Raspberry Pi 5 it stayed silent there. “Open in Firefox” opens it in "
        "the regular browser, which is often faster."),
     N_("X0X has its own keys: white keys on Q–I and A–K, black keys on 1–0 and -, Space is PLAY, Z / X are OCT− / "
-       "OCT+ (Z S X D C … do not play notes here)."),
+       "OCT+ (Y/Z S X D C … do not play notes here)."),
     N_("{name} missing"),
     N_("{name} damaged"),
 )
@@ -140,9 +140,7 @@ class SimulatorPage(QWidget):
         # ---- left: library
         left = QWidget()
         ll = QVBoxLayout(left)
-        ll.addWidget(heading(_("Simulator"), _("Play FM-1 firmwares on the computer – the real code of the "
-                                            "firmware as WebAssembly. On the Pi it often runs more "
-                                            "smoothly in Firefox.")))
+        ll.addWidget(heading(_("Simulator"), _("Play FM-1 firmwares on the computer – the firmware's real code as WebAssembly.")))
         # “Start” large at the top; double-click/Enter in the list also starts; “Stop” only when one is running
         row = QHBoxLayout()
         self.b_start = QPushButton(icon("media-playback-start"), _("Launch"))
@@ -516,7 +514,7 @@ class SimulatorPage(QWidget):
             else:
                 self.state.setText(_("Simulator could not be loaded."))
             return
-        hint = {"melodee": _("Press “Switch on” or play a key on the FM-1. Computer keyboard: Z S X D C …"),
+        hint = {"melodee": _("Press “Switch on” or play a key on the FM-1. Computer keyboard: Y/Z S X D C …"),
                 "fm1-open": _("Just play a key (mouse, computer keyboard Z S X …, or on the FM-1).")}.get(s.key, "")
         text = (_("{title} is running (online).") if s.online else _("{title} is running.")).format(title=s.title)
         if s.online:                                   # the page's own start button, its own keys, per-page notes
@@ -788,7 +786,7 @@ class SimulatorPage(QWidget):
         if on is True and s is not None and getattr(self, "_await_power", False):
             self._await_power = False
             self.state.setText(_("{title} is running and switched on. Play: on the FM-1 or with the "
-                                 "computer keyboard (Z S X D C …).").format(
+                                 "computer keyboard (Y/Z S X D C …).").format(
                                    title=s.title))
 
     def _show_speed(self, r):

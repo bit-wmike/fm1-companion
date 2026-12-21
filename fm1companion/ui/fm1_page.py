@@ -81,8 +81,7 @@ class FM1Page(QWidget):
         body = QWidget()
         scroll.setWidget(body)
         lay = QVBoxLayout(body)
-        lay.addWidget(heading("FM-1", _("What the connected device reports about itself. While this page is open, "
-                                        "the editor pauses; when you switch back it reconnects by itself.")))
+        lay.addWidget(heading("FM-1", _("What the connected device reports about itself (the editor pauses while this page is open).")))
         self.none = QLabel(_("No FM-1 connected."))
         self.none.setWordWrap(True)
         self.none.setTextFormat(Qt.TextFormat.RichText)

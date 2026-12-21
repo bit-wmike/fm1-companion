@@ -509,9 +509,7 @@ class BackupsPage(QWidget):
         body = QWidget()
         scroll.setWidget(body)
         lay = QVBoxLayout(body)
-        lay.addWidget(heading(_("Backups"), _("Complete backups (running music, all projects, user presets, "
-                                         "settings). Same format as the web editor – files are interchangeable. "
-                                         "Look inside, compare and restore parts: in the tab <b>Browse & Compare</b>.")))
+        lay.addWidget(heading(_("Backups"), _("Complete backups of your FM-1 – look inside, compare and restore all or parts.")))
         top = QHBoxLayout()
         self.chk_all = QCheckBox(_("Show backups of all devices"))
         self.chk_all.toggled.connect(self.refresh)

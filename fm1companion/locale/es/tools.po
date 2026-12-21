@@ -143,10 +143,6 @@ msgstr "Abrir editor en línea"
 msgid "Add to my firmwares"
 msgstr "Añadir a mis firmwares"
 
-#: fm1companion/ui/pages/discover.py:356
-msgid "then also appears in the tab “Install & versions”"
-msgstr "después aparece también en la pestaña “Instalar y versiones”"
-
 #: fm1companion/ui/pages/discover.py:358
 msgid "Remember"
 msgstr "Guardar en la lista"
@@ -827,10 +823,6 @@ msgid_plural "{n} messages saved: {file}"
 msgstr[0] "{n} mensaje guardado: {file}"
 msgstr[1] "{n} mensajes guardados: {file}"
 
-#: fm1companion/ui/pages/midi.py:364
-msgid "Play with the mouse or with the keyboard: bottom row Y S X D C V … = C to B, top row Q 2 W 3 E … one octave higher."
-msgstr "Toca con el ratón o con el teclado: fila inferior Y S X D C V … = C a B, fila superior Q 2 W 3 E … una octava más alta."
-
 #: fm1companion/ui/pages/midi.py:474
 msgid "Channel:"
 msgstr "Canal:"
@@ -874,10 +866,6 @@ msgstr "Las teclas se enclavan: al pulsar de nuevo se sueltan. Todo se libera al
 #: fm1companion/ui/pages/midi.py:526
 msgid "sends note off for everything that sounds, and CC 123"
 msgstr "envía note off para todo lo que suena, y CC 123"
-
-#: fm1companion/ui/pages/midi.py:531
-msgid "Tip: click into the keyboard, then play with Y S X D C … and Q 2 W 3 E … For Melodee tracks 5–8 (MIDI tracks) choose the track's channel and “FM-1 sound generator” as target – or the FM-1 directly on channel 1–4."
-msgstr "Consejo: haz clic en el teclado y toca con Y S X D C … y Q 2 W 3 E … Para las pistas 5–8 de Melodee (pistas MIDI) elige el canal de la pista y “Generador de sonido FM-1” como destino – o el FM-1 directamente en el canal 1–4."
 
 #: fm1companion/ui/pages/midi.py:548 fm1companion/ui/pages/midi.py:695
 msgid "FM-1 (app connection)"
@@ -1152,10 +1140,6 @@ msgstr[1] "Plantilla “{name}” guardada con {n} conexiones."
 #, python-brace-format
 msgid "Not connected: {ports}"
 msgstr "No conectado: {ports}"
-
-#: fm1companion/ui/pages/midi.py:1286
-msgid "Everything that runs between the app, the FM-1 and other MIDI devices: monitor, play, set the tempo, adjust parameters and connect ports."
-msgstr "Todo lo que pasa entre la app, el FM-1 y otros dispositivos MIDI: monitorizar, tocar, marcar el tempo, ajustar parámetros y conectar puertos."
 
 #: fm1companion/ui/pages/midi.py:1295
 msgid "Monitor"
@@ -1727,10 +1711,6 @@ msgstr "RemoteFM1 (solo enlace)"
 msgid "Quixotic7, GPL-3.0: the real FM-1 as a USB control panel for an emulated firmware. Ran badly on the Pi – therefore only as a reference; opens the project page in the browser."
 msgstr "Quixotic7, GPL-3.0: el FM-1 real como panel de control USB para un firmware emulado. Funcionaba mal en la Pi – por eso solo como referencia; abre la página del proyecto en el navegador."
 
-#: fm1companion/ui/pages/simulator.py:131
-msgid "Play FM-1 firmwares on the computer – the real code of the firmware as WebAssembly. On the Pi it often runs more smoothly in Firefox."
-msgstr "Toca firmwares del FM-1 en el ordenador – el código real del firmware como WebAssembly. En la Pi suele ir más fluido en Firefox."
-
 #: fm1companion/ui/pages/simulator.py:136
 msgid "Launch"
 msgstr "Iniciar"
@@ -1886,10 +1866,6 @@ msgstr "Simulador en línea no accesible – ¿sin conexión?"
 msgid "Simulator could not be loaded."
 msgstr "No se pudo cargar el simulador."
 
-#: fm1companion/ui/pages/simulator.py:501
-msgid "Press “Switch on” or play a key on the FM-1. Computer keyboard: Z S X D C …"
-msgstr "Pulsa “Switch on” o toca una tecla en el FM-1. Teclado del ordenador: Z S X D C …"
-
 #: fm1companion/ui/pages/simulator.py:502
 msgid "Just play a key (mouse, computer keyboard Z S X …, or on the FM-1)."
 msgstr "Simplemente toca una tecla (ratón, teclado del ordenador Z S X …, o en el FM-1)."
@@ -2002,11 +1978,6 @@ msgstr "{duration} guardado"
 #: fm1companion/ui/pages/simulator.py:720
 msgid "Recording failed"
 msgstr "Error en la grabación"
-
-#: fm1companion/ui/pages/simulator.py:740
-#, python-brace-format
-msgid "{title} is running and switched on. Play: on the FM-1 or with the computer keyboard (Z S X D C …)."
-msgstr "{title} está en ejecución y encendido. Tocar: en el FM-1 o con el teclado del ordenador (Z S X D C …)."
 
 #: fm1companion/ui/pages/simulator.py:759
 #, python-brace-format
@@ -2218,10 +2189,6 @@ msgstr "Disfruta de tu FM-1."
 msgid "<ul><li><b>Ctrl+K</b> – find everything</li><li><b>Ctrl+B</b> – backup</li><li><b>F1</b> – help</li></ul>At the bottom right you see compactly how your computer is doing – a click opens the system check."
 msgstr "<ul><li><b>Ctrl+K</b> – encontrarlo todo</li><li><b>Ctrl+B</b> – copia de seguridad</li><li><b>F1</b> – ayuda</li></ul>Abajo a la derecha ves de forma compacta cómo está tu ordenador – un clic abre la comprobación del sistema."
 
-#: fm1companion/ui/wizard.py:301
-msgid "What's new in 2.0?"
-msgstr "¿Qué hay de nuevo en 2.0?"
-
 #: fm1companion/ui/wizard.py:311
 msgid "Setup"
 msgstr "Configuración"
@@ -2237,103 +2204,6 @@ msgstr "< Atrás"
 #: fm1companion/ui/wizard.py:318
 msgid "Finish"
 msgstr "Finalizar"
-
-#: fm1companion/ui/wizard.py:355
-msgid "The digital twin of your FM-1: the same firmware on the computer – play, export as WAV (also single tracks) for Logic/Audacity and write back to the FM-1."
-msgstr "El gemelo digital de tu FM-1: el mismo firmware en el ordenador – toca, exporta como WAV (también pistas individuales) para Logic/Audacity y vuelve a escribir en el FM-1."
-
-#: fm1companion/ui/wizard.py:357
-msgid "All firmwares in one place: catalog with everything there is for the FM-1, plus install, switch versions and back to the original."
-msgstr "Todos los firmwares en un solo lugar: catálogo con todo lo que existe para el FM-1, además de instalar, cambiar de versión y volver al original."
-
-#: fm1companion/ui/wizard.py:359
-msgid "Step by step back from update mode – even if the display stays dark."
-msgstr "Paso a paso fuera del modo de actualización – aunque la pantalla siga apagada."
-
-#: fm1companion/ui/wizard.py:361
-msgid "Play FM-1 firmwares directly on the computer, without a device."
-msgstr "Toca firmwares del FM-1 directamente en el ordenador, sin dispositivo."
-
-#: fm1companion/ui/wizard.py:362
-msgid "Browse, back up, swap and restore all user presets."
-msgstr "Explora, guarda, intercambia y restaura todos los presets de usuario."
-
-#: fm1companion/ui/wizard.py:363
-msgid "Import DX7 sounds and bring them to the FM-1 as FM voices."
-msgstr "Importa sonidos DX7 y llévalos al FM-1 como voces FM."
-
-#: fm1companion/ui/wizard.py:364
-msgid "Connect ports, monitor, send clock."
-msgstr "Conecta puertos, monitoriza, envía reloj."
-
-#: fm1companion/ui/wizard.py:365
-msgid "Make the MIDI tracks 5–8 audible – with FluidSynth on the computer."
-msgstr "Haz audibles las pistas MIDI 5–8 – con FluidSynth en el ordenador."
-
-#: fm1companion/ui/wizard.py:366
-msgid "Projects › View & export"
-msgstr "Proyectos › Ver y exportar"
-
-#: fm1companion/ui/wizard.py:366
-msgid "View projects as tracks and patterns and export them as MIDI."
-msgstr "Ve los proyectos como pistas y patrones y expórtalos como MIDI."
-
-#: fm1companion/ui/wizard.py:368
-msgid "Generate ideas, chords and patterns and play them on the device."
-msgstr "Genera ideas, acordes y patrones y tócalos en el dispositivo."
-
-#: fm1companion/ui/wizard.py:369
-msgid "Backups › Browse"
-msgstr "Copias de seguridad › Explorar"
-
-#: fm1companion/ui/wizard.py:369
-msgid "Look into backups, compare, extract parts."
-msgstr "Mira dentro de las copias de seguridad, compáralas, extrae partes."
-
-#: fm1companion/ui/wizard.py:371
-msgid "All your FM-1 with profile, colour and history."
-msgstr "Todos tus FM-1 con perfil, color e historial."
-
-#: fm1companion/ui/wizard.py:372
-msgid "Guides, FAQ and diagnostics – also offline. F1."
-msgstr "Guías, preguntas frecuentes y diagnóstico – también sin conexión. F1."
-
-#: fm1companion/ui/wizard.py:373
-msgid "Command search"
-msgstr "Búsqueda de comandos"
-
-#: fm1companion/ui/wizard.py:373
-msgid "Ctrl+K: every page, every action, every help topic via the keyboard."
-msgstr "Ctrl+K: cada página, cada acción, cada tema de ayuda desde el teclado."
-
-#: fm1companion/ui/wizard.py:374
-msgid "Finds loose contacts, under-voltage and USB audio errors in the kernel log."
-msgstr "Encuentra falsos contactos, subtensión y errores de audio USB en el registro del kernel."
-
-#: fm1companion/ui/wizard.py:376
-msgid "New design"
-msgstr "Nuevo diseño"
-
-#: fm1companion/ui/wizard.py:376
-msgid "Light, dark or automatic – with accent colour and consistent icons."
-msgstr "Claro, oscuro o automático – con color de acento e iconos coherentes."
-
-#: fm1companion/ui/wizard.py:400
-#, python-brace-format
-msgid "New in the {suite} {version}"
-msgstr "Novedades de {suite} {version}"
-
-#: fm1companion/ui/wizard.py:401
-msgid "A lot is a lot, more is better: everything for the FM-1 now in one app. A click on a card opens the area."
-msgstr "Mucho es mucho, más es mejor: todo para el FM-1 ahora en una sola app. Un clic en una tarjeta abre el área."
-
-#: fm1companion/ui/wizard.py:434
-msgid "not included in this edition"
-msgstr "no incluido en esta edición"
-
-#: fm1companion/ui/wizard.py:440
-msgid "Let's go"
-msgstr "Empecemos"
 
 #: fm1companion/linkimport.py:116
 msgid "Nothing recognized – please paste a link, a .fwsc file or a name."
@@ -3874,17 +3744,9 @@ msgstr "ya estaba conectado"
 msgid "was not connected"
 msgstr "no estaba conectado"
 
-#: fm1companion/ui/pages/help.py:74
-msgid "Guides, answers and diagnostics – also offline."
-msgstr "Guías, respuestas y diagnóstico – también sin conexión."
-
 #: fm1companion/ui/pages/help.py:83
 msgid "Search the help …"
 msgstr "Buscar en la ayuda …"
-
-#: fm1companion/ui/pages/help.py:99
-msgid "Guides"
-msgstr "Guías"
 
 #: fm1companion/ui/pages/help.py:159
 #, python-brace-format
@@ -3953,30 +3815,6 @@ msgstr "Registro"
 msgid "FM-1 orange"
 msgstr "Naranja FM-1"
 
-#: fm1companion/ui/theme.py:25
-msgid "Breeze blue"
-msgstr "Azul Breeze"
-
-#: fm1companion/ui/theme.py:25
-msgid "Violet"
-msgstr "Violeta"
-
-#: fm1companion/ui/theme.py:26
-msgid "Green"
-msgstr "Verde"
-
-#: fm1companion/ui/theme.py:26
-msgid "Red"
-msgstr "Rojo"
-
-#: fm1companion/ui/theme.py:26
-msgid "Yellow"
-msgstr "Amarillo"
-
-#: fm1companion/ui/theme.py:26
-msgid "Turquoise"
-msgstr "Turquesa"
-
 #: fm1companion/ui/theme.py:28
 msgid "Automatic (light/dark like the system)"
 msgstr "Automático (claro/oscuro como el sistema)"
@@ -3988,10 +3826,6 @@ msgstr "Claro"
 #: fm1companion/ui/theme.py:28
 msgid "Dark"
 msgstr "Oscuro"
-
-#: fm1companion/ui/theme.py:29
-msgid "System style (KDE/Breeze)"
-msgstr "Estilo del sistema (KDE/Breeze)"
 
 #: fm1companion/editor_host.py:50
 #, python-brace-format
@@ -4178,10 +4012,6 @@ msgstr "Este emulador necesita mucha potencia de cálculo; la vista integrada pu
 #, python-brace-format
 msgid "This emulator needs a lot of computing power; the built-in view of this system (Qt {version}) is an older one and may be too slow for it – on a Raspberry Pi 5 it stayed silent there. “Open in Firefox” opens it in the regular browser, which is often faster."
 msgstr "Este emulador necesita mucha potencia de cálculo; la vista integrada de este sistema (Qt {version}) es una versión antigua y puede ser demasiado lenta para él – en una Raspberry Pi 5 se quedó en silencio allí. “Abrir en Firefox” lo abre en el navegador normal, que suele ser más rápido."
-
-#: fm1companion/ui/pages/simulator.py:85
-msgid "X0X has its own keys: white keys on Q–I and A–K, black keys on 1–0 and -, Space is PLAY, Z / X are OCT− / OCT+ (Z S X D C … do not play notes here)."
-msgstr "X0X tiene sus propias teclas: teclas blancas en Q–I y A–K, teclas negras en 1–0 y -, la barra espaciadora es PLAY, Z / X son OCT− / OCT+ (Z S X D C … aquí no tocan notas)."
 
 #: fm1companion/tools/updates.py:329
 msgid "The new version could not be stored."
@@ -4462,3 +4292,18 @@ msgstr "M-Flasher no se detiene. Desconecta el FM-1 (o apágalo); la app no inic
 #: fm1companion/flash/journal.py:93
 msgid "M-Flasher, started by a program window that has closed, is still running. Wait a minute; if it stays, switch the FM-1 off and on."
 msgstr "M-Flasher, iniciado por una ventana del programa que ya se cerró, sigue en marcha. Espera un minuto; si continúa, apaga y vuelve a encender el FM-1."
+
+msgid "Play with the mouse or with the keyboard: bottom row Y/Z S X D C V … = C to B, top row Q 2 W 3 E … one octave higher."
+msgstr "Toca con el ratón o con el teclado: fila inferior Y/Z S X D C V … = C a B, fila superior Q 2 W 3 E … una octava más alta."
+
+msgid "Tip: click into the keyboard, then play with Y/Z S X D C … and Q 2 W 3 E … For Melodee tracks 5–8 (MIDI tracks) choose the track's channel and “FM-1 sound generator” as target – or the FM-1 directly on channel 1–4."
+msgstr "Consejo: haz clic en el teclado y toca con Y/Z S X D C … y Q 2 W 3 E … Para las pistas 5–8 de Melodee (pistas MIDI) elige el canal de la pista y “Generador de sonido FM-1” como destino – o el FM-1 directamente en el canal 1–4."
+
+msgid "X0X has its own keys: white keys on Q–I and A–K, black keys on 1–0 and -, Space is PLAY, Z / X are OCT− / OCT+ (Y/Z S X D C … do not play notes here)."
+msgstr "X0X tiene sus propias teclas: teclas blancas en Q–I y A–K, teclas negras en 1–0 y -, la barra espaciadora es PLAY, Z / X son OCT− / OCT+ (Y/Z S X D C … aquí no tocan notas)."
+
+msgid "Press “Switch on” or play a key on the FM-1. Computer keyboard: Y/Z S X D C …"
+msgstr "Pulsa “Switch on” o toca una tecla en el FM-1. Teclado del ordenador: Y/Z S X D C …"
+
+msgid "{title} is running and switched on. Play: on the FM-1 or with the computer keyboard (Y/Z S X D C …)."
+msgstr "{title} está en ejecución y encendido. Tocar: en el FM-1 o con el teclado del ordenador (Y/Z S X D C …)."

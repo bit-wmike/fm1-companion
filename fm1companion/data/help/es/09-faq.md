@@ -84,8 +84,5 @@ La app muestra entonces un diálogo con *Guardar informe de errores*. El informe
 ajustes. Las credenciales, tu carpeta personal, el nombre de usuario y del ordenador, los nombres de los dispositivos y
 los números de serie se eliminan automáticamente, pero aún puede contener nombres de archivos y otros detalles – revísalo
 antes de publicarlo. Tú decides si lo compartes; nada se envía automáticamente. Para crear uno tú mismo: Ayuda ›
-Crear informe de errores. Para enviarlo, adjunta el archivo a una nueva incidencia (issue) en la página de incidencias
+Diagnóstico e informe de errores › Guardar informe de errores. Para enviarlo, adjunta el archivo a una nueva incidencia (issue) en la página de incidencias
 del proyecto en GitHub: <https://github.com/bit-wmike/fm1-companion/issues>.
-
-**¿Cómo recupero el aspecto antiguo?**
-Ver › Tema › *Estilo del sistema (KDE/Breeze)*. Iconos: Ajustes › Apariencia › *Tema del sistema (Breeze/Papirus)*.

@@ -301,7 +301,7 @@ catalog including thumbnails. Everything else happens only when you click.
   catalog (Firmware+ › "More") "Update the catalog automatically when opening" and "Load preview images from the
   internet". Or start with `FM1C_NO_NET=1 fm1-companion`: no automatic request at all; the catalog then uses the
   bundled data. What you start yourself (a download, "Reload") still goes to the network.
-* **Bug reports** (Help › Diagnostics › "Save bug report …") are a ZIP file on your computer. Nothing is ever sent
+* **Bug reports** (Help › Diagnostics and bug report › "Save bug report …") are a ZIP file on your computer. Nothing is ever sent
   by the app. Credentials, your home folder, user and computer name, device names, notes, serial numbers (except
   the last four characters), MAC addresses and Wi-Fi names are removed. File names and other details can remain –
   look through it before you post it.
