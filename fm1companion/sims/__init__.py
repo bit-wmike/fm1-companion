@@ -85,7 +85,7 @@ HEAVY_NOTE_OLD_QT = ("This emulator needs a lot of computing power; the built-in
                      "is an older one and may be too slow for it – on a Raspberry Pi 5 it stayed silent there. “Open "
                      "in Firefox” opens it in the regular browser, which is often faster.")
 X0X_KEYS = ("X0X has its own keys: white keys on Q–I and A–K, black keys on 1–0 and -, Space is PLAY, Z / X are "
-            "OCT− / OCT+ (Z S X D C … do not play notes here).")
+            "OCT− / OCT+ (Y/Z S X D C … do not play notes here).")
 # per page, by the start of its address (so the same page from the catalog or from “recently opened” gets it too):
 #   "heavy": True   needs a lot of computing power -> HEAVY_NOTE next to “Open in Firefox” and in the status line
 #   "note":  text   something the user must know about this page (its keys …)

@@ -10,7 +10,7 @@ from pathlib import Path
 
 from PyQt6.QtCore import Qt, pyqtSignal
 from PyQt6.QtWidgets import (QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFileDialog, QFormLayout,
-                             QHBoxLayout, QLabel, QLineEdit, QListWidget, QListWidgetItem, QMessageBox,
+                             QHBoxLayout, QLabel, QListWidget, QListWidgetItem, QMessageBox,
                              QPushButton, QSizePolicy, QSplitter, QTextBrowser, QTreeWidget, QTreeWidgetItem,
                              QVBoxLayout, QWidget)
 
@@ -965,45 +965,6 @@ def install_flow(parent, ctx, spec: firmware.FirmwareSpec, rel: firmware.Release
     return d.ok
 
 
-class AddFirmwareDialog(QDialog):
-    def __init__(self, parent=None):
-        super().__init__(parent)
-        self.setWindowTitle(_("Add firmware"))
-        f = QFormLayout(self)
-        self.name = QLineEdit()
-        self.repo = QLineEdit()
-        self.repo.setPlaceholderText(_("owner/repo on GitHub, e.g. charlesvestal/fm1-x0x"))
-        self.asset = QLineEdit()
-        # Translators: {ver} is typed literally by the user – keep it
-        self.asset.setPlaceholderText(_("Package name in the release, {{ver}} = version, e.g. x0x-{{ver}}.fwsc").format())
-        self.res = QLineEdit()
-        self.res.setPlaceholderText(_("optional: resource file, e.g. name-{{ver}}-res.bin").format())
-        self.desc = QLineEdit()
-        f.addRow(_("Name:"), self.name)
-        f.addRow(_("GitHub repo:"), self.repo)
-        f.addRow(_("Package:"), self.asset)
-        f.addRow(_("Resources:"), self.res)
-        f.addRow(_("Description:"), self.desc)
-        hint = QLabel(_("Every FM-1 firmware can be installed: the app uses the built-in installer and checks the "
-                        "package identity and update loader. Backups, projects and editor are only available for "
-                        "firmwares of the Felucca family with an editor protocol."))
-        hint.setWordWrap(True)
-        f.addRow(hint)
-        bb = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
-        bb.accepted.connect(self.accept)
-        bb.rejected.connect(self.reject)
-        f.addRow(bb)
-
-    def entry(self) -> dict | None:
-        name, repo, asset = self.name.text().strip(), self.repo.text().strip().strip("/"), self.asset.text().strip()
-        if not (name and re.fullmatch(r"[\w.-]+/[\w.-]+", repo) and "{ver}" in asset):
-            return None
-        key = re.sub(r"\W+", "", name.lower()) or "custom"
-        return {"key": key, "name": name, "repo": repo, "asset": asset, "resources": self.res.text().strip(),
-                "resource_tool": "tools/fm1_resources.py" if self.res.text().strip() else "",
-                "description": self.desc.text().strip()}
-
-
 # Translators: strftime format of a date (day.month.year in German)
 DATE_FORMAT = pgettext("date format", "%Y-%m-%d")
 
@@ -1030,9 +991,7 @@ class FirmwarePage(QWidget):
         self.ctx = ctx
         self.releases: dict[str, list[firmware.Release]] = {}
         lay = QVBoxLayout(self)
-        lay.addWidget(heading(_("Install & Versions"), _("Check versions, update or switch to another firmware. "
-                                                         "Every FM-1 firmware: with installation plan, checksum, dry "
-                                                         "run and the matching update loader.")))
+        lay.addWidget(heading(_("Install & Versions"), _("Check versions, update or switch firmware – always with a plan, checksum and the right update loader.")))
         split = QSplitter()
         lay.addWidget(split, 1)
 
@@ -1118,7 +1077,8 @@ class FirmwarePage(QWidget):
         self.b_refresh.clicked.connect(lambda: self.load_releases(force=True))
         self.chk_rc = QCheckBox(_("Show release candidates"))
         self.chk_rc.setChecked(ctx.settings.channel == "rc")
-        self.chk_rc.toggled.connect(self._fill)
+        self.chk_rc.setToolTip(_("The same setting as Settings › General › Update channel."))
+        self.chk_rc.toggled.connect(self._rc_toggled)
         self.b_local = QPushButton(icon("document-open"), _("Install own .fwsc file …"))
         self.b_local.clicked.connect(self._install_local)
         # flashmodel.py (pinned, German) names this button „Schrift & Werkssounds nachschreiben“; flash/texts.py
@@ -1263,6 +1223,18 @@ class FirmwarePage(QWidget):
                 self.notes.setPlainText(_("Releases could not be loaded: {error}").format(error=err))
         if self.ctx.firmware_key == key:
             self.updates_checked.emit(self.update_status())
+
+    def _rc_toggled(self, on: bool):
+        """one setting, two places: the checkbox here is the update channel of the settings (refinement review)"""
+        chan = "rc" if on else "stable"
+        if self.ctx.settings.channel != chan:
+            self.ctx.settings.channel = chan
+            config.save(self.ctx.settings)
+        self._fill()
+
+    def sync_channel(self):
+        """after the settings dialog: show its update channel here"""
+        self.chk_rc.setChecked(self.ctx.settings.channel == "rc")
 
     def _fill(self):
         s = self.current_spec()
@@ -1738,31 +1710,13 @@ class FirmwarePage(QWidget):
                                       "commit."), _("Run"), danger=True)
 
     def _add(self):
-        try:                                   # catalog workshop: link import (repo, release or .fwsc address)
-            from . import linkimport_dialog
-            dlg_cls = getattr(linkimport_dialog, "LinkImportDialog", None)
-        except ImportError:
-            dlg_cls = None
-        if dlg_cls is not None:
-            dlg = dlg_cls(self)
-            if dlg.exec() == QDialog.DialogCode.Accepted:
-                self._fill_catalog()
-                self.list_changed.emit()
-                self.ctx.message.emit(_("Firmware added – it is now in the list (nothing installed yet)."))
-            return
-        d = AddFirmwareDialog(self)
-        if d.exec() != QDialog.DialogCode.Accepted:
-            return
-        e = d.entry()
-        if not e:
-            show_error(self, _("Incomplete"), _("Please enter name, repo (owner/name) and package name with {{ver}}.").format())
-            return
-        s = self.ctx.settings
-        s.extra_firmwares = [x for x in s.extra_firmwares if x.get("key") != e["key"]] + [e]
-        config.save(s)
-        self._fill_catalog()
-        self.list_changed.emit()
-        self.ctx.message.emit(_("Firmware “{name}” added – nothing downloaded or installed yet.").format(name=e['name']))
+        """“Add firmware …”: the link import (GitHub repo, release or .fwsc address) – the same dialog as Firmware+ ›
+        Paste link"""
+        from .linkimport_dialog import LinkImportDialog
+        if LinkImportDialog(self).exec() == QDialog.DialogCode.Accepted:
+            self._fill_catalog()
+            self.list_changed.emit()
+            self.ctx.message.emit(_("Firmware added – it is now in the list (nothing installed yet)."))
 
     def _remove(self):
         sp = self.current_spec()

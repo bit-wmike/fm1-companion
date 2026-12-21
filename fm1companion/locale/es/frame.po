@@ -408,22 +408,6 @@ msgstr "&Ver"
 msgid "Sidebar"
 msgstr "Barra lateral"
 
-#: fm1companion/ui/main_window.py:466
-msgid "Sidebar: width"
-msgstr "Barra lateral: ancho"
-
-#: fm1companion/ui/main_window.py:469
-msgid "Automatic (by window width)"
-msgstr "Automático (según el ancho de la ventana)"
-
-#: fm1companion/ui/main_window.py:469
-msgid "Wide, with names"
-msgstr "Ancha, con nombres"
-
-#: fm1companion/ui/main_window.py:470
-msgid "Narrow, icons only"
-msgstr "Estrecha, solo iconos"
-
 #: fm1companion/ui/main_window.py:475
 msgid "Full screen"
 msgstr "Pantalla completa"
@@ -439,10 +423,6 @@ msgstr "Alejar"
 #: fm1companion/ui/main_window.py:479
 msgid "Normal size"
 msgstr "Tamaño normal"
-
-#: fm1companion/ui/main_window.py:480
-msgid "Theme"
-msgstr "Tema"
 
 #: fm1companion/ui/main_window.py:489
 msgid "Notifications …"
@@ -460,14 +440,6 @@ msgstr "Búsqueda de comandos …"
 msgid "Find pages, actions and help"
 msgstr "Encontrar páginas, acciones y ayuda"
 
-#: fm1companion/ui/main_window.py:494 fm1companion/ui/pages/help.py:196
-msgid "System check …"
-msgstr "Comprobación del sistema …"
-
-#: fm1companion/ui/main_window.py:495
-msgid "Check USB, power and audio for problems"
-msgstr "Comprobar USB, alimentación y audio en busca de problemas"
-
 #: fm1companion/ui/main_window.py:497
 msgid "&Help"
 msgstr "A&yuda"
@@ -479,14 +451,6 @@ msgstr "Centro de ayuda"
 #: fm1companion/ui/main_window.py:501
 msgid "Setup assistant …"
 msgstr "Asistente de configuración …"
-
-#: fm1companion/ui/main_window.py:502 fm1companion/ui/wizard.py:397
-msgid "What's new in 2.0"
-msgstr "Novedades de la 2.0"
-
-#: fm1companion/ui/main_window.py:504
-msgid "Create bug report …"
-msgstr "Crear informe de errores …"
 
 #: fm1companion/ui/main_window.py:505 fm1companion/ui/pages/help.py:108
 msgid "Diagnostics"
@@ -851,14 +815,6 @@ msgstr "Color personalizado"
 msgid "Choose custom color …"
 msgstr "Elegir color personalizado …"
 
-#: fm1companion/ui/settings_dialog.py:82
-msgid "App design (uniform)"
-msgstr "Diseño de la app (uniforme)"
-
-#: fm1companion/ui/settings_dialog.py:83
-msgid "System theme (Breeze/Papirus)"
-msgstr "Tema del sistema (Breeze/Papirus)"
-
 #: fm1companion/ui/settings_dialog.py:91
 msgid "when the window is in the background"
 msgstr "cuando la ventana está en segundo plano"
@@ -871,10 +827,6 @@ msgstr "siempre"
 msgid "never"
 msgstr "nunca"
 
-#: fm1companion/ui/settings_dialog.py:94
-msgid "Show splash screen"
-msgstr "Mostrar pantalla de bienvenida"
-
 #: fm1companion/ui/settings_dialog.py:96
 msgid "Theme:"
 msgstr "Tema:"
@@ -882,14 +834,6 @@ msgstr "Tema:"
 #: fm1companion/ui/settings_dialog.py:97
 msgid "Accent color:"
 msgstr "Color de acento:"
-
-#: fm1companion/ui/settings_dialog.py:98
-msgid "Icons:"
-msgstr "Iconos:"
-
-#: fm1companion/ui/settings_dialog.py:99
-msgid "Interface size:"
-msgstr "Tamaño de la interfaz:"
 
 #: fm1companion/ui/settings_dialog.py:100
 msgid "Desktop notifications:"
@@ -1340,14 +1284,6 @@ msgstr "Valores predeterminados"
 msgid "Puts the options in this window back to their default values (also appearance and recording). Folders, devices and your firmware list stay. Only saved with OK."
 msgstr "Devuelve las opciones de esta ventana a sus valores predeterminados (también apariencia y grabación). Las carpetas, los dispositivos y tu lista de firmwares se quedan. Solo se guarda con Aceptar."
 
-#: fm1companion/ui/settings_dialog.py:104
-msgid "Icons already shown change completely after restarting the app."
-msgstr "Los iconos ya mostrados cambian del todo solo al reiniciar la app."
-
-#: fm1companion/ui/settings_dialog.py:108
-msgid "Applies from the next start."
-msgstr "Se aplica a partir del próximo inicio."
-
 #: fm1companion/ui/settings_dialog.py:127
 msgid "Choosing another folder does not move existing files – move them yourself (with the app closed)."
 msgstr "Elegir otra carpeta no mueve los archivos existentes; muévelos tú (con la app cerrada)."
@@ -1384,35 +1320,6 @@ msgstr "Limpieza automática"
 #: fm1companion/ui/storage_tab.py:54
 msgid "clean up automatically (at most once a day, a minute after the start)"
 msgstr "limpiar automáticamente (como máximo una vez al día, un minuto después del inicio)"
-
-#: fm1companion/ui/storage_tab.py:67
-#: fm1companion/ui/storage_tab.py:68
-msgid " days"
-msgstr " días"
-
-#: fm1companion/ui/storage_tab.py:72
-msgid "Delete older log parts after:"
-msgstr "Borrar partes antiguas del registro tras:"
-
-#: fm1companion/ui/storage_tab.py:73
-msgid "Delete catalog images, sample pack downloads and temporary files after:"
-msgstr "Borrar imágenes del catálogo, descargas de paquetes de samples y archivos temporales tras:"
-
-#: fm1companion/ui/storage_tab.py:74
-msgid "Downloaded versions to keep per firmware:"
-msgstr "Versiones descargadas que conservar por firmware:"
-
-#: fm1companion/ui/storage_tab.py:75
-msgid "The newest versions stay, as well as the versions on your devices and the package of an interrupted installation."
-msgstr "Se conservan las versiones más recientes, las versiones de tus dispositivos y el paquete de una instalación interrumpida."
-
-#: fm1companion/ui/storage_tab.py:77
-msgid "Copies of installed packages to keep:"
-msgstr "Copias de paquetes instalados que conservar:"
-
-#: fm1companion/ui/storage_tab.py:78
-msgid "Editor versions to keep per firmware:"
-msgstr "Versiones del editor que conservar por firmware:"
 
 #: fm1companion/ui/storage_tab.py:79
 msgid "Clean up now"
@@ -1589,3 +1496,99 @@ msgstr "La app no puede escribir en {folders}. Para esta sesión usa una carpeta
 
 msgid "Recovery › Tools"
 msgstr "Recuperación › Herramientas"
+
+msgid "Complete backups of your FM-1 – look inside, compare and restore all or parts."
+msgstr "Copias de seguridad completas de tu FM-1: mira dentro, compara y restaura todo o por partes."
+
+msgid "simulated device (demo)"
+msgstr "dispositivo simulado (demo)"
+
+msgid "Check versions, update or switch firmware – always with a plan, checksum and the right update loader."
+msgstr "Comprueba versiones, actualiza o cambia de firmware: siempre con plan, suma de comprobación y el cargador de actualización adecuado."
+
+msgid "The same setting as Settings › General › Update channel."
+msgstr "El mismo ajuste que Ajustes › General › Canal de actualizaciones."
+
+msgid "What the connected device reports about itself (the editor pauses while this page is open)."
+msgstr "Lo que el dispositivo conectado informa sobre sí mismo (el editor se pausa mientras esta página está abierta)."
+
+msgid "Diagnostics and bug report …"
+msgstr "Diagnóstico e informe de errores …"
+
+msgid "System check (USB, power, audio), the app's state and log, save a bug report"
+msgstr "Comprobación del sistema (USB, alimentación, audio), estado y registro de la app, guardar un informe de errores"
+
+msgid "App & log"
+msgstr "App y registro"
+
+msgid "Your FM-1 at a glance."
+msgstr "Tu FM-1 de un vistazo."
+
+msgid "Look inside every backup, compare two states and restore only parts."
+msgstr "Mira dentro de cada copia, compara dos estados y restaura solo partes."
+
+msgid "Generate rhythms, chords, bass and melodies, listen on the FM-1 and write them into a pattern."
+msgstr "Genera ritmos, acordes, bajos y melodías, escúchalos en el FM-1 y escríbelos en un patrón."
+
+msgid "All FM-1 the app knows, with firmware history and backups – compare them and copy between them."
+msgstr "Todos los FM-1 que conoce la app, con historial de firmware y copias: compáralos y copia entre ellos."
+
+msgid "then also appears in the tab “Install & versions”, and its news in the tab “News”"
+msgstr "luego aparece también en la pestaña “Instalar y versiones”, y sus novedades en la pestaña “Novedades”"
+
+msgid "Filter"
+msgstr "Filtro"
+
+msgid "Guides and answers – also offline."
+msgstr "Guías y respuestas, también sin conexión."
+
+msgid "Firmware notes"
+msgstr "Notas de firmware"
+
+msgid "Everything between the app, the FM-1 and other MIDI devices: monitor, play, clock, controls, ports."
+msgstr "Todo lo que pasa entre la app, el FM-1 y otros dispositivos MIDI: monitor, tocar, reloj, controles, puertos."
+
+msgid "The 384 user slots of your FM-1 and your own preset library – back up, compare, restore, listen."
+msgstr "Las 384 ranuras de usuario de tu FM-1 y tu propia biblioteca de presets: guarda, compara, restaura, escucha."
+
+msgid "View and listen to projects and export them as a MIDI file."
+msgstr "Ve y escucha proyectos y expórtalos como archivo MIDI."
+
+msgid "FM-1 does not start or an installation was interrupted? Step by step back to a working device."
+msgstr "¿El FM-1 no arranca o se interrumpió una instalación? Paso a paso de vuelta a un dispositivo que funciona."
+
+msgid "Play FM-1 firmwares on the computer – the firmware's real code as WebAssembly."
+msgstr "Toca firmwares del FM-1 en el ordenador: el código real del firmware como WebAssembly."
+
+msgid "Plays Melodee's MIDI tracks 5–8 on the computer with FluidSynth and your sound fonts."
+msgstr "Reproduce las pistas MIDI 5–8 de Melodee en el ordenador con FluidSynth y tus sound fonts."
+
+msgid "The digital twin of your FM-1: refine here, export as WAV and write back to the FM-1."
+msgstr "El gemelo digital de tu FM-1: perfecciona aquí, exporta como WAV y vuelve a escribir en el FM-1."
+
+msgid "DX7 voices for every FM-1: collect banks, audition, send to the FM-1 and build your own."
+msgstr "Voces DX7 para cualquier FM-1: reúne bancos, escúchalos, envíalos al FM-1 y crea los tuyos."
+
+msgid "on the FM-1 “{name}”"
+msgstr "en el FM-1 “{name}”"
+
+msgid "Fetch projects from the FM-1, name and collect them, and play them back into any slot."
+msgstr "Trae proyectos del FM-1, ponles nombre, colecciónalos y vuelve a cargarlos en cualquier ranura."
+
+msgid "Records the FM-1 via USB audio – stereo or, with Melodee, four separate tracks."
+msgstr "Graba el FM-1 por audio USB: en estéreo o, con Melodee, en cuatro pistas separadas."
+
+msgid "Your samples: audition, trim, build kits, slice loops and upload them to the FM-1."
+msgstr "Tus samples: escucha, recorta, crea kits, trocea loops y súbelos al FM-1."
+
+msgid "Problems with USB, power, audio or the app itself."
+msgstr "Problemas con USB, alimentación, audio o la propia app."
+
+msgid "A ZIP file with the log and the versions, to attach to a GitHub issue."
+msgstr "Un archivo ZIP con el registro y las versiones, para adjuntar a una incidencia de GitHub."
+
+msgid "Removes log parts and temporary files (catalog images, sample pack downloads) older than {days} days, keeps the {packages} newest copies of installed packages and the {editors} newest editor versions per firmware. Downloaded firmware versions, your data and backups are never removed automatically."
+msgstr "Elimina partes del registro y archivos temporales (imágenes del catálogo, descargas de packs de samples) con más de {days} días, conserva las {packages} copias más recientes de los paquetes instalados y las {editors} versiones más recientes del editor por firmware. Las versiones de firmware descargadas, tus datos y las copias de seguridad nunca se eliminan automáticamente."
+
+msgid "Play MIDI files from your computer into patterns of an FM-1 track."
+msgstr "Carga archivos MIDI de tu ordenador en patrones de una pista del FM-1."

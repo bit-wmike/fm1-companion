@@ -25,9 +25,7 @@ class ProjectsPage(QWidget):
         self.ctx = ctx
         self.slots: list[projects.SlotInfo] = []
         lay = QVBoxLayout(self)
-        lay.addWidget(heading(_("Projects"), _("Fetch projects from the active FM-1 to the computer, view and listen to "
-                                               "them, name them, collect them and play them back into any slot – also "
-                                               "onto another FM-1 with the same firmware.")))
+        lay.addWidget(heading(_("Projects"), _("Fetch projects from the FM-1, name and collect them, and play them back into any slot.")))
         self.badge = DeviceBadge(ctx, _("On the left you see the slots of"))
         lay.addWidget(self.badge)
         split = QSplitter()
@@ -579,8 +577,9 @@ class ProjectsPage(QWidget):
                 path=pf.path, source=m.get('source', ''), format=m.get('kind', '')))
             self.lib.addTopLevelItem(it)
         for c in range(8):
-            if c != 5:
-                self.lib.resizeColumnToContents(c)
+            self.lib.resizeColumnToContents(c)
+        # the note: as wide as its text (at most 200 px), so “Tempo” and “Length” stay in view (refinement review)
+        self.lib.setColumnWidth(5, min(200, max(60, self.lib.columnWidth(5))))
         if hasattr(self, "lib_empty"):
             self.lib_empty.setVisible(self.lib.topLevelItemCount() == 0)
 

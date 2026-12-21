@@ -360,8 +360,7 @@ class StudioPage(QWidget):
         self.last_export: Path | None = None
         lay = QVBoxLayout(self)
         lay.setContentsMargins(0, 0, 0, 0)
-        lay.addWidget(heading(_("Studio"), _("The digital twin of your FM-1: the same firmware, the same sound – refine "
-                                             "here, output as WAV and write back to the FM-1.")))
+        lay.addWidget(heading(_("Studio"), _("The digital twin of your FM-1: refine here, export as WAV and write back to the FM-1.")))
         # ---- Source
         self.b_fetch = button(_("Fetch from FM-1"), ("go-down", "document-import"), "primary", self.fetch_from_device)
         self.b_backup = button(_("Open from backup …"), ("document-open",), "", lambda: self.open_backup(),
@@ -407,7 +406,7 @@ class StudioPage(QWidget):
         else:
             pl.addWidget(label(_("The studio needs Qt WebEngine: {command}").format(
                 command="sudo apt install python3-pyqt6.qtwebengine")))
-        self.keys_hint = label(_("Play: mouse, computer keyboard (Z S X D C … and Q 2 W 3 E …), MIDI keyboard. "
+        self.keys_hint = label(_("Play: mouse, computer keyboard (Y/Z S X D C … and Q 2 W 3 E …), MIDI keyboard. "
                                  "Space: start/stop. Knobs: drag or mouse wheel."), "muted")
         pl.addWidget(self.keys_hint)
         self.body.addWidget(self.panel_box, 3)

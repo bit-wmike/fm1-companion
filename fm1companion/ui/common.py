@@ -155,29 +155,18 @@ def bundled_icon(name: str) -> QIcon:
     return QIcon(_TintEngine(lname, tint))
 
 
-def icon_mode() -> str:
-    """'app' (built-in icons first) or 'system' (desktop theme first)."""
-    try:
-        from .. import config
-        return config.module("rahmen", {}).get("icons", "app")
-    except Exception:  # noqa: BLE001
-        return "app"
-
-
 def icon_cache_clear():
     _icon_cache.clear()
 
 
 def icon(*names: str) -> QIcon:
-    """first available icon. Default: uniform built-in set (Lucide, in the design's text
-    color); the setting 'Icons: system theme' prefers Breeze/Papirus. Unknown names
-    fall back to the desktop theme."""
-    key = (icon_mode(),) + names
+    """first available icon: the uniform built-in set (Lucide, in the design's text color); unknown names fall back
+    to the desktop theme."""
+    key = names
     if key in _icon_cache:
         return _icon_cache[key]
-    order = ("theme", "app") if key[0] == "system" else ("app", "theme")
     res = QIcon()
-    for how in order:
+    for how in ("app", "theme"):
         for n in names:
             ic = bundled_icon(n) if how == "app" else QIcon.fromTheme(n)
             if not ic.isNull():

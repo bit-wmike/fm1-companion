@@ -187,8 +187,7 @@ class RecoveryPage(QWidget):
         self.flash_seen.connect(self._flash_seen)
         self.journal = fj.Journal()
         outer = QVBoxLayout(self)
-        outer.addWidget(heading(_("Recovery"), _("FM-1 does not start, is stuck in update mode, or an installation was "
-                                                 "interrupted? Step by step back to a working device.")))
+        outer.addWidget(heading(_("Recovery"), _("FM-1 does not start or an installation was interrupted? Step by step back to a working device.")))
         area = QScrollArea()
         area.setWidgetResizable(True)
         body = QWidget()

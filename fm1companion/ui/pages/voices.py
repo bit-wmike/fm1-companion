@@ -216,9 +216,7 @@ class VoicesPage(QWidget):
         self.render_seq = 0
         self.last_render = None
         lay = QVBoxLayout(self)
-        lay.addWidget(heading(_("FM Voices"), _("DX7 voices for Melodee's FM6 engine and every FM-1: collect "
-                                                "banks, audition them on the computer, send them to the FM-1, build your own "
-                                                "banks and create new sounds. Folder: FM-1/DX7 (watched).")))
+        lay.addWidget(heading(_("FM Voices"), _("DX7 voices for every FM-1: collect banks, audition, send to the FM-1 and build your own.")))
         self.state = QLabel("")
         self.state.setWordWrap(True)
         lay.addWidget(self.state)

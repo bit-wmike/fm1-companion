@@ -36,6 +36,9 @@ from .i18n import N_, _
 
 DEFAULTS = {"auto": True, "log_days": 30, "firmware_keep": 0, "packages_keep": 3, "editor_keep": 2,
             "cache_days": 30, "last_auto": 0.0}
+# the cleanup rules are fixed values (the refinement review removed their five settings); only “clean up
+# automatically” can be switched off
+RULES = {k: DEFAULTS[k] for k in ("log_days", "cache_days", "firmware_keep", "packages_keep", "editor_keep")}
 DAY = 86400.0
 TEMP_PREFIX = "fm1c-"
 # bug reports are named in the UI language (ui/crash.default_report_name): en, de, es
@@ -671,8 +674,8 @@ def _older(items, days: float, now: float) -> list[Path]:
 
 
 def auto_clean(cfg: dict | None = None, now: float | None = None) -> Result:
-    """The automatic cleanup with the settings in modules["storage"] (or cfg)."""
-    cfg = {**DEFAULTS, **(cfg if cfg is not None else settings())}
+    """The automatic cleanup with the fixed RULES (or the rules in cfg, for tests)."""
+    cfg = {**DEFAULTS, **(cfg if cfg is not None else {**settings(), **RULES})}
     now = now or time.time()
     res = Result()
     if install_running():

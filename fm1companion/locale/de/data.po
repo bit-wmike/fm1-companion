@@ -204,10 +204,6 @@ msgstr "Automatisches Backup"
 msgid "Backups"
 msgstr "Backups"
 
-#: fm1companion/ui/backups_page.py:292
-msgid "Complete backups (running music, all projects, user presets, settings). Same format as the web editor – files are interchangeable. Look inside, compare and restore parts: in the tab <b>Browse & Compare</b>."
-msgstr "Komplette Sicherungen (laufende Musik, alle Projekte, User-Presets, Einstellungen). Gleiches Format wie der Web-Editor – Dateien sind austauschbar. Hineinschauen, vergleichen und Teile zurückspielen: im Reiter <b>Durchsuchen & Vergleichen</b>."
-
 #: fm1companion/ui/backups_page.py:296
 msgid "Show backups of all devices"
 msgstr "Backups aller Geräte zeigen"
@@ -829,10 +825,6 @@ msgstr[1] "{n} Teile auf dem FM-1 zurückgespielt."
 #: fm1companion/ui/pages/backup_browser.py:753
 msgid "Backup Browser"
 msgstr "Backup-Browser"
-
-#: fm1companion/ui/pages/backup_browser.py:134
-msgid "Look inside every backup: projects, all 384 preset slots, settings. Compare two states and restore only parts."
-msgstr "In jedes Backup hineinschauen: Projekte, alle 384 Preset-Plätze, Einstellungen. Zwei Stände vergleichen und nur Teile zurückspielen."
 
 #: fm1companion/ui/pages/backup_browser.py:144
 msgid "Backups of which device?"
@@ -2277,10 +2269,6 @@ msgstr "Weiter …"
 msgid "Devices"
 msgstr "Geräte"
 
-#: fm1companion/ui/pages/devices.py:115
-msgid "All FM-1 the app knows – with firmware history and backups. Compare two devices and copy projects/presets from one to the other."
-msgstr "Alle FM-1, die die App kennt – mit Firmware-Verlauf und Backups. Zwei Geräte vergleichen und Projekte/Presets von einem aufs andere kopieren."
-
 #: fm1companion/ui/pages/devices.py:121
 msgid "Compare and copy"
 msgstr "Vergleichen und kopieren"
@@ -2729,10 +2717,6 @@ msgstr "Umbenannt in „{name}“."
 msgid "Overview"
 msgstr "Übersicht"
 
-#: fm1companion/ui/overview.py:36
-msgid "Your FM-1 at a glance. Several devices? Switch at the top left."
-msgstr "Dein FM-1 auf einen Blick. Mehrere Geräte? Oben links umschalten."
-
 #: fm1companion/ui/overview.py:50 fm1companion/ui/fm1_page.py:27
 #: fm1companion/ui/fm1_page.py:222
 msgid "Firmware:"
@@ -2980,10 +2964,6 @@ msgstr "Sample-Slots:"
 #: fm1companion/ui/fm1_page.py:35
 msgid "Full backup:"
 msgstr "Komplett-Backup:"
-
-#: fm1companion/ui/fm1_page.py:76
-msgid "What the connected device reports about itself. While this page is open, the editor pauses; when you switch back it reconnects by itself."
-msgstr "Was das angeschlossene Gerät über sich meldet. Solange diese Seite offen ist, pausiert der Editor; beim Zurückwechseln verbindet er sich von selbst."
 
 #: fm1companion/ui/fm1_page.py:78 fm1companion/ui/fm1_page.py:238
 msgid "No FM-1 connected."

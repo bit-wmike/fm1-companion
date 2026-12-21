@@ -44,11 +44,7 @@ class ComposePage(QWidget):
         self.history = EditHistory()              # undo/redo for all edits on the computer
         self._restoring = False
         lay = QVBoxLayout(self)
-        lay.addWidget(heading(_("Compose"), _("Generate ideas instead of typing steps: Euclidean rhythms, chord "
-                                              "progressions, bass, arpeggios and melodies. Preview – directly on the "
-                                              "FM-1 with the sound of the target track –, adjust in the piano roll "
-                                              "(Ctrl+Z / Ctrl+Shift+Z), then write into a pattern on the FM-1 – it is "
-                                              "read first so you can undo it.")))
+        lay.addWidget(heading(_("Compose"), _("Generate rhythms, chords, bass and melodies, listen on the FM-1 and write them into a pattern.")))
         split = QSplitter(Qt.Orientation.Horizontal)
         self.split = split
         self.left = self._build_left()
@@ -99,7 +95,7 @@ class ComposePage(QWidget):
         self.seed = _spin(1, 99999, 1, "", _("Random seed: same value = same result"))
         seedrow = QHBoxLayout()
         seedrow.addWidget(self.seed, 1)
-        seedrow.addWidget(button(_("Roll dice"), ("roll", "media-playlist-shuffle"), slot=self._reseed,
+        seedrow.addWidget(button(_("Roll dice"), ("media-playlist-shuffle",), slot=self._reseed,
                                  tooltip=_("draw a new seed and generate again")))
         f.addRow(_("Key:"), self.key)
         f.addRow(_("Scale:"), self.scale)

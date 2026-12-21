@@ -143,8 +143,7 @@ class BackupBrowserPage(QWidget):
         self.other: BI.Report | None = None
         self.metas: list[AB.Meta] = []
         lay = QVBoxLayout(self)
-        lay.addWidget(heading(_("Backup Browser"), _("Look inside every backup: projects, all 384 preset slots, "
-                                                       "settings. Compare two states and restore only parts.")))
+        lay.addWidget(heading(_("Backup Browser"), _("Look inside every backup, compare two states and restore only parts.")))
         split = QSplitter()
         lay.addWidget(split, 1)
 

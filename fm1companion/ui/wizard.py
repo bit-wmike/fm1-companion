@@ -1,19 +1,18 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Setup wizard (first start, re-run any time via Help) and “What's new in 2.0”."""
+"""Setup wizard (first start, re-run any time via Help)."""
 from __future__ import annotations
 
 from pathlib import Path
 
 from PyQt6.QtCore import Qt, QTimer
 from PyQt6.QtGui import QGuiApplication
-from PyQt6.QtWidgets import (QButtonGroup, QComboBox, QDialog, QFileDialog, QFrame, QGridLayout, QHBoxLayout, QLabel,
-                             QLineEdit, QListWidget, QPushButton, QRadioButton, QScrollArea, QVBoxLayout, QWidget,
-                             QWizard, QWizardPage)
+from PyQt6.QtWidgets import (QButtonGroup, QComboBox, QFileDialog, QHBoxLayout, QLabel,
+                             QLineEdit, QListWidget, QPushButton, QRadioButton, QVBoxLayout, QWizard, QWizardPage)
 
-from .. import SUITE_NAME, __version__, config, diag
+from .. import SUITE_NAME, config, diag
 from . import theme
-from .common import heading, icon
-from ..i18n import N_, _, pgettext
+from .common import icon
+from ..i18n import _, pgettext
 
 
 def _p(text: str, role: str = "") -> QLabel:
@@ -86,7 +85,6 @@ class _Folder(QWizardPage):
 
     def validatePage(self) -> bool:
         """The folder must be creatable and writable – otherwise the wizard stays here and says why."""
-        import os
         root = Path(self.edit.text().strip() or "~").expanduser()
         try:
             root.mkdir(parents=True, exist_ok=True)
@@ -298,9 +296,6 @@ class _Done(QWizardPage):
         lay.addWidget(_p(_("<ul><li><b>Ctrl+K</b> – find everything</li><li><b>Ctrl+B</b> – "
                            "backup</li><li><b>F1</b> – help</li></ul>At the bottom right you see "
                            "compactly how your computer is doing – a click opens the system check.")))
-        self.tour = QPushButton(icon("help-hint"), _("What's new in 2.0?"))
-        self.tour.clicked.connect(lambda: QTimer.singleShot(0, wz.window.open_whats_new) if wz.window else None)
-        lay.addWidget(self.tour, 0, Qt.AlignmentFlag.AlignLeft)
         lay.addStretch(1)
 
 
@@ -349,35 +344,6 @@ class FirstRunWizard(QWizard):
         super().reject()
 
 
-# ---------------------------------------------------------------- What's new ---
-# (title, text, icon, possible page keys/module names)
-NEWS = [
-    (N_("Studio"), N_("The digital twin of your FM-1: the same firmware on the computer – play, export as WAV "
-                  "(also single tracks) for Logic/Audacity and write back to the FM-1."), "audio-lines", ("studio",)),
-    (N_("Firmware+"), N_("All firmwares in one place: catalog with everything there is for the FM-1, plus "
-                     "install, switch versions and back to the original."), "compass", ("discover", "catalog")),
-    (N_("Recovery"), N_("Step by step back from update mode – even if the display stays dark."), "life-buoy",
-     ("recovery",)),
-    (N_("Simulator"), N_("Play FM-1 firmwares directly on the computer, without a device."), "monitor-play", ("simulator",)),
-    (N_("Presets"), N_("Browse, back up, swap and restore all user presets."), "library", ("presets",)),
-    (N_("FM Voices"), N_("Import DX7 sounds and bring them to the FM-1 as FM voices."), "audio-lines", ("voices",)),
-    (N_("MIDI"), N_("Connect ports, monitor, send clock."), "piano", ("midi",)),
-    (N_("Sound Module"), N_("Make the MIDI tracks 5–8 audible – with FluidSynth on the computer."), "speaker", ("soundmodule",)),
-    (N_("Projects › View & export"), N_("View projects as tracks and patterns and export them as MIDI."), "list-music",
-     ("project_view", "projectview")),
-    (N_("Compose"), N_("Generate ideas, chords and patterns and play them on the device."), "pen-tool", ("compose",)),
-    (N_("Backups › Browse"), N_("Look into backups, compare, extract parts."), "archive",
-     ("backup_browser", "backupbrowser")),
-    (N_("Devices"), N_("All your FM-1 with profile, colour and history."), "keyboard-music", ("devices",)),
-    (N_("Help Center"), N_("Guides, FAQ and diagnostics – also offline. F1."), "book-open", ("help",)),
-    (N_("Command search"), N_("Ctrl+K: every page, every action, every help topic via the keyboard."), "command", ("@palette",)),
-    (N_("System check"), N_("Finds loose contacts, under-voltage and USB audio errors in the kernel log."), "activity",
-     ("@syscheck",)),
-    (N_("New design"), N_("Light, dark or automatic – with accent colour and consistent icons."), "palette",
-     ("@settings",)),
-]
-
-
 def find_page(window, candidates) -> str | None:
     """Find the page key: directly or via the page's module name (ui/pages/<name>.py)."""
     for c in candidates:
@@ -390,76 +356,4 @@ def find_page(window, candidates) -> str | None:
     return None
 
 
-class WhatsNewDialog(QDialog):
-    def __init__(self, window):
-        super().__init__(window)
-        self.window = window
-        self.setWindowTitle(_("What's new in 2.0"))
-        self.resize(860, 620)
-        lay = QVBoxLayout(self)
-        lay.addWidget(heading(_("New in the {suite} {version}").format(suite=SUITE_NAME, version=__version__),
-                              _("A lot is a lot, more is better: everything for the FM-1 now in one app. "
-                                "A click on a card opens the area.")))
-        scroll = QScrollArea()
-        scroll.setWidgetResizable(True)
-        body = QWidget()
-        grid = QGridLayout(body)
-        grid.setSpacing(12)
-        scroll.setWidget(body)
-        lay.addWidget(scroll, 1)
-        self.cards: dict[str, QPushButton | None] = {}
-        n = 0
-        for title, text, ic, cands in NEWS:
-            target = self._target(cands)
-            card = QFrame()
-            card.setObjectName("Tile")
-            v = QVBoxLayout(card)
-            h = QHBoxLayout()
-            il = QLabel()
-            il.setPixmap(icon(ic).pixmap(22, 22))
-            h.addWidget(il)
-            title = _(title)
-            t = QLabel(title)
-            t.setProperty("role", "cardTitle")
-            h.addWidget(t, 1)
-            v.addLayout(h)
-            v.addWidget(_p(_(text), "muted"))
-            if target:
-                b = QPushButton(_("Open"))
-                b.setProperty("variant", "flat")
-                b.clicked.connect(lambda _c=False, tg=target: self._open(tg))
-                v.addWidget(b, 0, Qt.AlignmentFlag.AlignLeft)
-                self.cards[title] = b
-            else:
-                v.addWidget(_p(_("not included in this edition"), "small"))
-                self.cards[title] = None
-            grid.addWidget(card, n // 3, n % 3)
-            n += 1
-        row = QHBoxLayout()
-        row.addStretch(1)
-        ok = QPushButton(_("Let's go"))
-        ok.setProperty("variant", "primary")
-        ok.setDefault(True)
-        ok.clicked.connect(self.accept)
-        row.addWidget(ok)
-        lay.addLayout(row)
-
-    def _target(self, cands):
-        if cands and cands[0].startswith("@"):
-            return cands[0]
-        return find_page(self.window, cands)
-
-    def _open(self, target: str):
-        self.accept()
-        w = self.window
-        if target == "@palette":
-            w.open_palette()
-        elif target == "@syscheck":
-            w.open_syscheck()
-        elif target == "@settings":
-            w._settings()
-        else:
-            w.go(target)
-
-
-__all__ = ["FirstRunWizard", "WhatsNewDialog", "find_page", "Path"]
+__all__ = ["FirstRunWizard", "find_page", "Path"]

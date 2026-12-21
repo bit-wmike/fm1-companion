@@ -10,10 +10,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: fm1companion/ui/samples_page.py:39
-msgid "Your samples from anywhere on the computer: audition, trim and build them into kits, slice loops, record yourself, download free packs. Upload: Skiff (3 slots), SLOOP (4) and FM1 Open (8 slots, together ~19.5 s). Melodee from 1.5 has no sample slots."
-msgstr "Deine Samples von überall auf dem Rechner, vorhören, zuschneiden und zu Kits bauen, Loops zerschneiden, selbst aufnehmen, freie Pakete laden. Hochladen: Skiff (3 Slots), SLOOP (4) und FM1 Open (8 Slots, gemeinsam ~19,5 s). Melodee ab 1.5 hat keine Sample-Slots."
-
 #: fm1companion/ui/samples_page.py:47
 msgid "Library && Kits"
 msgstr "Bibliothek && Kits"
@@ -1089,10 +1085,6 @@ msgstr "Nicht geschrieben: {error}"
 msgid "Writing, renaming and deleting save to the flash of the FM-1 and <b>stop playback for this</b>. Favourites you change during playback are saved by the FM-1 only after STOP."
 msgstr "Schreiben, Umbenennen und Löschen speichern im Flash des FM-1 und <b>stoppen dafür die Wiedergabe</b>. Favoriten, die du während der Wiedergabe änderst, speichert das FM-1 erst nach STOP."
 
-#: fm1companion/ui/pages/presets.py:48
-msgid "The 384 user slots of your FM-1 (Melodee from 1.5) and your own preset library in the folder FM-1/Presets – back up, compare, restore, listen."
-msgstr "Die 384 User-Plätze deines FM-1 (Melodee ab 1.5) und deine eigene Preset-Bibliothek im Ordner FM-1/Presets – sichern, vergleichen, zurückspielen, anhören."
-
 #: fm1companion/ui/pages/presets.py:55 fm1companion/ui/samplepacks_tab.py:74
 msgid "Cancel"
 msgstr "Abbrechen"
@@ -1963,10 +1955,6 @@ msgstr "Algorithmus {alg}"
 #: fm1companion/ui/pages/voices.py:201
 msgid "Envelopes (carriers bold)"
 msgstr "Hüllkurven (Träger kräftig)"
-
-#: fm1companion/ui/pages/voices.py:219
-msgid "DX7 voices for Melodee's FM6 engine and every FM-1: collect banks, audition them on the computer, send them to the FM-1, build your own banks and create new sounds. Folder: FM-1/DX7 (watched)."
-msgstr "DX7-Voices für die FM6-Engine von Melodee und jedes FM-1: Bänke sammeln, im Rechner anhören, ans FM-1 schicken, eigene Bänke bauen und neue Klänge erzeugen. Ordner: FM-1/DX7 (wird beobachtet)."
 
 #: fm1companion/ui/pages/voices.py:226
 msgid "Search all banks: name, bank, “alg 5”, tag …  (Ctrl+F)"
@@ -3810,10 +3798,6 @@ msgstr "Eigener Klang: {name}"
 #: fm1companion/ui/pages/soundmodule.py:79
 msgid "Drums (General MIDI)"
 msgstr "Schlagzeug (General MIDI)"
-
-#: fm1companion/ui/pages/soundmodule.py:105
-msgid "Melodee's MIDI tracks 5–8 make no sound on the FM-1 – they send via USB MIDI (track N starts on channel N). Here the Pi plays them with FluidSynth: General MIDI sounds or your own samples."
-msgstr "Melodees MIDI-Spuren 5–8 machen am FM-1 keinen Ton – sie senden über USB-MIDI (Spur N startet auf Kanal N). Hier spielt der Pi sie mit FluidSynth: General-MIDI-Klänge oder deine eigenen Samples."
 
 #: fm1companion/ui/pages/soundmodule.py:116
 msgid "FluidSynth is not installed"

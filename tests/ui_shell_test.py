@@ -99,7 +99,7 @@ w = None
 def flow():
     global w
     # ---- theme
-    for mode in ("light", "dark", "auto", "system"):
+    for mode in ("light", "dark", "auto"):
         qt_msgs.clear()
         theme.apply(app, mode)
         bad = [m for m in qt_msgs if "style" in m.lower() or "parse" in m.lower()]
@@ -179,6 +179,10 @@ def flow():
     toast.action_button.click()
     check(acted == [1], "toast action run")
     check(w.notifications.unread() >= 2 and w.bell.text() != "", "bell shows unread ones")
+    k = w.notifications.unread()
+    w.notify("Gespeichert", "success")
+    w.notify("Nur eine Info", "info")
+    check(w.notifications.unread() == k, "the bell counts only important notices (warnings, errors, questions)")
     w.show_notifications()
     check(w.notifications.unread() == 0, "history opened → read")
 
@@ -247,7 +251,11 @@ def flow():
     hp = w.page("help")
     check(hp.list.count() >= 10, f"{hp.list.count()} help topics")
     check("FM-1 anschließen" in hp.browser.toPlainText(), "Getting started rendered")
+    check(hp.notes_header is not None and hp.notes_header.text() == "Firmware-Notizen"
+          and hp.list.row(hp.notes_header) > hp.list.count() - 6, "help: firmware notes in their own group at the end")
     for i in range(hp.list.count()):
+        if hp.list.item(i) is hp.notes_header:
+            continue
         hp.list.setCurrentRow(i)
         if len(hp.browser.toPlainText()) < 200:
             check(False, f"help topic {hp.list.item(i).text()} empty")
@@ -279,10 +287,17 @@ def flow():
     check("zz_kaputt" in r.stdout and "absichtlich kaputt" in r.stdout, f"diagnostics show the load error {r.stderr[-300:]}")
     shutil.rmtree(tmp, ignore_errors=True)
     w.open_help("diagnose")
-    check(hp.tabs.currentWidget() is hp.diag and "Versionen" in hp.diag.info.toPlainText(), "diagnostics tab in the window")
+    dg = w._syscheck
+    check(dg.tabs.currentWidget() is dg.app_view and "Versionen" in dg.app_view.info.toPlainText(),
+          "diagnostics: one window with the system check and “App & log” (refinement review)")
+    check(dg.b_report.isVisibleTo(dg) and dg.tabs.count() == 2, "… and the bug report button")
+    hm = w.menuBar().actions()[-1].menu()
+    check(sum(1 for a in hm.actions() if "Diagnose" in a.text() or "Fehlerbericht" in a.text()) == 1,
+          "one Help menu entry for diagnostics and the bug report")
+    dg.close()
 
     # ---- setup wizard
-    from fm1companion.ui.wizard import FirstRunWizard, WhatsNewDialog
+    from fm1companion.ui.wizard import FirstRunWizard
     wz = FirstRunWizard(ctx, w)
     wz.show()
     newroot = home / "NeuerOrdner"
@@ -307,12 +322,8 @@ def flow():
     check(s2.user_root == str(newroot) and s2.channel == "stable" and s2.theme == "dark" and str(home / "po") in s2.sample_roots,
           "wizard saves folder, channel, theme")
     check(ctx.profile.name == "Studio-FM-1" and theme.prefs()["wizard_done"], "device named, wizard done")
-    wn = WhatsNewDialog(w)
-    check(wn.cards["Hilfe-Center"] is not None and wn.cards["Befehlssuche"] is not None, "what's new: existing areas")
-    check(all(v is None for k, v in wn.cards.items() if k in ("Simulator",)) or w.page("simulator") is not None,
-          "what's new: missing pages tolerated")
-    wn.cards["Hilfe-Center"].click()
-    check(w.stack.currentWidget() is w.page("help"), "card opens the page")
+    check(not hasattr(w, "open_whats_new") and not any("2.0" in a.text() for a in w.menuBar().actions()[-1].menu().actions()),
+          "no outdated “What's new in 2.0” window or menu entry (refinement review)")
 
     # ---- view, about, shortcuts
     w.toggle_sidebar(False)

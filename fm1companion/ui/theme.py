@@ -4,8 +4,8 @@
 Modes (Settings.theme):
   * "auto"   – app design, light or dark like the system (default since 2.0)
   * "light" / "dark" – app design forced (Fusion + own stylesheet)
-  * "system" – style and colors of the desktop (KDE/Breeze); only our own building blocks
-               (sidebar, cards, headings, notices) get a light stylesheet.
+  (the former "system" mode – the desktop's KDE/Breeze style – was removed in the refinement review; a saved
+  "system" becomes "auto")
 
 Pages don't need to do anything: heading(), Card(), buttons, tables … are styled globally.
 Button variants via the property ``variant`` (primary | secondary | danger | flat),
@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import hashlib
 import os
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 
 from PyQt6.QtCore import QPointF, QRectF, Qt
 from PyQt6.QtGui import QColor, QFont, QGuiApplication, QPainter, QPainterPath, QPalette, QPen, QPixmap
@@ -23,11 +23,9 @@ from PyQt6.QtWidgets import QApplication, QStyleFactory
 
 from ..i18n import _
 
-ACCENTS = [(_("FM-1 orange"), "#ff7a1a"), (_("Breeze blue"), "#3daee9"), (_("Violet"), "#9b6bff"),
-           (_("Green"), "#2ecc71"), (_("Red"), "#ef4f5f"), (_("Yellow"), "#f5b82e"), (_("Turquoise"), "#1abc9c")]
+ACCENTS = [(_("FM-1 orange"), "#ff7a1a")]     # (plus “Custom color …” in the settings; refinement review)
 DEFAULT_ACCENT = "#ff7a1a"
-MODES = [("auto", _("Automatic (light/dark like the system)")), ("light", _("Light")), ("dark", _("Dark")),
-         ("system", _("System style (KDE/Breeze)"))]
+MODES = [("auto", _("Automatic (light/dark like the system)")), ("light", _("Light")), ("dark", _("Dark"))]
 
 _system_palette: QPalette | None = None
 _system_style: str = ""
@@ -95,7 +93,6 @@ class Tokens:
     info: str
     tooltip: str
     tooltip_text: str
-    native: bool = False
 
 
 def make_tokens(dark: bool, accent: str = DEFAULT_ACCENT) -> Tokens:
@@ -128,19 +125,6 @@ def make_tokens(dark: bool, accent: str = DEFAULT_ACCENT) -> Tokens:
         soft = mix("#ffffff", accent, 0.20)
         on_danger = "#ffffff"
     return Tokens(dark=dark, accent=fill, on_accent=on, accent_fg=fg, accent_soft=soft, on_danger=on_danger, **t)
-
-
-def tokens_from_palette(pal: QPalette, accent: str | None = None) -> Tokens:
-    """Tokens for the system style: derived from the desktop palette."""
-    win = pal.color(QPalette.ColorRole.Window).name()
-    dark = QColor(win).lightness() < 128
-    base = make_tokens(dark, accent or pal.color(QPalette.ColorRole.Highlight).name())
-    text = pal.color(QPalette.ColorRole.WindowText).name()
-    return replace(base, bg=win, panel=mix(win, "#000000" if not dark else "#000000", 0.04 if not dark else 0.18),
-                   card=pal.color(QPalette.ColorRole.Base).name(), field=pal.color(QPalette.ColorRole.Base).name(),
-                   text=text, muted=_towards(mix(text, win, 0.35), text, win, 4.5),
-                   border=mix(win, text, 0.16), hover=mix(win, text, 0.08), pressed=mix(win, text, 0.14),
-                   native=True)
 
 
 def current() -> Tokens:
@@ -225,7 +209,7 @@ def _draw(name: str, col: str, size: int = 32) -> str:
 
 # ------------------------------------------------------------ Stylesheet ---
 def stylesheet(t: Tokens, pt: float) -> str:
-    """full app design (t.native=False) or a light stylesheet for the system style."""
+    """the full app design"""
     h1, h2, small = pt * 1.75, pt * 1.15, max(7.0, pt * 0.86)
     common = f"""
 QLabel[role="pageTitle"] {{ font-size: {h1:.1f}pt; font-weight: 700; color: {t.text}; }}
@@ -274,8 +258,6 @@ QPushButton[variant="flat"] {{ background: transparent; border: 1px solid transp
     padding: 5px 10px; color: {t.accent_fg}; }}
 QPushButton[variant="flat"]:hover {{ background: {t.hover}; }}
 """
-    if t.native:
-        return common
     down, up, right = _draw("down", t.muted), _draw("up", t.muted), _draw("right", t.muted)
     check, dash, dot = _draw("check", t.on_accent), _draw("dash", t.on_accent), _draw("dot", t.on_accent)
     return common + f"""
@@ -457,16 +439,10 @@ def apply(app: QApplication, mode: str, accent: str | None = None, zoom: float |
         f.setPixelSize(round(f.pixelSize() * zoom))
     app.setFont(f)
     pt = f.pointSizeF() if f.pointSizeF() > 0 else 10.0
-    if mode == "system":
-        if _system_style:
-            _set_style(app, _system_style)
-        app.setPalette(_system_palette)
-        _current = tokens_from_palette(_system_palette, accent if pr.get("accent_in_system", True) else None)
-    else:
-        dark = mode == "dark" or (mode == "auto" and system_is_dark())
-        _current = make_tokens(dark, accent)
-        _set_style(app, "fusion")
-        app.setPalette(_palette(_current))
+    dark = mode == "dark" or (mode == "auto" and system_is_dark())
+    _current = make_tokens(dark, accent)
+    _set_style(app, "fusion")
+    app.setPalette(_palette(_current))
     app.setStyleSheet(stylesheet(_current, pt))
     try:
         from . import common

@@ -34,7 +34,7 @@ sys.excepthook = lambda t, v, tb: errors.append("".join(traceback.format_excepti
 
 import PyQt6.QtWebEngineWidgets  # noqa: E402,F401
 from PyQt6.QtCore import QCoreApplication, QEventLoop, Qt, QTimer  # noqa: E402
-from PyQt6.QtWidgets import QApplication, QDialog, QInputDialog, QMessageBox  # noqa: E402
+from PyQt6.QtWidgets import QApplication, QDialog, QInputDialog, QMessageBox, QSpinBox  # noqa: E402
 
 QCoreApplication.setAttribute(Qt.ApplicationAttribute.AA_ShareOpenGLContexts)
 app = QApplication(sys.argv)
@@ -231,18 +231,23 @@ def storage_checks():
     check(storage.webdata_clear_pending() if _web.profile_open() else not storage.webdata_clear_pending(),
           "web data: cleared now or at the next start")
     storage.cancel_webdata_clear()
-    tab.log_days.setValue(7)
+    check(not tab.findChildren(QSpinBox) and "30" in tab.rules.text(), "cleanup rules: fixed values, explained in "
+          "one sentence (refinement review)")
     tab.auto.setChecked(False)
     sd._ok()
-    check(storage.settings()["log_days"] == 7 and storage.settings()["auto"] is False, "cleanup settings saved")
-    check(json.loads(config.CONFIG_FILE.read_text("utf-8"))["modules"]["storage"]["log_days"] == 7,
+    check(storage.settings()["auto"] is False, "cleanup settings saved")
+    check(json.loads(config.CONFIG_FILE.read_text("utf-8"))["modules"]["storage"]["auto"] is False,
           "… also in the settings file")
     sd2 = SettingsDialog(ctx, w)
     sd2.keep.setValue(3)
-    sd2.zoom.setValue(150)
+    sd2.theme.setCurrentIndex(sd2.theme.findData("dark"))
     sd2.restore_defaults()
-    check(sd2.keep.value() == config.Settings().keep_backups and sd2.zoom.value() == 100,
+    check(sd2.keep.value() == config.Settings().keep_backups and sd2.theme.currentData() == "auto",
           "General › Default values (only in the dialog)")
+    check(not hasattr(sd2, "zoom") and not hasattr(sd2, "icons") and not hasattr(sd2, "splash")
+          and sd2.theme.findData("system") < 0 and sd2.accent.count() <= 3,
+          "Appearance: no duplicate zoom, no icon set, no splash switch, no KDE style, orange + own color "
+          "(refinement review)")
     # ---- Reset settings of …: the page's own settings back to defaults, what is yours stays
     cat = config.module("catalog", {})
     cat.update(sort="stars", thumbnails=False, github_token="ghp_test1234567890", wishlist=["orbit"])

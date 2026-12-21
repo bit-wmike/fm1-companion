@@ -36,10 +36,7 @@ class SamplesPage(QWidget):
         self._search_timer.timeout.connect(self.refresh_table)
 
         lay = QVBoxLayout(self)
-        lay.addWidget(heading(_("Samples & Kits"), _("Your samples from anywhere on the computer: audition, trim and "
-                                                     "build them into kits, slice loops, record yourself, download free packs. "
-                                                     "Upload: Skiff (3 slots), SLOOP (4) and FM1 Open (8 slots, together "
-                                                     "~19.5 s). Melodee from 1.5 has no sample slots.")))
+        lay.addWidget(heading(_("Samples & Kits"), _("Your samples: audition, trim, build kits, slice loops and upload them to the FM-1.")))
         self.tabs = QTabWidget()
         self.tabs.setDocumentMode(True)
         lay.addWidget(self.tabs, 1)
@@ -166,6 +163,8 @@ class SamplesPage(QWidget):
         self.kit_mode.activated.connect(self._kit_meta)
         self.kit_base = QSpinBox()
         self.kit_base.setRange(0, 112)
+        self.kit_base.valueChanged.connect(lambda v: self.kit_base.setSuffix(f"  ({S.note_name(v)})"))  # “60 (C4)”
+        self.kit_base.setSuffix(f"  ({S.note_name(0)})")
         self.kit_base.valueChanged.connect(self._kit_meta)
         f.addRow(_("Name:"), self.kit_name)
         f.addRow(_("Kind:"), self.kit_mode)
@@ -420,9 +419,10 @@ class SamplesPage(QWidget):
                 it.setToolTip(2, _("longer than a whole slot – must be shortened"))
             self.table.addTopLevelItem(it)
         self.table.setSortingEnabled(True)
-        for c in (0, 2, 3):
+        for c in (0, 1, 2, 3):
             self.table.resizeColumnToContents(c)
-        self.table.setColumnWidth(1, max(180, self.table.columnWidth(1)))
+        # the name as wide as needed (120–220 px), so the format (“… · mono”) still fits (refinement review)
+        self.table.setColumnWidth(1, min(220, max(120, self.table.columnWidth(1))))
 
     def _selected_paths(self) -> list[str]:
         return [it.data(0, Qt.ItemDataRole.UserRole) for it in self.table.selectedItems()]
@@ -724,6 +724,7 @@ class SamplesPage(QWidget):
         self.kit_mode.setCurrentIndex(max(0, self.kit_mode.findData(k.mode)))
         self.kit_base.blockSignals(True)
         self.kit_base.setValue(k.base_note)
+        self.kit_base.setSuffix(f"  ({S.note_name(k.base_note)})")
         self.kit_base.blockSignals(False)
         self._fill_zones()
 
@@ -731,7 +732,7 @@ class SamplesPage(QWidget):
         row = self.zones.indexOfTopLevelItem(self.zones.currentItem()) if keep and self.zones.currentItem() else 0
         self.zones.clear()
         for i, z in enumerate(self.kit.zones):
-            key = S.note_name(z.root) if self.kit.mode == "drum" else _("Root {note}").format(note=S.note_name(z.root))
+            key = f"{z.root} ({S.note_name(z.root)})" if self.kit.mode == "drum" else _("Root {note}").format(note=f"{z.root} ({S.note_name(z.root)})")
             self.zones.addTopLevelItem(QTreeWidgetItem([str(i + 1), z.name, key, "…"]))
         if self.kit.zones:
             self.zones.setCurrentItem(self.zones.topLevelItem(min(row, len(self.kit.zones) - 1)))

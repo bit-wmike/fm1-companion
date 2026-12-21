@@ -38,6 +38,10 @@ class Note:
     toast: object = None                 # the toast showing it (set_text / dismiss), None once it is gone
 
 
+def important(n: "Note") -> bool:
+    return n.level in ("warning", "error") or bool(n.action or n.more)
+
+
 def _norm_action(action):
     if action is None:
         return None
@@ -234,7 +238,10 @@ class NotificationCenter(QObject):
         (plain or asking or older)[0].dismiss()
 
     def unread(self) -> int:
-        return sum(1 for n in self.history if not n.read)
+        """what the bell counts: only the important unread notices – warnings, errors and notices with a button
+        (they ask or offer something). Plain “done”/info notices stay in the list but are not counted (refinement
+        review: the bell counted every “Saved”)."""
+        return sum(1 for n in self.history if not n.read and important(n))
 
     def mark_read(self):
         for n in self.history:

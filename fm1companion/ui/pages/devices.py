@@ -111,8 +111,7 @@ class DevicesPage(QWidget):
         body = QWidget()
         scroll.setWidget(body)
         lay = QVBoxLayout(body)
-        lay.addWidget(heading(_("Devices"), _("All FM-1 the app knows – with firmware history and backups. "
-                                               "Compare two devices and copy projects/presets from one to the other.")))
+        lay.addWidget(heading(_("Devices"), _("All FM-1 the app knows, with firmware history and backups – compare them and copy between them.")))
         self.cards = QGridLayout()
         lay.addLayout(self.cards)
 

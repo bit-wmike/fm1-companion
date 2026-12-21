@@ -102,9 +102,7 @@ class SoundModulePage(QWidget):
         self.connected_to = ""
         s = _settings()
         outer = QVBoxLayout(self)
-        outer.addWidget(heading(_("Sound Module"), _("Melodee's MIDI tracks 5–8 make no sound on the FM-1 – they send "
-                                                     "via USB MIDI (track N starts on channel N). Here the Pi plays them "
-                                                     "with FluidSynth: General MIDI sounds or your own samples.")))
+        outer.addWidget(heading(_("Sound Module"), _("Plays Melodee's MIDI tracks 5–8 on the computer with FluidSynth and your sound fonts.")))
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
         inner = QWidget()

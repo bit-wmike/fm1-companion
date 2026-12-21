@@ -8,6 +8,7 @@ from PyQt6.QtCore import QTimer, QUrl, pyqtSignal
 from PyQt6.QtGui import QDesktopServices
 from PyQt6.QtWidgets import QFileDialog, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
+import json
 import os
 
 from .. import config, editor_host, firmware, sims
@@ -333,11 +334,39 @@ class EditorPage(QWidget):
             self.page.runJavaScript("setTimeout(()=>{const b=document.getElementById('con');"
                                     "if(b && !b.disabled && /connect/i.test(b.textContent)) b.click();},400)")
             return
+        if ok and self.current:
+            self.page.runJavaScript(self._polish_js())
         if not ok or not self.ctx.connected:
             return
         # connect automatically if the editor has a connect button
         self.page.runJavaScript("setTimeout(()=>{const b=document.getElementById('connect');"
                                 "if(b && !b.disabled && /connect|verbind/i.test(b.textContent)) b.click();},400)")
+
+    def _polish_js(self) -> str:
+        """small fixes to the editor page (refinement review), all only in the view – the editor's files stay as
+        they are: dark like the app in a dark design; its language link (“日本語”), floating over the menu,
+        joins the menu row; in the demo its built-in simulated device is called that instead of “… (MOCK)”."""
+        from . import theme
+        js = ["(()=>{"]
+        if theme.current().dark:
+            js.append("if(!document.getElementById('fm1c-dark')){const s=document.createElement('style');"
+                      "s.id='fm1c-dark';s.textContent='html{filter:invert(.9) hue-rotate(180deg);background:#fff}"
+                      "img,video,canvas,svg image{filter:invert(1) hue-rotate(180deg)}';"
+                      "document.head.appendChild(s);}")
+        # (Melodee's editor: <button class="lang" id="lang"> floats right above the menu "… Manual")
+        js.append("const lb=document.getElementById('lang'),ln=document.querySelector('nav.site .links');"
+                  "if(lb&&ln&&lb.parentElement!==ln){lb.style.float='none';lb.style.marginLeft='16px';"
+                  "ln.appendChild(lb);}")
+        if self.current and self.current[2]:
+            demo = json.dumps(_("simulated device (demo)"))
+            # (the editor writes these texts when it connects – after loading: watch the page)
+            js.append("const fix=()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;"
+                      "while((n=w.nextNode())){if(/\\(MOCK\\)/.test(n.nodeValue))"
+                      f"n.nodeValue={demo};else if(/^\\s*Mock device/.test(n.nodeValue))n.nodeValue='';}}}};fix();"
+                      "new MutationObserver(fix).observe(document.body,{subtree:true,childList:true,"
+                      "characterData:true});")
+        js.append("})();")
+        return "".join(js)
 
     def _download(self, item) -> bool:
         """Downloads from the editor: backups (.json) into the device folder, everything else to editor exports.

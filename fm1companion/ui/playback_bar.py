@@ -153,7 +153,7 @@ class PlaybackBar(QWidget):
         self.target.currentIndexChanged.connect(self._target_changed)
         # long device names must not widen the column (otherwise narrow/wide switches flip back and forth)
         self.target.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
-        self.target.setMinimumContentsLength(16)
+        self.target.setMinimumContentsLength(20)
         self.loop = QCheckBox(_("Loop"))
         self.loop.setChecked(loop)
         self.loop.setToolTip(_("Again and again from the start, until “Stop”"))
@@ -183,7 +183,7 @@ class PlaybackBar(QWidget):
         if virtual and getattr(self.ctx, "midi_connected", False):
             self.target.addItem(_("in the studio twin – active device (identical sound)"), DEVICE)
         elif getattr(self.ctx, "midi_connected", False):
-            self.target.addItem(_("on the FM-1 “{name}” (its sounds)").format(name=name), DEVICE)
+            self.target.addItem(_("on the FM-1 “{name}”").format(name=name), DEVICE)   # (its sounds: the tooltip)
         else:
             self.target.addItem(_("on the FM-1 (none connected)"), DEVICE)
         if studio_for(self.ctx) is not None:

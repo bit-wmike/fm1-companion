@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import time
 from pathlib import Path
 
@@ -19,6 +20,18 @@ from ...i18n import _, ngettext, pgettext
 
 HINT = _("Writing, renaming and deleting save to the flash of the FM-1 and <b>stop playback for this</b>. "
          "Favourites you change during playback are saved by the FM-1 only after STOP.")
+
+
+def natural_key(text: str):
+    """“DEMO 8” before “DEMO 9” before “DEMO 42” (refinement review: the library sorted 9, 8 … 42)"""
+    return [(0, int(x), "") if x.isdigit() else (1, 0, x.casefold()) for x in re.split(r"(\d+)", text) if x]
+
+
+class _Item(QTreeWidgetItem):
+    """a row that sorts naturally (numbers by value, letters without case)"""
+    def __lt__(self, other):
+        c = self.treeWidget().sortColumn() if self.treeWidget() else 0
+        return natural_key(self.text(c)) < natural_key(other.text(c))
 
 
 def _tree(headers):
@@ -45,9 +58,7 @@ class PresetsPage(QWidget):
         self.busy = False
         self.active = False
         lay = QVBoxLayout(self)
-        lay.addWidget(heading(_("Presets"), _("The 384 user slots of your FM-1 (Melodee from 1.5) and your own "
-                                              "preset library in the folder FM-1/Presets – back up, compare, "
-                                              "restore, listen.")))
+        lay.addWidget(heading(_("Presets"), _("The 384 user slots of your FM-1 and your own preset library – back up, compare, restore, listen.")))
         self.state = QLabel("")
         self.state.setWordWrap(True)
         self._note = ""                               # result of the last action, stays after re-reading
@@ -401,7 +412,7 @@ class PresetsPage(QWidget):
             if not self._match([label, s["name"], eng], s["engine"] if s["used"] else -1, s["favorite"]):
                 continue
             inlib = "" if not p else ("✓" if p.content_hash() in hashes else "–")
-            it = QTreeWidgetItem([label, eng, s["name"] if s["used"] else _("(empty)"), "★" if s["favorite"] else "",
+            it = _Item([label, eng, s["name"] if s["used"] else _("(empty)"), "★" if s["favorite"] else "",
                                   p.kind_text if p else "", inlib])
             it.setData(0, Qt.ItemDataRole.UserRole, s["slot"])
             self.dev.addTopLevelItem(it)
@@ -413,7 +424,7 @@ class PresetsPage(QWidget):
             eng = p.engine_name or pl.engine_display_name(p.engine)
             if not self._match([p.name, eng, p.device, p.label, *p.tags], p.engine, p.favorite):
                 continue
-            it = QTreeWidgetItem([p.name, eng, p.device, p.label, ", ".join(p.tags), p.kind_text])
+            it = _Item([p.name, eng, p.device, p.label, ", ".join(p.tags), p.kind_text])
             it.setData(0, Qt.ItemDataRole.UserRole, i)
             it.setToolTip(0, str(p.path or ""))
             self.lib.addTopLevelItem(it)

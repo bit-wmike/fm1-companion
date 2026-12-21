@@ -12,11 +12,12 @@ from pathlib import Path
 
 from PyQt6.QtCore import QObject, Qt, QTimer, pyqtSignal
 from PyQt6.QtGui import QGuiApplication
-from PyQt6.QtWidgets import (QDialog, QFileDialog, QHBoxLayout, QLabel, QPushButton, QToolButton, QTreeWidget,
+from PyQt6.QtWidgets import (QDialog, QFileDialog, QHBoxLayout, QLabel, QPushButton, QTabWidget, QToolButton,
+                             QTreeWidget,
                              QTreeWidgetItem, QVBoxLayout, QWidget)
 
 from .. import health, syscheck
-from .common import fmt_secs, fmt_size, heading, icon, run_job
+from .common import fmt_secs, fmt_size, heading, icon, label, run_job
 from ..i18n import _, decimal, ngettext
 
 LEVEL_ICON = {"ok": "emblem-ok", "info": "dialog-information", "warn": "dialog-warning", "error": "dialog-error",
@@ -126,7 +127,8 @@ class PiStatus(QWidget):
 
 
 class SystemCheckDialog(QDialog):
-    """Traffic-light list with explanations; runs in the background."""
+    """The Diagnostics window: the system check (traffic-light list with explanations, runs in the background), the
+    app's own state (tab “App & log”, added by the main window) and the bug report – one place (refinement review)."""
     finished_check = pyqtSignal()
 
     def __init__(self, ctx=None, parent=None, runner=None):
@@ -135,11 +137,17 @@ class SystemCheckDialog(QDialog):
         self.runner = runner or syscheck.run_all
         self.found: list[syscheck.Finding] = []
         self.meta: dict = {}
-        self.setWindowTitle(_("System check"))
-        self.resize(780, 560)
-        lay = QVBoxLayout(self)
-        lay.addWidget(heading(_("System check"), _("Searches the kernel log and the system for anything that can harm "
-                                                   "the FM-1: loose contacts, too little power, USB audio errors, heat.")))
+        self.setWindowTitle(_("Diagnostics"))
+        self.resize(780, 600)
+        outer = QVBoxLayout(self)
+        outer.addWidget(heading(_("Diagnostics"), _("Problems with USB, power, audio or the app itself.")))
+        self.tabs = QTabWidget()
+        outer.addWidget(self.tabs, 1)
+        page = QWidget()
+        lay = QVBoxLayout(page)
+        self.tabs.addTab(page, icon("utilities-system-monitor"), _("System check"))
+        lay.addWidget(label(_("Searches the kernel log and the system for anything that can harm the FM-1: loose "
+                              "contacts, too little power, USB audio errors, heat."), "muted"))
         self.summary = QLabel(_("Checking …"))
         self.summary.setWordWrap(True)
         lay.addWidget(self.summary)
@@ -156,15 +164,35 @@ class SystemCheckDialog(QDialog):
         self.b_copy.clicked.connect(self.copy)
         self.b_save = QPushButton(icon("document-save"), _("Save …"))
         self.b_save.clicked.connect(self.save)
-        close = QPushButton(_("Close"))
-        close.setDefault(True)
-        close.clicked.connect(self.accept)
         for b in (self.b_again, self.b_copy, self.b_save):
             row.addWidget(b)
         row.addStretch(1)
-        row.addWidget(close)
         lay.addLayout(row)
+        bottom = QHBoxLayout()
+        self.b_report = QPushButton(icon("tools-report-bug"), _("Save bug report …"))
+        self.b_report.setToolTip(_("A ZIP file with the log and the versions, to attach to a GitHub issue."))
+        self.b_report.clicked.connect(self._bug_report)
+        self.b_report.setVisible(hasattr(parent, "save_report"))
+        close = QPushButton(_("Close"))
+        close.setDefault(True)
+        close.clicked.connect(self.accept)
+        bottom.addWidget(self.b_report)
+        bottom.addStretch(1)
+        bottom.addWidget(close)
+        outer.addLayout(bottom)
         self.run()
+
+    def add_tab(self, widget, icon_name: str, title: str):
+        self.tabs.addTab(widget, icon(icon_name), title)
+        self.tabs.currentChanged.connect(lambda i, w=widget: w.refresh() if self.tabs.widget(i) is w else None)
+
+    def show_tab(self, widget):
+        self.tabs.setCurrentWidget(widget)
+        if hasattr(widget, "refresh"):
+            widget.refresh()
+
+    def _bug_report(self):
+        return self.parent().save_report()
 
     def _folder(self):
         try:

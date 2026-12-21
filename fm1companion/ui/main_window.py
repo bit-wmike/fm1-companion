@@ -8,7 +8,7 @@ import logging
 from pathlib import Path
 
 from PyQt6.QtCore import QByteArray, QRectF, QSize, QTimer, QUrl, Qt, pyqtSignal
-from PyQt6.QtGui import QAction, QActionGroup, QColor, QDesktopServices, QFont, QIcon, QKeySequence, QPainter, QPen
+from PyQt6.QtGui import QAction, QColor, QDesktopServices, QFont, QIcon, QKeySequence, QPainter, QPen
 from PyQt6.QtWidgets import (QApplication, QBoxLayout, QComboBox, QFrame, QHBoxLayout, QLabel, QListWidget,
                              QListWidgetItem, QMainWindow, QMessageBox, QScrollArea, QSizePolicy, QStackedWidget, QStyle,
                              QStyledItemDelegate, QTabWidget, QToolBar, QToolButton, QVBoxLayout, QWidget)
@@ -461,7 +461,7 @@ class MainWindow(QMainWindow):
             what = ", ".join(f"{s.package} ({s.why})" if s.why else s.package for s in miss)
             self.notify(_("Something is missing: {what}. The app runs, but not all pages. Install with: {command}")
                         .format(what=what, command=diag.apt_command(miss, include_optional=False)), "warning",
-                        (_("Open diagnostics"), lambda: self.open_help("diagnose")))
+                        (_("Open diagnostics"), lambda: self.open_syscheck("app")))
         # never load Qt modules for the first time in a background thread (Qt Multimedia pulls in PipeWire/FFmpeg
         # plugins; in parallel to the GUI thread this occasionally crashed): do it here in the GUI thread beforehand
         import importlib
@@ -565,36 +565,18 @@ class MainWindow(QMainWindow):
 
         v = mb.addMenu(_("&View"))
         self.a_sidebar = self._act(v, _("Sidebar"), self.toggle_sidebar, "F9", ("view-sidebar",), checkable=True)
-        sm = v.addMenu(icon("view-sidebar"), _("Sidebar: width"))
-        sgrp = QActionGroup(self)
-        self.sidebar_mode_actions = {}
-        for key, title in (("auto", _("Automatic (by window width)")), ("wide", _("Wide, with names")),
-                           ("icons", _("Narrow, icons only"))):
-            a = self._act(sm, title, lambda _=False, k=key: self.set_sidebar_mode(k), checkable=True)
-            sgrp.addAction(a)
-            a.setChecked(self.sidebar_mode() == key)
-            self.sidebar_mode_actions[key] = a
+        # (the sidebar's width: the button at its bottom; the theme: Settings › Appearance – one place each)
         self.a_full = self._act(v, _("Full screen"), self.toggle_fullscreen, "F11", ("view-fullscreen",), checkable=True)
         v.addSeparator()
         self._act(v, _("Zoom in"), lambda: self.zoom(+0.1), QKeySequence.StandardKey.ZoomIn, ("zoom-in",))
         self._act(v, _("Zoom out"), lambda: self.zoom(-0.1), QKeySequence.StandardKey.ZoomOut, ("zoom-out",))
         self._act(v, _("Normal size"), lambda: self.zoom(0), "Ctrl+0", ("zoom-original",))
-        dm = v.addMenu(icon("preferences-desktop-theme"), _("Theme"))
-        grp = QActionGroup(self)
-        self.theme_actions = {}
-        for key, title in theme.MODES:
-            a = self._act(dm, title, lambda _=False, k=key: self.set_theme(k), checkable=True)
-            grp.addAction(a)
-            a.setChecked(self.ctx.settings.theme == key)
-            self.theme_actions[key] = a
         v.addSeparator()
         self._act(v, _("Notifications …"), self.show_notifications, None, ("notifications",))
 
         w = mb.addMenu(_("&Tools"))
         self._act(w, _("Command search …"), self.open_palette, "Ctrl+K", ("system-search",),
                   _("Find pages, actions and help"))
-        self._act(w, _("System check …"), self.open_syscheck, None, ("utilities-system-monitor",),
-                  _("Check USB, power and audio for problems"))
         self._act(w, _("Storage and cleanup …"), lambda: self._settings("storage"), None,
                   ("drive-harddisk", "edit-clear"), _("Logs, downloaded firmware and caches: sizes, delete"))
 
@@ -603,10 +585,9 @@ class MainWindow(QMainWindow):
         self._act(hm, _("Keyboard shortcuts"), self.show_shortcuts, "Ctrl+/", ("help-keyboard-shortcuts",))
         hm.addSeparator()
         self._act(hm, _("Setup assistant …"), self.open_wizard, None, ("tools-wizard",))
-        self._act(hm, _("What's new in 2.0"), self.open_whats_new, None, ("help-hint",))
         hm.addSeparator()
-        self._act(hm, _("Create bug report …"), self.save_report, None, ("tools-report-bug",))
-        self._act(hm, _("Diagnostics"), lambda: self.open_help("diagnose"), None, ("hwinfo",))
+        self._act(hm, _("Diagnostics and bug report …"), self.open_syscheck, None, ("utilities-system-monitor",),
+                  _("System check (USB, power, audio), the app's state and log, save a bug report"))
         hm.addSeparator()
         self._act(hm, _("About {name}").format(name=SUITE_NAME), self._about, None, ("help-about",))
 
@@ -666,8 +647,6 @@ class MainWindow(QMainWindow):
             mode = "auto"
         theme.prefs()["sidebar_mode"] = mode
         config.save(self.ctx.settings)
-        for k, a in getattr(self, "sidebar_mode_actions", {}).items():
-            a.setChecked(k == mode)
         self._update_sidebar()
 
     def _toggle_compact(self):
@@ -1108,6 +1087,7 @@ class MainWindow(QMainWindow):
         d = SettingsDialog(self.ctx, self, tab=tab)
         if d.exec():
             self.apply_theme()
+            self.firmware.sync_channel()
             self.backups.refresh()
             self.projects.refresh_library()
             self.samples.refresh_filters()
@@ -1117,8 +1097,6 @@ class MainWindow(QMainWindow):
     # ------------------------------------------------------------ Design / view
     def apply_theme(self):
         theme.apply(QApplication.instance(), self.ctx.settings.theme)
-        for k, a in getattr(self, "theme_actions", {}).items():
-            a.setChecked(k == self.ctx.settings.theme)
         self.nav.viewport().update()
 
     def set_theme(self, mode: str):
@@ -1185,10 +1163,16 @@ class MainWindow(QMainWindow):
         from .about import ShortcutsDialog
         ShortcutsDialog(self).exec()
 
-    def open_syscheck(self):
-        self._syscheck = SystemCheckDialog(self.ctx, self)
-        self._syscheck.show()
-        return self._syscheck
+    def open_syscheck(self, tab: str = ""):
+        """the Diagnostics window: system check, “App & log” (tab="app") and the bug report"""
+        from .pages.help import DiagnoseView
+        d = self._syscheck = SystemCheckDialog(self.ctx, self)
+        d.app_view = DiagnoseView(self)
+        d.add_tab(d.app_view, "hwinfo", _("App & log").replace("&", "&&"))      # (a single & would be a shortcut)
+        if tab == "app":
+            d.show_tab(d.app_view)
+        d.show()
+        return d
 
     def open_wizard(self):
         from .wizard import FirstRunWizard
@@ -1199,27 +1183,19 @@ class MainWindow(QMainWindow):
             self.overview.refresh()
         return wz
 
-    def open_whats_new(self):
-        from .wizard import WhatsNewDialog
-        d = WhatsNewDialog(self)
-        d.exec()
-        return d
-
     def maybe_first_run(self):
-        """on a real start (not in tests): wizard for new users, 'What's new' after an update."""
+        """on a real start (not in tests): the setup wizard for new users. (After an update nothing pops up – the
+        old “What's new in 2.0” window showed the same 2.0 cards after every update; refinement review.)"""
         pr = theme.prefs()
         if not pr.get("wizard_done"):
             pr["wizard_done"] = True
             pr["seen_version"] = __version__
             config.save(self.ctx.settings)
-            if getattr(self, "_was_installed_before", False):
-                self.open_whats_new()
-            else:
+            if not getattr(self, "_was_installed_before", False):
                 self.open_wizard()
         elif pr.get("seen_version") != __version__:
             pr["seen_version"] = __version__
             config.save(self.ctx.settings)
-            self.open_whats_new()
 
     def save_report(self):
         from .crash import save_report_dialog
